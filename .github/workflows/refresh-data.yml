@@ -37,10 +37,16 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Preserve generated files while rebasing onto any source commits
+          # that landed after this scheduled run checked out main.
+          git stash push --include-untracked -m "atlas-generated-data" -- data
+          git fetch origin main
+          git rebase origin/main
+          git stash pop
           git add data/observatory.json data/history.json
           if ! git diff --cached --quiet; then
             git commit -m "data: refresh public network observations"
-            git push
+            git push origin HEAD:main
           fi
       - uses: actions/configure-pages@v5
         with:
