@@ -1,1 +1,115 @@
-const fmt=new Intl.NumberFormat();const el=id=>document.getElementById(id);const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw Error(path+" HTTP "+r.status);return r.json()}function render(snapshot,history){const s=snapshot.summary;el("probes").textContent=fmt.format(s.probe_count);el("countries").textContent=fmt.format(s.country_count);el("anchors").textContent=fmt.format(s.anchor_count);el("asns").textContent=fmt.format((s.asns||[]).length);el("freshness").textContent="LAST OBSERVED "+new Date(snapshot.generated_at).toLocaleString()+" · SHA-256 "+snapshot.sha256.slice(0,16)+"…";const countries=(s.countries||[]).slice(0,20),max=Math.max(1,...countries.map(x=>x.probes));el("country-bars").innerHTML=countries.map(x=>'<div class="bar"><span>'+esc(x.code)+'</span><div class="track"><div class="fill" style="width:'+Math.max(1,x.probes/max*100)+'%"></div></div><i>'+fmt.format(x.probes)+'</i></div>').join("")||"No country records";const counts=new Map((s.asns||[]).map(x=>[Number(x.asn),x.probes]));el("asn-rows").innerHTML=(snapshot.asns||[]).map(x=>'<tr><td>AS'+esc(x.asn)+'</td><td>'+esc(x.holder)+'</td><td>'+fmt.format(counts.get(x.asn)||0)+'</td><td>'+(x.announced===true?"Yes":x.announced===false?"No":"Unknown")+'</td><td><a target="_blank" rel="noreferrer" href="'+esc(x.source_url)+'">RIPEstat ↗</a></td></tr>').join("")||'<tr><td colspan="5">No ASN records</td></tr>';el("history").innerHTML=history.slice(-12).reverse().map(x=>'<div class="historyrow">'+esc(new Date(x.generated_at).toLocaleString())+' · '+fmt.format(x.probe_count)+' probes · '+esc(x.sha256.slice(0,16))+'…</div>').join("")||"No changed snapshots yet.";const src=snapshot.sources;el("provenance").textContent="Schema "+snapshot.schema_version+" · RIPE Atlas "+src.ripe_atlas.collected_at+" ("+src.ripe_atlas.pages_read+" pages) · RIPEstat "+src.ripestat.collected_at+" ("+src.ripestat.records+" ASN records) · Complete census: "+snapshot.quality.is_complete_probe_census+" · Coordinates remain source-obfuscated."}async function boot(){try{const [s,h]=await Promise.all([json("data/observatory.json"),json("data/history.json")]);if(s.schema_version!=="1.0.0"||!Array.isArray(s.probes)||!s.summary)throw Error("Unsupported data schema");render(s,h)}catch(e){el("freshness").textContent="NO VALIDATED SNAPSHOT";el("provenance").textContent="No validated observation is published yet: "+e.message+". ATLAS does not invent or substitute measurements."}}boot();
+const numberFormat = new Intl.NumberFormat();
+
+function byId(id) {
+  return document.getElementById(id);
+}
+
+function escapeHtml(value) {
+  const replacements = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  };
+  return String(value ?? "—").replace(/[&<>"']/g, (character) => replacements[character]);
+}
+
+async function loadJson(path) {
+  const response = await fetch(path, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(path + " returned HTTP " + response.status);
+  }
+  return response.json();
+}
+
+function renderCountries(summary) {
+  const countries = (summary.countries || []).slice(0, 20);
+  const maximum = Math.max(1, ...countries.map((item) => item.probes));
+  const markup = countries.map((item) => {
+    const width = Math.max(1, (item.probes / maximum) * 100);
+    return '<div class="bar">' +
+      '<span>' + escapeHtml(item.code) + '</span>' +
+      '<div class="track"><div class="fill" style="width:' + width + '%"></div></div>' +
+      '<i>' + numberFormat.format(item.probes) + '</i></div>';
+  }).join("");
+  byId("country-bars").innerHTML = markup || "No country records.";
+}
+
+function renderNetworks(snapshot) {
+  const counts = new Map(
+    (snapshot.summary.asns || []).map((item) => [Number(item.asn), item.probes])
+  );
+  const rows = (snapshot.asns || []).map((item) => {
+    const count = counts.get(Number(item.asn)) || 0;
+    const announced = item.announced === true ? "Yes" :
+      item.announced === false ? "No" : "Unknown";
+    return "<tr>" +
+      "<td>AS" + escapeHtml(item.asn) + "</td>" +
+      "<td>" + escapeHtml(item.holder) + "</td>" +
+      "<td>" + numberFormat.format(count) + "</td>" +
+      "<td>" + announced + "</td>" +
+      '<td><a target="_blank" rel="noreferrer" href="' +
+      escapeHtml(item.source_url) + '">RIPEstat ↗</a></td></tr>';
+  }).join("");
+  byId("asn-rows").innerHTML = rows || '<tr><td colspan="5">No ASN records.</td></tr>';
+}
+
+function renderHistory(history) {
+  const items = Array.isArray(history) ? history.slice(-12).reverse() : [];
+  byId("history").innerHTML = items.map((item) => {
+    const timestamp = new Date(item.generated_at).toLocaleString();
+    return '<div class="historyrow">' + escapeHtml(timestamp) +
+      " · " + numberFormat.format(item.probe_count) +
+      " probes · " + escapeHtml((item.sha256 || "").slice(0, 16)) + "…</div>";
+  }).join("") || "No changed snapshots yet.";
+}
+
+function renderProvenance(snapshot) {
+  const sources = snapshot.sources;
+  byId("provenance").textContent =
+    "Schema " + snapshot.schema_version +
+    " · RIPE Atlas " + sources.ripe_atlas.collected_at +
+    " (" + sources.ripe_atlas.pages_read + " pages)" +
+    " · RIPEstat " + sources.ripestat.collected_at +
+    " (" + sources.ripestat.records + " ASN records)" +
+    " · Complete census: " + snapshot.quality.is_complete_probe_census +
+    " · Coordinates remain source-obfuscated.";
+}
+
+async function boot() {
+  try {
+    const results = await Promise.all([
+      loadJson("data/observatory.json"),
+      loadJson("data/history.json")
+    ]);
+    const snapshot = results[0];
+    const history = results[1];
+
+    if (snapshot.schema_version !== "1.0.0" ||
+        !Array.isArray(snapshot.probes) || !snapshot.summary) {
+      throw new Error("Unsupported or malformed data schema.");
+    }
+
+    const summary = snapshot.summary;
+    byId("probes").textContent = numberFormat.format(summary.probe_count);
+    byId("countries").textContent = numberFormat.format(summary.country_count);
+    byId("anchors").textContent = numberFormat.format(summary.anchor_count);
+    byId("asns").textContent = numberFormat.format((summary.asns || []).length);
+    byId("freshness").textContent =
+      "LAST OBSERVED " + new Date(snapshot.generated_at).toLocaleString() +
+      " · SHA-256 " + snapshot.sha256.slice(0, 16) + "…";
+
+    renderCountries(summary);
+    renderNetworks(snapshot);
+    renderHistory(history);
+    renderProvenance(snapshot);
+  } catch (error) {
+    byId("freshness").textContent = "NO VALIDATED SNAPSHOT";
+    byId("provenance").textContent =
+      "No validated observation is published yet: " + error.message +
+      ". ATLAS does not invent or substitute measurements.";
+  }
+}
+
+boot();
