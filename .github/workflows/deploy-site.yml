@@ -1,0 +1,44 @@
+name: Deploy website changes
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'data/**'
+      - '.github/workflows/deploy-site.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: atlas-pages-deploy
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for an initial data snapshot
+        run: |
+          if [ ! -s data/observatory.json ] || [ ! -s data/history.json ]; then
+            echo "No validated data snapshot yet. The scheduled refresh workflow will bootstrap the public site."
+            exit 0
+          fi
+      - name: Assemble site
+        run: |
+          mkdir -p site/data
+          cp web/index.html web/styles.css web/app.js site/
+          cp data/observatory.json data/history.json site/data/
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
