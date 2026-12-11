@@ -1,7 +1,5 @@
 name: Refresh public network data
 on:
-  push:
-    branches: [main]
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
@@ -28,6 +26,8 @@ jobs:
           python-version: '3.12'
       - name: Collect public measurements metadata
         run: python -m collector.pipeline --output data
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -v
       - name: Assemble static site
         run: |
           mkdir -p site/data
