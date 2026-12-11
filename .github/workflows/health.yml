@@ -1,0 +1,32 @@
+name: Observatory health check
+on:
+  schedule:
+    - cron: '29 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify latest snapshot digest and schema
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=Path("data/observatory.json")
+          if not p.exists():
+              raise SystemExit("No snapshot yet; refresh workflow must complete first.")
+          d=json.loads(p.read_text())
+          expected=d.pop("sha256",None)
+          actual=hashlib.sha256(json.dumps(d,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+          if expected != actual: raise SystemExit("Snapshot digest mismatch")
+          if d.get("schema_version") != "1.0.0": raise SystemExit("Unsupported schema")
+          if not d.get("probes") or not d.get("asns"): raise SystemExit("Required records missing")
+          if not d.get("quality",{}).get("public_records_only"): raise SystemExit("Privacy invariant failed")
+          print("Snapshot integrity: OK")
+          PY
