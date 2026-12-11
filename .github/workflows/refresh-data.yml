@@ -27,18 +27,16 @@ jobs:
       - name: Collect public measurements metadata
         run: python -m collector.pipeline --output data
       - name: Run regression tests
-        run: python -m unittest discover -s tests -v
-      - name: Assemble static site
         run: |
-          mkdir -p site/data
-          cp web/index.html web/styles.css web/app.js site/
-          cp data/observatory.json data/history.json site/data/
-      - name: Commit changed observations
+          python -m unittest discover -s tests -v
+          python -m compileall -q collector tests
+          node --check web/app.js
+      - name: Commit changed observations safely
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          # Preserve generated files while rebasing onto any source commits
-          # that landed after this scheduled run checked out main.
+          # Preserve generated files while rebasing onto source commits made
+          # after this scheduled run checked out main.
           git stash push --include-untracked -m "atlas-generated-data" -- data
           git fetch origin main
           git rebase origin/main
@@ -48,6 +46,11 @@ jobs:
             git commit -m "data: refresh public network observations"
             git push origin HEAD:main
           fi
+      - name: Assemble site from the rebased main branch
+        run: |
+          mkdir -p site/data
+          cp web/index.html web/styles.css web/app.js site/
+          cp data/observatory.json data/history.json site/data/
       - uses: actions/configure-pages@v5
         with:
           enablement: true
