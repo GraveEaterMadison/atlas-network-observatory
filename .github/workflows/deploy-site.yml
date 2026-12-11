@@ -29,7 +29,7 @@ jobs:
           if [ -s data/observatory.json ] && [ -s data/history.json ]; then
             cp data/observatory.json data/history.json site/data/
           fi
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
