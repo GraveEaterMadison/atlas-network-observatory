@@ -1,5 +1,7 @@
 # ATLAS — Open Network Observatory
 
+**Public website:** https://graveeatermadison.github.io/atlas-network-observatory/
+
 ATLAS is an evidence-first public observatory for Internet infrastructure. It turns public RIPE Atlas probe metadata and RIPEstat routing intelligence into reproducible, timestamped, downloadable observations.
 
 **This first release is a public-data observatory.** It does not claim to measure every ISP, detect censorship, or provide a live global view. RIPE Atlas probe coordinates are privacy-obfuscated by RIPE NCC; ATLAS preserves that limitation and never attempts to reverse it.
