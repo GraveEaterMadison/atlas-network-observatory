@@ -95,7 +95,7 @@ async function boot() {
     byId("probes").textContent = numberFormat.format(summary.probe_count);
     byId("countries").textContent = numberFormat.format(summary.country_count);
     byId("anchors").textContent = numberFormat.format(summary.anchor_count);
-    byId("asns").textContent = numberFormat.format((summary.asns || []).length);
+    byId("asns").textContent = numberFormat.format((snapshot.asns || []).length);
     byId("freshness").textContent =
       "LAST OBSERVED " + new Date(snapshot.generated_at).toLocaleString() +
       " · SHA-256 " + snapshot.sha256.slice(0, 16) + "…";
