@@ -16,18 +16,19 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
-    if: ${{ hashFiles('data/observatory.json') != '' && hashFiles('data/history.json') != '' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble site
+      - name: Assemble static site
         run: |
           mkdir -p site/data
           cp web/index.html web/styles.css web/app.js site/
-          cp data/observatory.json data/history.json site/data/
+          if [ -s data/observatory.json ] && [ -s data/history.json ]; then
+            cp data/observatory.json data/history.json site/data/
+          fi
       - uses: actions/configure-pages@v5
         with:
           enablement: true
