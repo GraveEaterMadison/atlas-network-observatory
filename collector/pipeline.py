@@ -1,6 +1,7 @@
 """ATLAS public RIPE Atlas + RIPEstat snapshot collector (stdlib only)."""
 from __future__ import annotations
 import argparse, hashlib, json, os, tempfile, time, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -61,16 +62,32 @@ def fetch_probes(max_pages=30):
     raise RuntimeError("Probe page limit reached; refusing to publish an incomplete census")
 
 def fetch_asns(asns):
+    selected = sorted(set(int(a) for a in asns if isinstance(a, int) and a > 0))[:24]
     output, errors = [], []
-    for asn in sorted(set(int(a) for a in asns if isinstance(a,int) and a > 0))[:50]:
-        query = urllib.parse.urlencode({"resource":f"AS{asn}","sourceapp":"atlas-network-observatory"})
-        try:
-            payload = get_json(f"{RIPESTAT}?{query}")
-            data = payload.get("data") or {}
-            output.append({"asn":asn,"holder":data.get("holder"),"announced":data.get("announced"),
-                           "query_time":payload.get("time"),"source_url":f"https://stat.ripe.net/AS{asn}"})
-        except Exception as exc:
-            errors.append(f"AS{asn}: {exc}")
+
+    def fetch_one(asn):
+        query = urllib.parse.urlencode({"resource": f"AS{asn}", "sourceapp": "atlas-network-observatory"})
+        payload = get_json(f"{RIPESTAT}?{query}")
+        data = payload.get("data") or {}
+        return {
+            "asn": asn,
+            "holder": data.get("holder"),
+            "announced": data.get("announced"),
+            "query_time": payload.get("time"),
+            "source_url": f"https://stat.ripe.net/AS{asn}",
+        }
+
+    # RIPEstat permits up to eight concurrent requests per source IP; stay below that.
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        futures = {executor.submit(fetch_one, asn): asn for asn in selected}
+        for future in as_completed(futures):
+            asn = futures[future]
+            try:
+                output.append(future.result())
+            except Exception as exc:
+                errors.append(f"AS{asn}: {exc}")
+
+    output.sort(key=lambda item: item["asn"])
     if not output:
         raise RuntimeError("RIPEstat returned no usable ASN records")
     return output, errors
