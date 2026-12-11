@@ -1,0 +1,2 @@
+# ATLAS runtime currently uses only the Python standard library.
+# Keep this file so Dependabot and pip-audit can monitor future dependencies.
