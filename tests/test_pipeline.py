@@ -17,14 +17,17 @@ class CollectorTests(unittest.TestCase):
                  "latitude": 20.1, "longitude": 78.2, "status": 1, "is_anchor": True},
                 {"id": 102, "is_public": False, "asn_v4": 64501, "country_code": "DE"},
                 {"id": 103, "asn_v4": 64502, "country_code": "US"},
+                {"id": 101, "is_public": True, "asn_v4": 64500, "country_code": "US",
+                 "latitude": 21.0, "longitude": 79.0, "status": 1, "is_anchor": True},
             ],
             "next": None,
         }
-        records, pages = pipeline.fetch_probes(max_pages=1)
+        records, pages, duplicates = pipeline.fetch_probes(max_pages=1)
         self.assertEqual(pages, 1)
+        self.assertEqual(duplicates, 1)
         self.assertEqual(len(records), 1)
         self.assertEqual(records[0]["id"], 101)
-        self.assertEqual(records[0]["country"], "IN")
+        self.assertEqual(records[0]["country"], "US")
         self.assertTrue(records[0]["is_anchor"])
 
     @patch("collector.pipeline.get_json")
@@ -54,7 +57,7 @@ class CollectorTests(unittest.TestCase):
             "latitude": 20.0, "longitude": 78.0, "status": 1, "is_anchor": False,
             "first_connected": None, "last_connected": None, "firmware_version": None,
             "source_url": "https://atlas.ripe.net/probes/1/"
-        }], 1)
+        }], 1, 0)
         fetch_asns.return_value = ([{
             "asn": 64500, "holder": "Example Network", "announced": True,
             "query_time": "now", "source_url": "https://stat.ripe.net/AS64500"
@@ -112,7 +115,8 @@ class CollectorTests(unittest.TestCase):
                 "source_url": "https://stat.ripe.net/AS64500",
             }],
             "quality": {
-                "is_complete_probe_census": True, "public_records_only": True,
+                "pagination_complete": True, "census_is_snapshot_consistent": False,
+                "duplicate_probe_records": 0, "public_records_only": True,
                 "coordinates_are_source_obfuscated": True, "ripestat_partial_errors": [],
             },
         }
