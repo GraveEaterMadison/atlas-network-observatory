@@ -63,8 +63,13 @@ def validate_snapshot(snapshot):
         raise ValueError("Snapshot must contain RIPEstat ASN records")
     if not isinstance(summary, dict) or not isinstance(quality, dict):
         raise ValueError("summary and quality must be objects")
-    if quality.get("is_complete_probe_census") is not True:
-        raise ValueError("Snapshot is not marked as a complete probe census")
+    if quality.get("pagination_complete") is not True:
+        raise ValueError("RIPE Atlas pagination did not complete")
+    if quality.get("census_is_snapshot_consistent") is not False:
+        raise ValueError("Live RIPE Atlas pagination must not claim snapshot consistency")
+    duplicate_count = quality.get("duplicate_probe_records")
+    if isinstance(duplicate_count, bool) or not isinstance(duplicate_count, int) or duplicate_count < 0:
+        raise ValueError("duplicate_probe_records must be a non-negative integer")
     if quality.get("public_records_only") is not True:
         raise ValueError("Public-record privacy invariant failed")
     if quality.get("coordinates_are_source_obfuscated") is not True:
