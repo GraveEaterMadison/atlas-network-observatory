@@ -36,7 +36,7 @@ def get_json(url, retries=3):
     raise RuntimeError(f"Retries exhausted: {url}")
 
 def fetch_probes(max_pages=30):
-    records, page = [], 1
+    records_by_id, page, duplicate_count = {}, 1, 0
     while page <= max_pages:
         params = urllib.parse.urlencode({"is_public":"true","status":"1","page":page,"page_size":500,"fields":FIELDS,"format":"json"})
         payload = get_json(f"{ATLAS}?{params}")
@@ -49,7 +49,7 @@ def fetch_probes(max_pages=30):
             def num(v):
                 return float(v) if isinstance(v, (int,float)) and not isinstance(v,bool) else None
             pid = int(p["id"])
-            records.append({
+            record = {
                 "id":pid,"asn_v4":p.get("asn_v4"),"asn_v6":p.get("asn_v6"),
                 "country":p.get("country_code"),"latitude":num(p.get("latitude")),
                 "longitude":num(p.get("longitude")),"status":p.get("status"),
@@ -57,9 +57,13 @@ def fetch_probes(max_pages=30):
                 "first_connected":p.get("first_connected"),"last_connected":p.get("last_connected"),
                 "firmware_version":p.get("firmware_version"),
                 "source_url":f"https://atlas.ripe.net/probes/{pid}/"
-            })
+            }
+            if pid in records_by_id:
+                duplicate_count += 1
+            # The API is live while pages are read; keep the latest copy seen.
+            records_by_id[pid] = record
         if not payload.get("next") or not results:
-            return records, page
+            return list(records_by_id.values()), page, duplicate_count
         page += 1
     raise RuntimeError("Probe page limit reached; refusing to publish an incomplete census")
 
@@ -107,7 +111,7 @@ def atomic_write(path, value):
         raise
 
 def run(out):
-    probes, pages = fetch_probes()
+    probes, pages, duplicate_probe_records = fetch_probes()
     if not probes:
         raise RuntimeError("No public connected probes returned; keeping previous snapshot")
     countries = Counter(p["country"] for p in probes if p["country"])
@@ -124,7 +128,8 @@ def run(out):
                  "countries":[{"code":k,"probes":v} for k,v in countries.most_common()],
                  "asns":summary_asns},
       "probes":probes,"asns":asns,
-      "quality":{"is_complete_probe_census":True,"public_records_only":True,
+      "quality":{"pagination_complete":True,"census_is_snapshot_consistent":False,
+                 "duplicate_probe_records":duplicate_probe_records,"public_records_only":True,
                  "coordinates_are_source_obfuscated":True,"ripestat_partial_errors":errors}
     }
     canonical=json.dumps(core,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()
