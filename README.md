@@ -7,7 +7,8 @@ ATLAS is an evidence-first public observatory for Internet infrastructure. It tu
 **This first release is a public-data observatory.** It does not claim to measure every ISP, detect censorship, or provide a live global view. RIPE Atlas probe coordinates are privacy-obfuscated by RIPE NCC; ATLAS preserves that limitation and never attempts to reverse it.
 
 ## Current capabilities
-- Collect public, connected RIPE Atlas probe metadata with bounded pagination.
+- Collect public, connected RIPE Atlas probe metadata with bounded pagination and deduplicate repeated probe IDs.
+- Validate snapshot digests, record uniqueness, aggregate counts, coordinate bounds and provenance before publication.
 - Collect RIPEstat ASN overview records for the most represented ASNs.
 - Normalize records, compute a SHA-256 digest and write a versioned JSON snapshot.
 - Publish a responsive static website with coverage, ASN and provenance views.
@@ -37,9 +38,11 @@ ATLAS is independent and is not affiliated with RIPE NCC. Public read-only endpo
 1. Only public upstream records are collected.
 2. No probe host names, personal data or private measurement results are requested.
 3. Coordinates remain exactly as supplied by RIPE Atlas (already obfuscated).
-4. Each snapshot includes schema version, source timestamps and a SHA-256 digest.
-5. Failed or partial collection never overwrites the last known-good snapshot.
-6. Historical snapshots are bounded to keep the repository practical.
+4. Probe IDs repeated across live API pages are deduplicated; the duplicate count is recorded.
+5. Pagination is completed, but the upstream API is not snapshot-isolated. ATLAS therefore does not claim that all pages represent one perfectly consistent instant.
+6. Each snapshot includes schema version, source timestamps and a SHA-256 digest.
+7. Failed or invalid collection never overwrites the last known-good snapshot.
+8. Historical snapshots are bounded to keep the repository practical.
 
 ## Continuous maintenance schedule
 - **Every 6 hours:** refresh public probe and ASN datasets.

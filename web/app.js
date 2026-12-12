@@ -73,7 +73,8 @@ function renderProvenance(snapshot) {
     " (" + sources.ripe_atlas.pages_read + " pages)" +
     " · RIPEstat " + sources.ripestat.collected_at +
     " (" + sources.ripestat.records + " ASN records)" +
-    " · Complete census: " + snapshot.quality.is_complete_probe_census +
+    " · All pages fetched; live pagination is not snapshot-isolated" +
+    " · Duplicate probe records removed: " + snapshot.quality.duplicate_probe_records +
     " · Coordinates remain source-obfuscated.";
 }
 
