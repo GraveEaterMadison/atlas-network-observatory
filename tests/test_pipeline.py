@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from collector import pipeline
+from collector import pipeline, validation
 
 
 class CollectorTests(unittest.TestCase):
@@ -16,6 +16,7 @@ class CollectorTests(unittest.TestCase):
                 {"id": 101, "is_public": True, "asn_v4": 64500, "country_code": "IN",
                  "latitude": 20.1, "longitude": 78.2, "status": 1, "is_anchor": True},
                 {"id": 102, "is_public": False, "asn_v4": 64501, "country_code": "DE"},
+                {"id": 103, "asn_v4": 64502, "country_code": "US"},
             ],
             "next": None,
         }
@@ -67,6 +68,58 @@ class CollectorTests(unittest.TestCase):
             digest = expected.pop("sha256")
             canonical = json.dumps(expected, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
             self.assertEqual(digest, hashlib.sha256(canonical).hexdigest())
+            self.assertTrue(validation.validate_snapshot(snapshot))
+
+    def test_validator_rejects_tampered_digest(self):
+        snapshot = self._valid_snapshot()
+        snapshot["summary"]["probe_count"] = 2
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            validation.validate_snapshot(snapshot)
+
+    def test_validator_rejects_inconsistent_summary_even_when_resealed(self):
+        snapshot = self._valid_snapshot()
+        snapshot["summary"]["probe_count"] = 2
+        core = {key: value for key, value in snapshot.items() if key != "sha256"}
+        snapshot["sha256"] = hashlib.sha256(
+            json.dumps(core, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+        ).hexdigest()
+        with self.assertRaisesRegex(ValueError, "probe_count"):
+            validation.validate_snapshot(snapshot)
+
+    @staticmethod
+    def _valid_snapshot():
+        core = {
+            "schema_version": "1.0.0",
+            "generated_at": "2026-12-12T00:00:00+00:00",
+            "sources": {
+                "ripe_atlas": {"collected_at": "2026-12-12T00:00:00+00:00", "url": "https://atlas.ripe.net/api/v2/probes/", "pages_read": 1},
+                "ripestat": {"collected_at": "2026-12-12T00:00:00+00:00", "url": "https://stat.ripe.net/data/as-overview/data.json", "records": 1},
+            },
+            "summary": {
+                "probe_count": 1, "anchor_count": 0, "country_count": 1,
+                "countries": [{"code": "IN", "probes": 1}],
+                "asns": [{"asn": 64500, "probes": 1}],
+            },
+            "probes": [{
+                "id": 1, "asn_v4": 64500, "asn_v6": None, "country": "IN",
+                "latitude": 20.0, "longitude": 78.0, "status": 1, "is_anchor": False,
+                "first_connected": None, "last_connected": None, "firmware_version": None,
+                "source_url": "https://atlas.ripe.net/probes/1/",
+            }],
+            "asns": [{
+                "asn": 64500, "holder": "Example Network", "announced": True,
+                "query_time": "2026-12-12T00:00:00+00:00",
+                "source_url": "https://stat.ripe.net/AS64500",
+            }],
+            "quality": {
+                "is_complete_probe_census": True, "public_records_only": True,
+                "coordinates_are_source_obfuscated": True, "ripestat_partial_errors": [],
+            },
+        }
+        digest = hashlib.sha256(
+            json.dumps(core, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+        ).hexdigest()
+        return {**core, "sha256": digest}
 
 
 if __name__ == "__main__":
