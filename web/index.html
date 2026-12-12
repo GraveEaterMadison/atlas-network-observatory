@@ -1,19 +1,155 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1118"><meta name="description" content="ATLAS is an open, evidence-first observatory of Internet infrastructure.">
-<title>ATLAS — Open Network Observatory</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae1">
+  <meta name="description" content="An independent field record of public Internet infrastructure, built from RIPE Atlas and RIPEstat data.">
+  <title>ATLAS — Field notes on the public Internet</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-<header><a class="brand" href="#"><b>A</b> ATLAS <small>/ NETWORK OBSERVATORY</small></a><nav><a href="#coverage">Coverage</a><a href="#networks">Networks</a><a href="#method">Methodology</a><a href="https://github.com/GraveEaterMadison/atlas-network-observatory">Source ↗</a></nav></header>
-<main>
-<section class="hero"><div class="eyebrow">● PUBLIC INFRASTRUCTURE DATA · EVIDENCE FIRST</div><h1>The Internet is a system.<br><em>Observe it as one.</em></h1><p>A public observatory of the networks that connect us. Explore RIPE Atlas probe coverage and routing intelligence, with source records and reproducible snapshots.</p><div class="meta" id="freshness">Waiting for the first validated observation…</div></section>
-<section class="metrics"><article><small>CONNECTED PUBLIC PROBES</small><strong id="probes">—</strong><span>RIPE Atlas census</span></article><article><small>COUNTRIES / TERRITORIES</small><strong id="countries">—</strong><span>As reported by source</span></article><article><small>ANCHORS</small><strong id="anchors">—</strong><span>Enhanced measurement nodes</span></article><article><small>ASN RECORDS RESOLVED</small><strong id="asns">—</strong><span>IPv4-origin ASNs in sample</span></article></section>
-<section id="coverage" class="section"><div class="heading"><div><label>01 / GEOGRAPHIC COVERAGE</label><h2>Where measurements begin</h2></div><p>Probe locations are approximate. RIPE NCC intentionally obfuscates probe coordinates for privacy.</p></div><div class="layout"><article class="panel"><h3>PROBE DISTRIBUTION BY COUNTRY <span>TOP 20</span></h3><div id="country-bars" class="bars">Awaiting data.</div></article><aside class="panel note"><b>◎</b><h3>Coverage is not uniform.</h3><p>Probe counts describe the participating measurement network, not population, Internet users, or service quality. Low coverage is an uncertainty, not evidence of an outage.</p><a href="https://atlas.ripe.net/docs/apis/rest-api-manual/authentication/anonymous-access/">Source privacy model ↗</a></aside></div></section>
-<section id="networks" class="section"><div class="heading"><div><label>02 / NETWORK STRUCTURE</label><h2>Participating networks</h2></div><p>ASNs identify independently routed networks. Counts represent probes, not traffic volume or market share.</p></div><div class="tablebox"><table><thead><tr><th>ASN</th><th>NETWORK / HOLDER</th><th>PROBES</th><th>ANNOUNCED</th><th>SOURCE</th></tr></thead><tbody id="asn-rows"><tr><td colspan="5">Waiting for data.</td></tr></tbody></table></div></section>
-<section id="method" class="section"><div class="heading"><div><label>03 / METHOD & PROVENANCE</label><h2>Every number has a source.</h2></div><p>ATLAS is independent. It does not operate RIPE Atlas or launch measurements in this release.</p></div><div class="steps"><article><b>A</b><h3>Collect</h3><p>Read public, connected probe records from RIPE Atlas and ASN metadata from RIPEstat.</p></article><article><b>B</b><h3>Normalize</h3><p>Convert records into a versioned schema. Preserve source URLs and collection timestamps.</p></article><article><b>C</b><h3>Verify</h3><p>Validate invariants and calculate a SHA-256 digest over canonical snapshot content.</p></article><article><b>D</b><h3>Publish</h3><p>Publish only complete snapshots. Failed collection leaves last known-good data intact.</p></article></div><div class="provenance" id="provenance">Snapshot provenance will appear here.</div></section>
-<section class="section"><div class="heading"><div><label>04 / TEMPORAL RECORD</label><h2>Observation history</h2></div><p>Snapshots are recorded when normalized data changes. Gaps do not imply continuous observation.</p></div><div class="panel" id="history">No history yet.</div></section>
-<section class="download"><div><label>OPEN DATA</label><h2>Inspect the evidence yourself.</h2><p>Download the complete normalized snapshot and its history.</p></div><div><a class="button primary" href="data/observatory.json">Download JSON ↓</a> <a class="button" href="data/history.json">History JSON ↓</a></div></section>
-</main><footer><span>ATLAS · OPEN NETWORK OBSERVATORY</span><span>Independent project · Not affiliated with RIPE NCC</span><a href="https://github.com/GraveEaterMadison/atlas-network-observatory">Source code ↗</a></footer>
-</body></html>
+  <div class="topline">
+    <span>INDEPENDENT NETWORK RESEARCH</span>
+    <span>PUBLIC DATA / OPEN METHODS / NO ACTIVE MEASUREMENTS</span>
+  </div>
+
+  <header class="masthead">
+    <a class="wordmark" href="#" aria-label="ATLAS home"><span class="wordmark-symbol">A<span>/</span></span><span>ATLAS<small>NETWORK OBSERVATORY</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#coverage">Coverage</a>
+      <a href="#networks">Networks</a>
+      <a href="#method">Method</a>
+      <a class="source-link" href="https://github.com/GraveEaterMadison/atlas-network-observatory">Repository <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="intro-copy">
+        <div class="overline"><span class="live-dot"></span> FIELD RECORD 001 <span class="overline-rule"></span> GLOBAL INTERNET</div>
+        <h1>Field notes on<br>the public <i>Internet.</i></h1>
+        <p class="standfirst">A measured look at the networks that make the Internet work. ATLAS collects public RIPE Atlas probe records and RIPEstat network information, then publishes the underlying data for anyone to inspect.</p>
+        <div class="intro-foot">
+          <span>AN INDEPENDENT, OPEN DATA PROJECT</span>
+          <span>EST. 2026</span>
+        </div>
+      </div>
+      <aside class="edition" aria-label="Latest observation">
+        <div class="edition-head"><span>LATEST OBSERVATION</span><span class="edition-index">NO. 001</span></div>
+        <div class="edition-body">
+          <div class="edition-mark" aria-hidden="true">
+            <svg viewBox="0 0 260 220" role="img">
+              <g class="diagram-grid">
+                <path d="M0 22H260M0 66H260M0 110H260M0 154H260M0 198H260M22 0V220M66 0V220M110 0V220M154 0V220M198 0V220M242 0V220"/>
+              </g>
+              <g class="diagram-lines">
+                <path d="M22 154L66 110L110 154L154 66L198 110L242 22"/>
+                <path d="M22 66L66 110L110 66L154 154L198 110L242 198"/>
+              </g>
+              <g class="diagram-points"><circle cx="22" cy="154" r="5"/><circle cx="66" cy="110" r="5"/><circle cx="110" cy="154" r="5"/><circle cx="154" cy="66" r="5"/><circle cx="198" cy="110" r="5"/><circle cx="242" cy="22" r="5"/><circle cx="22" cy="66" r="5"/><circle cx="110" cy="66" r="5"/><circle cx="154" cy="154" r="5"/><circle cx="242" cy="198" r="5"/></g>
+            </svg>
+            <span class="diagram-caption">COLLECTION PATH / SCHEMATIC</span>
+          </div>
+          <div class="edition-stats">
+            <div><strong id="probes">—</strong><span>PUBLIC PROBES</span></div>
+            <div><strong id="countries">—</strong><span>COUNTRIES &amp; TERRITORIES</span></div>
+          </div>
+        </div>
+        <div class="edition-foot"><span id="freshness">Loading published snapshot…</span><span class="edition-status" id="snapshot-status">CONNECTING</span></div>
+      </aside>
+    </section>
+
+    <section class="reading-strip" aria-label="Snapshot summary">
+      <div><span class="strip-label">MEASUREMENT NODES</span><strong id="anchors">—</strong><small>RIPE Atlas anchors</small></div>
+      <div><span class="strip-label">NETWORKS LOOKED UP</span><strong id="asns">—</strong><small>RIPEstat ASN records</small></div>
+      <div><span class="strip-label">DATA FORMAT</span><strong>JSON</strong><small>Versioned, downloadable</small></div>
+      <div><span class="strip-label">COLLECTION</span><strong>6H</strong><small>Scheduled refresh interval</small></div>
+    </section>
+
+    <section id="coverage" class="content-section">
+      <div class="section-index"><span>01</span><span>GEOGRAPHY</span></div>
+      <div class="section-heading">
+        <h2>Where the probes<br><i>are.</i></h2>
+        <p>Participation is uneven by design and by circumstance. These counts describe the public RIPE Atlas network—not the number of people online, traffic share or service quality.</p>
+      </div>
+      <div class="coverage-layout">
+        <div class="country-panel">
+          <div class="panel-heading"><span>COUNTRY DISTRIBUTION</span><span>TOP 15 / BY PROBE COUNT</span></div>
+          <div id="country-bars" class="country-list"><p class="loading">Waiting for the observation file.</p></div>
+        </div>
+        <aside class="margin-note">
+          <span class="note-number">READING 01</span>
+          <h3>A probe is a vantage point, not a person.</h3>
+          <p>Counts reflect where volunteers and organisations operate measurement devices. They should not be read as a map of Internet access or national network performance.</p>
+          <a href="https://atlas.ripe.net/docs/apis/">RIPE Atlas API documentation ↗</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="networks" class="content-section">
+      <div class="section-index"><span>02</span><span>NETWORKS</span></div>
+      <div class="section-heading section-heading-inline">
+        <h2>The networks<br><i>in the sample.</i></h2>
+        <p>Autonomous System Numbers identify independently routed networks. The list is selected by probe representation; it is not a complete routing table.</p>
+      </div>
+      <div class="table-tools">
+        <label for="network-search">FIND A NETWORK</label>
+        <input id="network-search" type="search" placeholder="Search ASN or network name" autocomplete="off">
+        <span id="network-count">— RECORDS</span>
+      </div>
+      <div class="network-table-wrap">
+        <table>
+          <thead><tr><th scope="col">ASN</th><th scope="col">NETWORK / HOLDER</th><th scope="col">PROBES</th><th scope="col">ANNOUNCED</th><th scope="col">RECORD</th></tr></thead>
+          <tbody id="asn-rows"><tr><td colspan="5" class="loading">Waiting for the observation file.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="table-caption">SOURCE: RIPESTAT AS-OVERVIEW API · COUNTS: RIPE ATLAS PUBLIC PROBE RECORDS</p>
+    </section>
+
+    <section id="method" class="content-section">
+      <div class="section-index"><span>03</span><span>METHOD &amp; LIMITS</span></div>
+      <div class="section-heading">
+        <h2>Show the work.<br><i>Keep the limits.</i></h2>
+        <p>ATLAS is a small public-data project. Its job is to make source material easier to inspect—not to claim more certainty than the upstream data supports.</p>
+      </div>
+      <div class="method-grid">
+        <article><span class="method-letter">A</span><h3>Collect</h3><p>Read public, connected probe metadata from RIPE Atlas and selected ASN records from RIPEstat.</p><a href="https://atlas.ripe.net/docs/apis/">SOURCE 01 ↗</a></article>
+        <article><span class="method-letter">B</span><h3>Normalize</h3><p>Convert source responses into a versioned JSON snapshot with timestamps and source links.</p><a href="https://stat.ripe.net/docs/data-api/">SOURCE 02 ↗</a></article>
+        <article><span class="method-letter">C</span><h3>Check</h3><p>Check record identity, aggregate counts, coordinate bounds, schema and a SHA-256 digest.</p><span>LOCAL VALIDATION</span></article>
+        <article><span class="method-letter">D</span><h3>Publish</h3><p>Publish the observation and its history. A failed collection should leave the last good file intact.</p><span>PUBLIC ARCHIVE</span></article>
+      </div>
+      <div class="provenance">
+        <div class="provenance-title"><span>OBSERVATION PROVENANCE</span><span id="quality-status">AWAITING SNAPSHOT</span></div>
+        <p id="provenance">Source timestamps and collection notes will appear here.</p>
+      </div>
+      <div class="caveat">
+        <span>IMPORTANT LIMIT</span>
+        <p>RIPE Atlas coordinates are deliberately obfuscated by RIPE NCC. ATLAS does not attempt to reverse that process. Pagination reads a changing upstream service, so a completed collection is not an atomic, single-instant census.</p>
+      </div>
+    </section>
+
+    <section class="content-section history-section">
+      <div class="section-index"><span>04</span><span>TIME</span></div>
+      <div class="section-heading section-heading-inline">
+        <h2>A record of<br><i>change.</i></h2>
+        <p>Only changed snapshots are added to the history. A flat line or a gap is not evidence that the network itself stood still.</p>
+      </div>
+      <div id="history" class="history-list"><p class="loading">No history loaded.</p></div>
+    </section>
+
+    <section class="open-data">
+      <div><span class="open-kicker">THE DATA IS THE PRODUCT.</span><h2>Take it apart.</h2><p>Download the same files that power this page. No account, API key or proprietary viewer required.</p></div>
+      <div class="download-links"><a href="data/observatory.json">CURRENT SNAPSHOT <span>↓</span></a><a href="data/history.json">SNAPSHOT HISTORY <span>↓</span></a><a href="https://github.com/GraveEaterMadison/atlas-network-observatory">SOURCE CODE <span>↗</span></a></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="footer-mark" href="#">ATLAS<span>/</span></a>
+    <p>Independent project. Not affiliated with RIPE NCC.<br>Built for inspection, not spectacle.</p>
+    <a href="https://github.com/GraveEaterMadison/atlas-network-observatory">GITHUB REPOSITORY ↗</a>
+    <span class="copyright">© 2026</span>
+  </footer>
+</body>
+</html>
