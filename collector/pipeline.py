@@ -6,6 +6,8 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+from collector.validation import validate_snapshot
+
 UA = "ATLAS-Network-Observatory/0.1 (+https://github.com/GraveEaterMadison/atlas-network-observatory)"
 ATLAS = "https://atlas.ripe.net/api/v2/probes/"
 RIPESTAT = "https://stat.ripe.net/data/as-overview/data.json"
@@ -42,7 +44,7 @@ def fetch_probes(max_pages=30):
         if not isinstance(results, list):
             raise RuntimeError("RIPE Atlas response has no results array")
         for p in results:
-            if not isinstance(p, dict) or p.get("is_public") is False or p.get("id") is None:
+            if not isinstance(p, dict) or p.get("is_public") is not True or p.get("id") is None:
                 continue
             def num(v):
                 return float(v) if isinstance(v, (int,float)) and not isinstance(v,bool) else None
@@ -128,6 +130,8 @@ def run(out):
     canonical=json.dumps(core,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()
     digest=hashlib.sha256(canonical).hexdigest()
     snapshot={**core,"sha256":digest}
+    # Validate the complete candidate before touching either last-known-good file.
+    validate_snapshot(snapshot)
     old_path=out/"observatory.json"
     history_path=out/"history.json"
     history=[]
