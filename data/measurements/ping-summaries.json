@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": null,
+  "methodology": {
+    "selection": "Top 8 public ping measurements by scheduled probe count",
+    "summary_window_hours": 24,
+    "results_filter": "public_only=true",
+    "latency": "All packet RTT values; RIPE Atlas seconds converted to milliseconds",
+    "loss": "Packets without a valid RTT divided by all returned packet entries",
+    "transformation_version": "1.0.0",
+    "limitations": [
+      "Initial empty feed; populated by the first successful scheduled refresh."
+    ]
+  },
+  "count": 0,
+  "summaries": [],
+  "errors": []
+}
