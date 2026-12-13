@@ -26,6 +26,9 @@ jobs:
           python-version: '3.12'
       - name: Collect public measurements metadata
         run: python -m collector.pipeline --output data
+      - name: Refresh public measurement registry (read-only)
+        continue-on-error: true
+        run: python -m collector.measurements --output data/measurements
       - name: Run regression tests and validate the published snapshot
         run: |
           python -m collector.validation data/observatory.json
@@ -42,7 +45,7 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git stash pop
-          git add data/observatory.json data/history.json data/snapshots data/deltas data/api
+          git add data/observatory.json data/history.json data/snapshots data/deltas data/api data/measurements
           if ! git diff --cached --quiet; then
             git commit -m "data: refresh public network observations"
             git push origin HEAD:main
@@ -55,6 +58,7 @@ jobs:
           if [ -d data/snapshots ]; then cp -R data/snapshots site/data/; fi
           if [ -d data/deltas ]; then cp -R data/deltas site/data/; fi
           if [ -d data/api ]; then cp -R data/api site/data/; fi
+          if [ -d data/measurements ]; then mkdir -p site/data/measurements && cp -R data/measurements/. site/data/measurements/; fi
       - uses: actions/configure-pages@v6
         with:
           enablement: true
