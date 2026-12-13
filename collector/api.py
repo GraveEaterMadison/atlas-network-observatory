@@ -27,7 +27,8 @@ def query_events(events, since=None, until=None, event_type=None, country=None, 
     def parse(value):
         if not value:
             return None
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed.replace(tzinfo=__import__("datetime").timezone.utc) if parsed.tzinfo is None else parsed
     start, end = parse(since), parse(until)
     output = []
     for event in events:
