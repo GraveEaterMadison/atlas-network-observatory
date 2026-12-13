@@ -131,7 +131,7 @@ def create_app(registry: Registry, *, admin_token: str):
             # Log only the exception class; never log credentials, bodies or exception text.
             errors = environ.get("wsgi.errors")
             if errors is not None:
-                errors.write("ATLAS registry internal error: " + type(exc).__name__ + "\\n")
+                errors.write("ATLAS registry internal error: " + type(exc).__name__ + chr(10))
             return response(start_response, "500 Internal Server Error", {"error": "internal server error"})
 
     return app
