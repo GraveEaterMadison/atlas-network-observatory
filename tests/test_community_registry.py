@@ -39,7 +39,7 @@ class RegistryTests(unittest.TestCase):
         raw = b"" if body is None else json.dumps(body).encode("utf-8")
         environ = {
             "REQUEST_METHOD": method, "PATH_INFO": path,
-            "CONTENT_LENGTH": str(len(raw)) if method in {"POST", "PUT", "PATCH"} else "",
+            "CONTENT_LENGTH": (str(len(raw)) if body is not None else "") if method in {"POST", "PUT", "PATCH"} else "",
             "CONTENT_TYPE": content_type, "wsgi.input": BytesIO(raw),
         }
         if token:
