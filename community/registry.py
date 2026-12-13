@@ -220,14 +220,17 @@ class Registry:
             node = db.execute("SELECT * FROM nodes WHERE node_id=?", (node_id,)).fetchone()
             if node is None or node["revoked_at"] is not None:
                 raise RegistryError("unknown or revoked node")
-            if not self._consume_rate_limit(db, "node:" + node_id, now):
-                raise RegistryError("node rate limit exceeded")
             try:
                 verify_rotation_statement(statement, bytes(node["public_key_pem"]))
             except ProtocolError as exc:
                 raise RegistryError(str(exc)) from exc
-            db.execute("UPDATE nodes SET public_key_pem=?,key_id=?,updated_at=? WHERE node_id=?",
-                       (new_public_key_pem, new_key_id, now, node_id))
+            if not self._consume_rate_limit(db, "node:" + node_id, now):
+                raise RateLimitError("node rate limit exceeded")
+            try:
+                db.execute("UPDATE nodes SET public_key_pem=?,key_id=?,updated_at=? WHERE node_id=?",
+                           (new_public_key_pem, new_key_id, now, node_id))
+            except sqlite3.IntegrityError as exc:
+                raise RegistryError("replacement public key is already registered") from exc
             self._event(db, node_id, "key_rotated", {"key_id": new_key_id})
         return new_key_id
 
