@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "atlas-community-registry",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "atlas-community-registry",
+    "database_id": "ac7301f0-342a-4c6e-89b7-26c6748a560c",
+    "migrations_dir": "migrations"
+  }]
+}
