@@ -36,10 +36,12 @@ Milestones are complete only when implementation, tests and acceptance criteria 
 - [x] Threat model and operational deployment/launch guide
 
 **Still required before production enrollment**
-- [ ] Single-use enrollment invitations, scoped operator roles and MFA/SSO
+- [x] Single-use, expiring enrollment invitations; only token digests are stored
+- [ ] Scoped operator roles and MFA/SSO through a trusted identity provider
 - [ ] Independent security and privacy review; penetration/fuzz/load testing
 - [ ] Proxy-level per-client rate limits, abuse monitoring, alerting and incident response
-- [ ] Production host, TLS reverse proxy, firewall, secrets manager and least-privilege service account
+- [x] Example hardened systemd unit, loopback Gunicorn config and Nginx TLS/OIDC/per-client-rate-limit templates
+- [ ] Provision and validate production host, TLS reverse proxy, firewall, secrets manager and least-privilege service account
 - [ ] Encrypted backup, restore drills, disaster recovery and backup-expiry deletion policy
 - [ ] Reproducible signed agent builds, SBOM and provenance attestations
 - [ ] Public consent/terms, abuse contact, privacy and retention policy
