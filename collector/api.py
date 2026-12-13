@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from collector.temporal import events_csv, flatten_events
@@ -28,7 +28,7 @@ def query_events(events, since=None, until=None, event_type=None, country=None, 
         if not value:
             return None
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        return parsed.replace(tzinfo=__import__("datetime").timezone.utc) if parsed.tzinfo is None else parsed
+        return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed
     start, end = parse(since), parse(until)
     output = []
     for event in events:
