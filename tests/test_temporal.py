@@ -7,7 +7,7 @@ from collector.api import query_events
 
 
 def snapshot(at, probes, asns=None, routing=None, probe_states=None):
-    return {
+    value = {
         "generated_at": at,
         "sha256": at.replace("-", "").ljust(64, "0")[:64],
         "quality": {"pagination_complete": True},
