@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from community.protocol import (
-    OPAQUE_ID, ProtocolError, public_key_fingerprint, verify_report, verify_rotation_statement,
+    OPAQUE_ID, ProtocolError, canonical_json, public_key_fingerprint, verify_report, verify_rotation_statement,
 )
 
 
@@ -196,7 +196,7 @@ class Registry:
                 raise RegistryError(str(exc)) from exc
             if not self._consume_rate_limit(db, "node:" + node_id, now):
                 raise RateLimitError("node rate limit exceeded")
-            encoded = json.dumps(report, sort_keys=True, separators=(",", ":"), allow_nan=False)
+            encoded = canonical_json(report).decode("utf-8")
             digest = hashlib.sha256(encoded.encode("utf-8")).hexdigest()
             report_id = uuid.uuid4().hex
             try:
