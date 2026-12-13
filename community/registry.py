@@ -24,6 +24,10 @@ class RegistryError(ValueError):
     pass
 
 
+class RateLimitError(RegistryError):
+    pass
+
+
 class Registry:
     def __init__(self, database: str | Path, *, rate_limit: int = 60, rate_window: int = 60):
         if rate_limit < 1 or rate_window < 1:
@@ -122,7 +126,10 @@ class Registry:
             key_id = public_key_fingerprint(public_key_pem)
         except (ProtocolError, ValueError, TypeError) as exc:
             raise RegistryError("invalid Ed25519 public key") from exc
-        digest = hashlib.sha256(invitation_token.encode("ascii", errors="strict")).hexdigest()
+        try:
+            digest = hashlib.sha256(invitation_token.encode("ascii", errors="strict")).hexdigest()
+        except UnicodeEncodeError as exc:
+            raise RegistryError("invalid or expired enrollment invitation") from exc
         now = int(time.time())
         node_id = uuid.uuid4().hex
         with self._connection() as db:
@@ -168,7 +175,7 @@ class Registry:
             if node["revoked_at"] is not None:
                 raise RegistryError("node is revoked")
             if not self._consume_rate_limit(db, "node:" + node_id, now):
-                raise RegistryError("node rate limit exceeded")
+                raise RateLimitError("node rate limit exceeded")
             try:
                 verify_report(report, bytes(node["public_key_pem"]))
             except ProtocolError as exc:
