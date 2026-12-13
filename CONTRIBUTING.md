@@ -12,11 +12,10 @@ ATLAS is an evidence-first public infrastructure project. Contributions should i
 
 ## Local checks
 
-```bash
-python -m unittest discover -s tests -v
-python -m compileall -q collector tests
-node --check web/app.js
-```
+    python -m pip install -r requirements.txt
+    python -m unittest discover -s tests -v
+    python -m compileall -q collector community tests
+    node --check web/app.js
 
 ## Data correctness rules
 
@@ -30,7 +29,9 @@ node --check web/app.js
 
 ## Community nodes
 
-Node agents are not accepted in the current release. A future node contribution must wait for a published threat model, opt-in consent flow, signed report format, revocation design, network egress controls and privacy review.
+Community-node participation remains disabled. The M3 protocol preview provides local Ed25519 key generation, signed report envelopes, credential-rotation proofs and verifier-side revocation checks. The helper does not run probes, install a service, schedule itself, listen on a port or upload reports.
+
+Do not submit live node telemetry. Before enrollment can open, ATLAS still needs a reviewed registry service, operator consent and verification UX, revocation and deletion operations, reproducible signed builds, server-side replay protection, rate limits, strict egress safeguards, abuse reporting and independent privacy/security review. See docs/COMMUNITY_NODE_THREAT_MODEL.md.
 
 ## Pull request expectations
 
