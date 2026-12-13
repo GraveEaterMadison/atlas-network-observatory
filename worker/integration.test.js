@@ -4,7 +4,7 @@ import { spawn, spawnSync } from "node:child_process";
 
 const token = "atlas-local-integration-test-token-".padEnd(48, "x");
 const base = "http://127.0.0.1:8787";
-const apply = spawnSync("npx", ["wrangler", "d1", "migrations", "apply", "atlas-community-registry", "--local", "--yes"], { stdio: "inherit" });
+const apply = spawnSync("npx", ["wrangler", "d1", "migrations", "apply", "atlas-community-registry", "--local", "--force"], { stdio: "inherit" });
 assert.equal(apply.status, 0, "D1 local migrations must apply");
 const server = spawn("npx", ["wrangler", "dev", "--local", "--ip", "127.0.0.1", "--port", "8787", "--var", "REGISTRY_ENABLED:true", "--var", "ATLAS_ADMIN_TOKEN:" + token], { stdio: "ignore" });
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
