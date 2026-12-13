@@ -15,7 +15,7 @@ ATLAS is an evidence-first public observatory for Internet infrastructure. It tu
 - Publish historical JSON/CSV event feeds and query retained event archives locally.
 - Catalogue public RIPE Atlas measurements and publish reproducible ping latency/loss summaries with exact windows, observed probe IDs and transformation versions.
 - Provide a responsive static website with coverage, ASN, measurement and provenance views.
-- Provide a Cloudflare Workers + D1 community registry API with invitation-gated node enrollment, RFC 8785 / Ed25519-signed aggregate reports, persistent duplicate detection, key rotation, revocation publication, contribution deletion, public read feeds and D1-backed throttles. Registry routes remain disabled until operational launch approval.
+- Provide a Cloudflare Workers + D1 community registry API with invitation-gated node enrollment, protocol v2 RFC 8785 / Ed25519-signed aggregate reports, persistent duplicate detection, key rotation, revocation publication, contribution deletion, public read feeds and D1-backed throttles. Registry routes remain disabled until operational launch approval.
 
 ## Architecture
 RIPE Atlas public REST API + RIPEstat Data API → collector → validation → compressed immutable snapshots → temporal event engine → JSON/CSV historical API → static site / GitHub Pages.
