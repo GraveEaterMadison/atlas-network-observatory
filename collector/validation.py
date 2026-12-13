@@ -146,6 +146,55 @@ def validate_snapshot(snapshot):
         raise ValueError("RIPEstat source record count does not match records")
     if not isinstance(quality.get("ripestat_partial_errors"), list):
         raise ValueError("RIPEstat partial errors must be recorded as a list")
+    probe_states = snapshot.get("probe_states")
+    if probe_states is not None:
+        if not isinstance(probe_states, list) or not probe_states:
+            raise ValueError("probe_states must be a non-empty list when present")
+        state_ids = []
+        for record in probe_states:
+            if not isinstance(record, dict):
+                raise ValueError("Every public probe state must be an object")
+            probe_id = record.get("id")
+            if isinstance(probe_id, bool) or not isinstance(probe_id, int) or probe_id <= 0:
+                raise ValueError("Public probe state IDs must be positive integers")
+            if "status" not in record:
+                raise ValueError(f"Public probe {probe_id} is missing status")
+            state_ids.append(probe_id)
+        if len(state_ids) != len(set(state_ids)):
+            raise ValueError("Duplicate public probe state records detected")
+        if quality.get("probe_state_pagination_complete") is not True:
+            raise ValueError("Public probe state pagination must be explicitly complete")
+        if isinstance(quality.get("probe_state_duplicate_records"), bool) or not isinstance(quality.get("probe_state_duplicate_records"), int) or quality["probe_state_duplicate_records"] < 0:
+            raise ValueError("probe_state_duplicate_records must be a non-negative integer")
+    routing = snapshot.get("routing")
+    if routing is not None:
+        if not isinstance(routing, list):
+            raise ValueError("routing must be a list when present")
+        routing_ids = []
+        for record in routing:
+            if not isinstance(record, dict):
+                raise ValueError("Every routing record must be an object")
+            asn = record.get("asn")
+            if isinstance(asn, bool) or not isinstance(asn, int) or asn <= 0:
+                raise ValueError("Routing ASN identifiers must be positive integers")
+            routing_ids.append(asn)
+            if not isinstance(record.get("routing_status"), dict):
+                raise ValueError(f"Routing status for AS{asn} must be an object")
+            prefixes = record.get("announced_prefixes")
+            if not isinstance(prefixes, list) or any(not isinstance(p, str) for p in prefixes):
+                raise ValueError(f"Announced prefixes for AS{asn} must be a string list")
+            if len(prefixes) != len(set(prefixes)):
+                raise ValueError(f"Duplicate announced prefixes for AS{asn}")
+            sources_record = record.get("sources")
+            if not isinstance(sources_record, dict) or not all(
+                isinstance(sources_record.get(key), str) and sources_record[key].startswith("https://")
+                for key in ("routing_status", "announced_prefixes")
+            ):
+                raise ValueError(f"Routing source URLs for AS{asn} are missing")
+        if len(routing_ids) != len(set(routing_ids)):
+            raise ValueError("Duplicate routing ASN records detected")
+    if "ripestat_routing_partial_errors" in quality and not isinstance(quality["ripestat_routing_partial_errors"], list):
+        raise ValueError("RIPEstat routing partial errors must be recorded as a list")
     return True
 
 

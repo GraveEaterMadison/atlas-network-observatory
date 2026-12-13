@@ -1,12 +1,13 @@
 """ATLAS public RIPE Atlas + RIPEstat snapshot collector (stdlib only)."""
 from __future__ import annotations
-import argparse, hashlib, json, os, tempfile, time, urllib.error, urllib.parse, urllib.request
+import argparse, gzip, hashlib, json, os, tempfile, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 from collector.validation import validate_snapshot
+from collector.temporal import build_delta, events_csv
 
 UA = "ATLAS-Network-Observatory/0.1 (+https://github.com/GraveEaterMadison/atlas-network-observatory)"
 ATLAS = "https://atlas.ripe.net/api/v2/probes/"
@@ -35,10 +36,13 @@ def get_json(url, retries=3):
             raise RuntimeError(f"Upstream request failed: {url}: {exc}") from exc
     raise RuntimeError(f"Retries exhausted: {url}")
 
-def fetch_probes(max_pages=30):
+def fetch_probes(max_pages=30, connected_only=True):
     records_by_id, page, duplicate_count = {}, 1, 0
     while page <= max_pages:
-        params = urllib.parse.urlencode({"is_public":"true","status":"1","page":page,"page_size":500,"fields":FIELDS,"format":"json"})
+        query = {"is_public":"true","page":page,"page_size":500,"fields":FIELDS,"format":"json"}
+        if connected_only:
+            query["status"] = "1"
+        params = urllib.parse.urlencode(query)
         payload = get_json(f"{ATLAS}?{params}")
         results = payload.get("results")
         if not isinstance(results, list):
@@ -98,6 +102,90 @@ def fetch_asns(asns):
         raise RuntimeError("RIPEstat returned no usable ASN records")
     return output, errors
 
+def fetch_routing(asns):
+    """Collect bounded RIPEstat routing-status and announced-prefix observations."""
+    selected = sorted(set(int(a) for a in asns if isinstance(a, int) and a > 0))[:24]
+    output, errors = [], []
+
+    def fetch_one(asn):
+        resource = f"AS{asn}"
+        common = {"resource": resource, "sourceapp": "atlas-network-observatory"}
+        status_url = "https://stat.ripe.net/data/routing-status/data.json?" + urllib.parse.urlencode(common)
+        prefixes_url = "https://stat.ripe.net/data/announced-prefixes/data.json?" + urllib.parse.urlencode(common)
+        status_payload = get_json(status_url)
+        prefixes_payload = get_json(prefixes_url)
+        if status_payload.get("status") not in (None, "ok"):
+            raise RuntimeError(f"routing-status: {status_payload.get('message', status_payload.get('status'))}")
+        if prefixes_payload.get("status") not in (None, "ok"):
+            raise RuntimeError(f"announced-prefixes: {prefixes_payload.get('message', prefixes_payload.get('status'))}")
+        status_data = status_payload.get("data") or {}
+        prefix_data = prefixes_payload.get("data") or {}
+        prefixes = sorted({item.get("prefix") for item in prefix_data.get("prefixes", [])
+                           if isinstance(item, dict) and isinstance(item.get("prefix"), str)})
+        return {
+            "asn": asn,
+            "query_time": status_payload.get("time") or status_data.get("query_time"),
+            "routing_status": {
+                "first_seen": status_data.get("first_seen"),
+                "last_seen": status_data.get("last_seen"),
+                "visibility": status_data.get("visibility") or {},
+                "announced_space": status_data.get("announced_space") or {},
+                "observed_neighbours": status_data.get("observed_neighbours"),
+            },
+            "announced_prefixes": prefixes,
+            "prefix_query": {
+                "query_starttime": prefix_data.get("query_starttime"),
+                "query_endtime": prefix_data.get("query_endtime"),
+                "min_peers_seeing": 10,
+            },
+            "sources": {"routing_status": status_url, "announced_prefixes": prefixes_url},
+            "response_versions": {
+                "routing_status": status_payload.get("version"),
+                "announced_prefixes": prefixes_payload.get("version"),
+            },
+        }
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        futures = {executor.submit(fetch_one, asn): asn for asn in selected}
+        for future in as_completed(futures):
+            asn = futures[future]
+            try:
+                output.append(future.result())
+            except Exception as exc:
+                errors.append(f"AS{asn}: {exc}")
+    output.sort(key=lambda item: item["asn"])
+    if not output:
+        raise RuntimeError("RIPEstat routing endpoints returned no usable records")
+    return output, errors
+
+
+def atomic_write_gzip(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as raw:
+            with gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as handle:
+                handle.write(json.dumps(value, sort_keys=True, ensure_ascii=False).encode("utf-8"))
+        os.replace(tmp, path)
+    except Exception:
+        try: os.unlink(tmp)
+        except FileNotFoundError: pass
+        raise
+
+
+def atomic_write_text(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as handle:
+            handle.write(value)
+        os.replace(tmp, path)
+    except Exception:
+        try: os.unlink(tmp)
+        except FileNotFoundError: pass
+        raise
+
+
 def atomic_write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
@@ -112,25 +200,31 @@ def atomic_write(path, value):
 
 def run(out):
     probes, pages, duplicate_probe_records = fetch_probes()
+    probe_states, state_pages, state_duplicates = fetch_probes(max_pages=100, connected_only=False)
     if not probes:
         raise RuntimeError("No public connected probes returned; keeping previous snapshot")
     countries = Counter(p["country"] for p in probes if p["country"])
     asn_counts = Counter(p["asn_v4"] for p in probes if p["asn_v4"])
     summary_asns = [{"asn":int(k),"probes":v} for k,v in asn_counts.most_common(50)]
     asns, errors = fetch_asns([x["asn"] for x in summary_asns])
+    routing, routing_errors = fetch_routing([x["asn"] for x in summary_asns])
     now = datetime.now(timezone.utc).isoformat()
     core = {
       "schema_version":SCHEMA,"generated_at":now,
-      "sources":{"ripe_atlas":{"collected_at":now,"url":ATLAS,"pages_read":pages},
-                 "ripestat":{"collected_at":now,"url":RIPESTAT,"records":len(asns)}},
+      "sources":{"ripe_atlas":{"collected_at":now,"url":ATLAS,"pages_read":pages,
+                               "probe_state_pages_read":state_pages},
+                 "ripestat":{"collected_at":now,"url":RIPESTAT,"records":len(asns)},
+                 "ripestat_routing":{"collected_at":now,"records":len(routing)}},
       "summary":{"probe_count":len(probes),"anchor_count":sum(p["is_anchor"] for p in probes),
                  "country_count":len(countries),
                  "countries":[{"code":k,"probes":v} for k,v in countries.most_common()],
                  "asns":summary_asns},
-      "probes":probes,"asns":asns,
+      "probes":probes,"probe_states":probe_states,"asns":asns,"routing":routing,
       "quality":{"pagination_complete":True,"census_is_snapshot_consistent":False,
-                 "duplicate_probe_records":duplicate_probe_records,"public_records_only":True,
-                 "coordinates_are_source_obfuscated":True,"ripestat_partial_errors":errors}
+                 "duplicate_probe_records":duplicate_probe_records,"probe_state_duplicate_records":state_duplicates,
+                 "probe_state_pagination_complete":True,"public_records_only":True,
+                 "coordinates_are_source_obfuscated":True,"ripestat_partial_errors":errors,
+                 "ripestat_routing_partial_errors":routing_errors}
     }
     canonical=json.dumps(core,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()
     digest=hashlib.sha256(canonical).hexdigest()
@@ -139,6 +233,47 @@ def run(out):
     validate_snapshot(snapshot)
     old_path=out/"observatory.json"
     history_path=out/"history.json"
+    snapshots_dir = out / "snapshots"
+    deltas_dir = out / "deltas"
+    snapshots_dir.mkdir(parents=True, exist_ok=True)
+    deltas_dir.mkdir(parents=True, exist_ok=True)
+    previous = None
+    if old_path.exists():
+        try:
+            candidate = json.loads(old_path.read_text(encoding="utf-8"))
+            validate_snapshot(candidate)
+            if candidate.get("sha256") != digest:
+                previous = candidate
+        except (OSError, json.JSONDecodeError, ValueError):
+            previous = None
+    archive_name = f"{digest}.json.gz"
+    archive_path = snapshots_dir / archive_name
+    if not archive_path.exists():
+        atomic_write_gzip(archive_path, snapshot)
+    if previous is not None:
+        previous_name = f"{previous['sha256']}.json.gz"
+        previous_path = snapshots_dir / previous_name
+        if not previous_path.exists():
+            atomic_write_gzip(previous_path, previous)
+        delta = build_delta(previous, snapshot, f"data/snapshots/{previous_name}", f"data/snapshots/{archive_name}")
+        delta_name = f"{now[:10]}-{digest[:12]}.json"
+        atomic_write(deltas_dir / delta_name, delta)
+        delta_files = sorted(deltas_dir.glob("*.json"))
+        for stale in delta_files[:-180]:
+            stale.unlink()
+        all_events = []
+        for path in sorted(deltas_dir.glob("*.json")):
+            try:
+                value = json.loads(path.read_text(encoding="utf-8"))
+                all_events.extend(value.get("events", []))
+            except (OSError, json.JSONDecodeError):
+                continue
+        atomic_write(out / "api" / "events.json", {
+            "schema_version": "1.0.0", "generated_at": now,
+            "count": len(all_events), "deltas_retained": min(len(delta_files), 180),
+            "events": all_events,
+        })
+        atomic_write_text(out / "api" / "events.csv", events_csv(all_events))
     history=[]
     if history_path.exists():
         try:

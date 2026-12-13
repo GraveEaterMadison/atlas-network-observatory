@@ -11,13 +11,13 @@ Milestones are complete only when implementation, tests and acceptance criteria 
 - [x] CI, scheduled refresh, security audit and Dependabot
 
 ## M1 — Temporal network intelligence
-- [ ] Daily deltas for probe state, country and ASN changes
-- [ ] RIPEstat routing status and announced-prefix snapshots
-- [ ] Event model distinguishing source change, observation gap and inferred anomaly
-- [ ] Confidence and coverage fields for every derived claim
-- [ ] Queryable historical API and CSV export
+- [x] Temporal deltas for public probe state, country and ASN changes (generated on each scheduled refresh)
+- [x] RIPEstat routing status and announced-prefix snapshots
+- [x] Event model distinguishing source change, observation gap and inferred anomaly
+- [x] Confidence and coverage fields for every derived claim
+- [x] Queryable historical JSON API and CSV export
 
-Acceptance: every detected change links to two raw source snapshots and can be independently reproduced.
+Acceptance: met by digest-addressed compressed raw snapshots, two-source references on every event, and regression tests for probe and routing deltas. Historical exports are queryable through the CLI and published JSON/CSV feeds.
 
 ## M2 — Reproducible measurement registry
 - [ ] Catalogue existing public RIPE Atlas measurements

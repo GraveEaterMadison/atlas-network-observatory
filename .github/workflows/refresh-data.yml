@@ -42,7 +42,7 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git stash pop
-          git add data/observatory.json data/history.json
+          git add data/observatory.json data/history.json data/snapshots data/deltas data/api
           if ! git diff --cached --quiet; then
             git commit -m "data: refresh public network observations"
             git push origin HEAD:main
@@ -52,6 +52,9 @@ jobs:
           mkdir -p site/data
           cp web/* site/
           cp data/observatory.json data/history.json site/data/
+          if [ -d data/snapshots ]; then cp -R data/snapshots site/data/; fi
+          if [ -d data/deltas ]; then cp -R data/deltas site/data/; fi
+          if [ -d data/api ]; then cp -R data/api site/data/; fi
       - uses: actions/configure-pages@v6
         with:
           enablement: true
