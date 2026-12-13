@@ -119,8 +119,11 @@ class Registry:
                 "INSERT INTO enrollment_invitations(token_digest,created_at,expires_at) VALUES(?,?,?)",
                 (digest, now, now + ttl_seconds),
             )
-            db.execute("DELETE FROM enrollment_invitations WHERE expires_at < ? AND used_at IS NOT NULL",
-                       (now - 30 * 86400,))
+            db.execute(
+                """DELETE FROM enrollment_invitations
+                   WHERE expires_at < ? AND (used_at IS NULL OR used_at < ?)""",
+                (now, now - 30 * 86400),
+            )
         return token, now + ttl_seconds
 
     def enroll_with_invitation(self, invitation_token: str, public_key_pem: bytes) -> str:
