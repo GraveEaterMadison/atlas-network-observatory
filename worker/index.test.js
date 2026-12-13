@@ -14,6 +14,35 @@ test("health endpoint reports registry remains disabled until launch approval", 
   assert.equal(body.registry_enabled, false);
 });
 
+test("admin database health rejects missing or incorrect bearer tokens", async () => {
+  const env = { DB: { prepare() { throw new Error("database must not be queried before auth"); } }, ATLAS_ADMIN_TOKEN: "a".repeat(48), REGISTRY_ENABLED: "false" };
+  for (const authorization of [undefined, "Bearer " + "b".repeat(48)]) {
+    const headers = authorization ? { authorization } : {};
+    const response = await worker.fetch(new Request("https://atlas.example/admin/health", { headers }), env);
+    assert.equal(response.status, 401);
+  }
+});
+
+test("admin database health reports required D1 tables without enabling registry", async () => {
+  const expected = ["enrollment_invitations", "lifecycle_events", "nodes", "rate_windows", "reports"];
+  const env = {
+    ATLAS_ADMIN_TOKEN: "a".repeat(48),
+    REGISTRY_ENABLED: "false",
+    DB: {
+      prepare(sql) {
+        if (sql.includes("INSERT INTO rate_windows")) return { bind() { return this; }, async first() { return { hits: 1 }; } };
+        if (sql.includes("DELETE FROM rate_windows")) return { bind() { return this; }, async run() { return { success: true }; } };
+        assert.match(sql, /sqlite_master/);
+        return { bind(...args) { assert.deepEqual(args, expected); return this; }, async all() { return { results: expected.map(name => ({ name })) }; } };
+      }
+    }
+  };
+  const response = await worker.fetch(new Request("https://atlas.example/admin/health", { headers: { authorization: "Bearer " + env.ATLAS_ADMIN_TOKEN } }), env);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { status: "ok", database: "connected", schema_ready: true, tables: expected, missing: [] });
+  assert.equal(env.REGISTRY_ENABLED, "false");
+});
+
 test("all registry routes fail closed while launch flag is off", async () => {
   for (const path of ["/v1/enroll", "/v1/reports", "/v1/invitations", "/v1/revocations", "/v1/registry"]) {
     const response = await worker.fetch(new Request("https://atlas.example" + path), disabledEnv);
