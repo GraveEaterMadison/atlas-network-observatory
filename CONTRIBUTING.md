@@ -29,9 +29,11 @@ ATLAS is an evidence-first public infrastructure project. Contributions should i
 
 ## Community nodes
 
-Community-node participation remains disabled. The M3 protocol preview provides local Ed25519 key generation, signed report envelopes, credential-rotation proofs and verifier-side revocation checks. The helper does not run probes, install a service, schedule itself, listen on a port or upload reports.
+The M3 branch contains an implementation preview: local Ed25519 key generation and report signing, a transactional SQLite registry, signed report verification, duplicate detection, credential rotation, revocation publication, operator-gated contribution deletion and basic rate limits.
 
-Do not submit live node telemetry. Before enrollment can open, ATLAS still needs a reviewed registry service, operator consent and verification UX, revocation and deletion operations, reproducible signed builds, server-side replay protection, rate limits, strict egress safeguards, abuse reporting and independent privacy/security review. See docs/COMMUNITY_NODE_THREAT_MODEL.md.
+The registry does not run probes or execute contributor code. Its report schema excludes browsing history, URLs, DNS query names, page contents, request bodies, cookies, credentials and user payloads. It stores signed aggregate reports and minimal lifecycle audit events. Contribution deletion removes stored report JSON but retains minimal audit metadata; backup expiry is an operator responsibility.
+
+**Community enrollment is not open.** Do not deploy the service publicly or submit real telemetry until the deployment guide's TLS, firewall, secrets, backups, abuse response, independent security/privacy review and staging acceptance gates are completed. See docs/COMMUNITY_NODE_THREAT_MODEL.md and docs/COMMUNITY_REGISTRY_OPERATIONS.md.
 
 ## Pull request expectations
 
