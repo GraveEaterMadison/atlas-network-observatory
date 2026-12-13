@@ -30,6 +30,8 @@ test("admin database health reports required D1 tables without enabling registry
     REGISTRY_ENABLED: "false",
     DB: {
       prepare(sql) {
+        if (sql.includes("INSERT INTO rate_windows")) return { bind() { return this; }, async first() { return { hits: 1 }; } };
+        if (sql.includes("DELETE FROM rate_windows")) return { bind() { return this; }, async run() { return { success: true }; } };
         assert.match(sql, /sqlite_master/);
         return { bind(...args) { assert.deepEqual(args, expected); return this; }, async all() { return { results: expected.map(name => ({ name })) }; } };
       }
