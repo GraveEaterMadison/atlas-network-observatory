@@ -8,6 +8,7 @@ import base64
 import hashlib
 import json
 import math
+import re
 from datetime import datetime, timezone
 from typing import Any
 
@@ -18,6 +19,7 @@ PROTOCOL_VERSION = 1
 MAX_REPORT_BYTES = 64 * 1024
 MAX_REPORT_LIFETIME_SECONDS = 3600
 CLOCK_SKEW_SECONDS = 300
+OPAQUE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$")
 ALLOWED_KINDS = {"ping", "dns", "tls", "http"}
 ALLOWED_FIELDS = {
     "ping": {"rtt_ms", "loss_pct", "success", "sample_count"},
@@ -25,6 +27,7 @@ ALLOWED_FIELDS = {
     "tls": {"success", "handshake_ms", "tls_version", "sample_count"},
     "http": {"success", "status_code", "latency_ms", "sample_count"},
 }
+COUNT_FIELDS = {"sample_count", "answer_count", "status_code"}
 
 
 class ProtocolError(ValueError):
@@ -32,8 +35,11 @@ class ProtocolError(ValueError):
 
 
 def canonical_json(value: dict[str, Any]) -> bytes:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
-                      allow_nan=False).encode("utf-8")
+    try:
+        return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                          allow_nan=False).encode("utf-8")
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ProtocolError("payload is not canonical-JSON serializable") from exc
 
 
 def _parse_time(value: str) -> datetime:
@@ -49,12 +55,14 @@ def _parse_time(value: str) -> datetime:
 
 
 def _validate_payload(payload: dict[str, Any]) -> None:
-    if set(payload) != {"protocol_version", "node_id", "issued_at", "expires_at", "measurements"}:
+    if not isinstance(payload, dict) or set(payload) != {
+        "protocol_version", "node_id", "issued_at", "expires_at", "measurements"
+    }:
         raise ProtocolError("unexpected or missing report fields")
-    if payload["protocol_version"] != PROTOCOL_VERSION:
+    if type(payload["protocol_version"]) is not int or payload["protocol_version"] != PROTOCOL_VERSION:
         raise ProtocolError("unsupported protocol version")
     node_id = payload["node_id"]
-    if not isinstance(node_id, str) or not 1 <= len(node_id) <= 64:
+    if not isinstance(node_id, str) or not OPAQUE_ID.fullmatch(node_id) or len(node_id) > 64:
         raise ProtocolError("node_id must be a non-empty opaque identifier")
     issued, expires = _parse_time(payload["issued_at"]), _parse_time(payload["expires_at"])
     lifetime = (expires - issued).total_seconds()
@@ -64,27 +72,38 @@ def _validate_payload(payload: dict[str, Any]) -> None:
     if not isinstance(measurements, list) or len(measurements) > 100:
         raise ProtocolError("measurements must be a list of at most 100 entries")
     for item in measurements:
-        if not isinstance(item, dict) or set(item) - {"kind", "target_id", "values"}:
-            raise ProtocolError("measurement contains unsupported fields")
-        kind, target_id, values = item.get("kind"), item.get("target_id"), item.get("values")
-        if kind not in ALLOWED_KINDS:
+        if not isinstance(item, dict) or set(item) != {"kind", "target_id", "values"}:
+            raise ProtocolError("measurement contains unsupported or missing fields")
+        kind, target_id, values = item["kind"], item["target_id"], item["values"]
+        if not isinstance(kind, str) or kind not in ALLOWED_KINDS:
             raise ProtocolError("unsupported measurement kind")
-        if not isinstance(target_id, str) or not 1 <= len(target_id) <= 80:
+        if not isinstance(target_id, str) or not OPAQUE_ID.fullmatch(target_id):
             raise ProtocolError("target_id must be an opaque registry identifier")
         if not isinstance(values, dict) or not values or set(values) - ALLOWED_FIELDS[kind]:
             raise ProtocolError("measurement values contain unsupported fields")
         for key, value in values.items():
-            if isinstance(value, bool):
+            if key == "success":
+                if type(value) is not bool:
+                    raise ProtocolError("success must be boolean")
                 continue
             if key == "tls_version":
-                if not isinstance(value, str) or len(value) > 24:
+                if not isinstance(value, str) or not re.fullmatch(r"TLSv1\.[23]", value):
                     raise ProtocolError("invalid TLS version")
-            elif not isinstance(value, (int, float)) or not math.isfinite(value):
-                raise ProtocolError("measurement values must be finite numbers or booleans")
-            elif value < 0:
-                raise ProtocolError("measurement values cannot be negative")
-            if key in {"sample_count", "answer_count", "status_code"} and isinstance(value, float) and not value.is_integer():
+                continue
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ProtocolError("measurement values must be numeric or explicitly boolean")
+            try:
+                finite = math.isfinite(value)
+            except (OverflowError, TypeError):
+                finite = False
+            if not finite or value < 0:
+                raise ProtocolError("measurement values must be finite and non-negative")
+            if key in COUNT_FIELDS and type(value) is not int:
                 raise ProtocolError("count and status fields must be integers")
+            if key == "loss_pct" and value > 100:
+                raise ProtocolError("loss_pct must be between 0 and 100")
+            if key == "status_code" and not 100 <= value <= 599:
+                raise ProtocolError("status_code must be an HTTP status code")
 
 
 def generate_keypair() -> tuple[bytes, bytes]:
@@ -112,11 +131,11 @@ def sign_report(payload: dict[str, Any], private_key_pem: bytes) -> dict[str, An
     private = serialization.load_pem_private_key(private_key_pem, password=None)
     if not isinstance(private, Ed25519PrivateKey):
         raise ProtocolError("only Ed25519 private keys are accepted")
-    signed = dict(payload)
     signature = private.sign(canonical_json(payload))
     public_pem = private.public_key().public_bytes(
         serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo,
     )
+    signed = dict(payload)
     signed["key_id"] = public_key_fingerprint(public_pem)
     signed["signature"] = base64.b64encode(signature).decode("ascii")
     if len(canonical_json(signed)) > MAX_REPORT_BYTES:
@@ -161,6 +180,8 @@ def verify_report(report: dict[str, Any], public_key_pem: bytes, *,
 def create_rotation_statement(node_id: str, old_private_key_pem: bytes,
                               new_public_key_pem: bytes, issued_at: str) -> dict[str, str | int]:
     """Create an old-key-signed proof authorizing a replacement public key."""
+    if not isinstance(node_id, str) or not OPAQUE_ID.fullmatch(node_id) or len(node_id) > 64:
+        raise ProtocolError("node_id must be a non-empty opaque identifier")
     _parse_time(issued_at)
     old = serialization.load_pem_private_key(old_private_key_pem, password=None)
     if not isinstance(old, Ed25519PrivateKey):
@@ -181,11 +202,15 @@ def verify_rotation_statement(statement: dict[str, Any], old_public_key_pem: byt
     expected = {"protocol_version", "node_id", "old_key_id", "new_key_id", "issued_at", "signature"}
     if not isinstance(statement, dict) or set(statement) != expected:
         raise ProtocolError("invalid rotation statement fields")
-    _parse_time(statement["issued_at"])
-    if statement["protocol_version"] != PROTOCOL_VERSION:
+    if type(statement["protocol_version"]) is not int or statement["protocol_version"] != PROTOCOL_VERSION:
         raise ProtocolError("unsupported rotation protocol")
+    if not isinstance(statement["node_id"], str) or not OPAQUE_ID.fullmatch(statement["node_id"]):
+        raise ProtocolError("invalid node identifier")
+    _parse_time(statement["issued_at"])
     if statement["old_key_id"] != public_key_fingerprint(old_public_key_pem):
         raise ProtocolError("rotation does not match the currently registered key")
+    if not isinstance(statement["new_key_id"], str) or not re.fullmatch(r"[0-9a-f]{64}", statement["new_key_id"]):
+        raise ProtocolError("invalid replacement key fingerprint")
     public = serialization.load_pem_public_key(old_public_key_pem)
     if not isinstance(public, Ed25519PublicKey):
         raise ProtocolError("only Ed25519 public keys are accepted")
