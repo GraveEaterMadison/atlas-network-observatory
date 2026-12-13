@@ -157,6 +157,9 @@ class Registry:
                 raise RegistryError("unknown node")
             count = db.execute("SELECT COUNT(*) FROM reports WHERE node_id=?", (node_id,)).fetchone()[0]
             db.execute("DELETE FROM reports WHERE node_id=?", (node_id,))
+            now = int(time.time())
+            db.execute("UPDATE nodes SET revoked_at=COALESCE(revoked_at,?),updated_at=? WHERE node_id=?",
+                       (now, now, node_id))
             self._event(db, node_id, "contributions_deleted", {"deleted_report_count": count})
             return int(count)
 
