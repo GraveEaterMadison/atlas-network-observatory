@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta, timezone
 from io import BytesIO
 
@@ -126,6 +127,13 @@ class RegistryTests(unittest.TestCase):
             self.assertIsNotNone(row)
             self.assertIsNotNone(row["used_at"])
             self.assertNotIn(token, str(dict(row)))
+
+    def test_expired_invitation_cannot_be_redeemed(self):
+        token, expires_at = self.registry.create_invitation(ttl_seconds=60)
+        _, invited_public = generate_keypair()
+        with patch("community.registry.time.time", return_value=expires_at + 1):
+            with self.assertRaisesRegex(RegistryError, "invalid or expired"):
+                self.registry.enroll_with_invitation(token, invited_public)
 
     def test_invitation_rejects_invalid_public_key(self):
         token, _ = self.registry.create_invitation()
