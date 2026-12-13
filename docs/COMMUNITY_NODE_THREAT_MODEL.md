@@ -1,60 +1,73 @@
-# ATLAS Community Node Threat Model (M3 draft)
+# ATLAS Community Node Threat Model (M3 preview)
 
-**Status:** protocol foundation; not a production enrollment service. Community nodes are not yet accepted for live contribution.
+**Status:** protocol and SQLite registry implementation preview. Public enrollment is disabled operationally; no production service has been deployed or independently reviewed.
 
 ## Security objectives
 
 - Participation is explicit, voluntary and operator-controlled.
-- Every accepted report is attributable to a registered node key and cryptographically verifiable.
-- Operators can rotate credentials and have a node identity revoked.
-- Reports contain only bounded measurement summaries; no browsing history, URLs, request bodies, DNS query names, page contents, cookies, credentials or user payloads.
-- A compromised node cannot execute code on the central collector or publish arbitrary files.
+- Every accepted report is attributable to a registered Ed25519 public key.
+- Operators can rotate credentials, revoke a node and delete stored report contributions.
+- Reports contain only bounded aggregate summaries; no browsing history, URLs, request bodies, DNS query names, page contents, cookies, credentials or user payloads.
+- Contributor code is never executed by the central registry.
 
 ## Trust boundaries and actors
 
-- **Node operator:** controls the host, chooses whether to run the helper and protects the private key.
-- **Node agent:** local helper that generates an Ed25519 identity and signs a prepared report. It does not install a daemon, schedule itself, open listeners, or upload data.
-- **Registry/verifier:** future service operated separately from the static site. It must maintain the active public key for each opaque node ID and a revocation list.
-- **Public consumers:** can verify report signatures against the published registry state.
+- **Node operator:** creates and protects the private key and explicitly chooses to enroll.
+- **Node helper:** generates a key and signs a prepared report. It does not run probes, install a daemon, schedule itself, open listeners or upload telemetry.
+- **Registry service:** verifies signatures, stores signed report envelopes and maintains active keys, revocation state and lifecycle events.
+- **Deployment perimeter:** TLS reverse proxy, firewall, service account, secret manager, persistent database, backup and monitoring. These are operator responsibilities and are not provisioned by this repository.
+- **Public consumers:** can retrieve the revocation feed. Report data is not currently exposed through a public query API.
 
 ## Report protocol
 
-Reports use canonical UTF-8 JSON (sorted keys, compact separators, no NaN) and Ed25519 signatures. The key fingerprint is SHA-256 over the raw Ed25519 public key. A verifier must check the signature, key fingerprint, protocol version, timestamp window, report expiry, schema allowlist, size limit and revocation state before accepting a report.
+Reports use canonical UTF-8 JSON (sorted keys, compact separators, no NaN) and Ed25519 signatures. The key fingerprint is SHA-256 over the raw Ed25519 public key. The verifier checks the signature, key fingerprint, protocol version, timestamp window, report expiry, strict field allowlist, 64 KiB size limit, 100-measurement limit and active registry state.
 
-Reports are limited to 64 KiB, 100 measurements and a one-hour maximum lifetime. Each measurement uses an opaque pre-registered target identifier; target hostnames and URLs are not accepted. Only a small allowlist of numeric/boolean summaries is permitted. Unknown fields are rejected rather than silently retained.
+Each measurement uses an opaque registry target ID. Hostnames, URLs, DNS query names, request bodies and user payloads are not accepted. Measurement values are bounded numeric/boolean fields; TLS version is a small allowlist. Unknown fields are rejected.
 
 ## Credential lifecycle
 
-1. The operator creates a local key pair; the private key is written with owner-only permissions.
-2. The public key is registered out of band after operator consent and verification.
-3. Rotation is authorized by a signature from the currently registered key over the replacement key fingerprint and node ID.
-4. The registry must atomically replace the active key and retain an auditable rotation event.
-5. Revocation is an operator or maintainer action recorded in a versioned registry. Verifiers must reject revoked node IDs immediately; revocation must not depend on a node being online.
+1. Operator creates a local Ed25519 key pair; private-key file permissions are set to 0600 on POSIX.
+2. Enrollment is gated by a separate bearer token and stores only the public key. The current enrollment token is reusable and must be treated as a temporary bootstrap control, not a production invitation system.
+3. Report uploads are accepted only when signed by the currently registered key. Duplicate signed report envelopes are rejected by a unique digest.
+4. Rotation is authorized by a signature from the currently registered key over the replacement key fingerprint and node ID; registry update is transactional.
+5. An admin bearer token can revoke a node. Revoked nodes cannot submit reports or rotate credentials.
+6. An admin bearer token can delete stored report JSON. Minimal lifecycle audit metadata remains (opaque node ID, event type, timestamp and deletion count); backups and external copies require separate retention/deletion controls.
 
-The current library implements key generation, signed reports, rotation proofs and verifier-side denylist checks. It does not yet provide the registry service, enrollment UX, publication pipeline, deletion workflow or operational revocation endpoint.
+## Storage and abuse controls
+
+- SQLite transactions serialize registry state changes and enforce unique report digests.
+- Persistent fixed-window rate counters provide a shared service ceiling and per-node report/rotation ceilings.
+- Request bodies are capped at 64 KiB and POST requests require Content-Length.
+- The service does not store client IP addresses.
+- Database, lifecycle audit and rate counters are persistent; operators must protect and back them up.
+- Current rate limiting is not distributed and does not replace reverse-proxy per-client limits, bot protection, alerting or abuse response.
 
 ## Threats and mitigations
 
-| Threat | Mitigation in this phase | Remaining work |
+| Threat | Current mitigation | Remaining production work |
 |---|---|---|
-| Forged or altered report | Ed25519 signature over canonical payload | Registry-backed public verification |
-| Stolen/rotated key | Old-key-signed rotation proof; private key mode 0600 | Recovery and compromised-key revocation process |
-| Replayed/stale report | Issued/expiry timestamps and short lifetime | Server-side nonce/idempotency store |
-| Payload exfiltration | Strict allowlist, opaque target IDs, no URL/body fields | Independent privacy review and schema governance |
-| Resource exhaustion | 64 KiB / 100-item bounds | Ingestion rate limits and quotas |
-| Malicious node code | No central execution of contributor code | Sandboxed measurement runner, if ever introduced |
-| Network abuse | This helper performs no network activity | Egress policy and abuse response before live probes |
+| Forged or altered report | Ed25519 signature, active-key match and strict schema | Independent cryptographic and implementation review |
+| Duplicate replay | Unique digest of signed envelope | Distributed idempotency and load testing if multi-instance |
+| Stolen key | Old-key-signed rotation; operator revocation | Recovery path for lost keys, compromise response and user-facing rotation UX |
+| Stale report | Issue/expiry checks and one-hour maximum lifetime | Clock monitoring and policy review |
+| Payload exfiltration | Allowlisted aggregate values and opaque target IDs | Independent privacy review and continuous schema governance |
+| Resource exhaustion | Body/count bounds and SQLite rate windows | Reverse-proxy per-client limits, queue/DB limits, monitoring and capacity tests |
+| Database compromise | No client IPs or raw traffic payloads stored | Encryption-at-rest, least privilege, encrypted backups and restore drills |
+| Malicious node code | Registry never executes contributor code | Keep this boundary in future designs |
+| Service interception | App defaults to loopback | Production TLS reverse proxy, firewall and hardened host |
 
-## Operational requirements before live enrollment
+## Mandatory gates before public enrollment
 
-- Publish reproducible, signed agent builds and a software bill of materials.
-- Pin and review build dependencies; publish provenance and release checksums.
-- Operate enrollment, key rotation, revocation and contribution deletion endpoints.
-- Enforce per-node and per-IP rate limits, bounded queues and strict egress allowlists.
-- Publish abuse-report handling and an incident response contact.
-- Complete independent security and privacy review.
-- Demonstrate operator verification, revocation and deletion end-to-end.
+- Independent security/privacy review, penetration tests, fuzzing and load tests.
+- Single-use enrollment invitations, scoped admin roles and MFA/SSO.
+- TLS, firewall, least-privilege host, secrets management and operational monitoring.
+- Encrypted backups, tested restores, disaster recovery and backup expiry/deletion policy.
+- Signed reproducible agent releases, SBOM and provenance.
+- Public consent/terms, retention policy, abuse contact and incident response process.
+- End-to-end staging demonstration of enrollment, report acceptance, key rotation, revocation and deletion.
+
+No public node should be invited and no real community telemetry should be accepted until these gates are reviewed and signed off.
 
 ## Non-goals
 
-No probe deanonymization, user tracking, browser instrumentation, traffic interception, arbitrary target scanning, remote shell, central code execution, or collection of page contents/user payloads.
+No probe deanonymization, user tracking, browser instrumentation, traffic interception, arbitrary target scanning, remote shell, central code execution or collection of page contents/user payloads.
