@@ -25,6 +25,15 @@ Run Gunicorn with the checked-in loopback-only configuration:
 
 The development-only `python -m community.server` entrypoint uses the standard-library server and must not be exposed publicly.
 
+The repository includes example deployment files under `deploy/`:
+
+- `atlas-registry.service`: systemd unit with a dedicated unprivileged service account, state directory and filesystem/kernel hardening.
+- `nginx-http-context.conf`: per-client request-rate zone; include inside Nginx's `http {}` block.
+- `nginx-atlas-registry.conf`: HTTP-to-HTTPS redirect, TLS virtual host, per-IP limits and OIDC/MFA authorization for operator routes.
+- `atlas-proxy-headers.conf`: common reverse-proxy headers and timeouts.
+
+Install the systemd unit as `/etc/systemd/system/atlas-registry.service`, create `/etc/atlas/registry.env` readable only by root with `ATLAS_ADMIN_TOKEN` and `ATLAS_REGISTRY_DB=/var/lib/atlas/registry.sqlite3`, and deploy the application at `/opt/atlas` with its virtual environment. Install the Nginx snippets in the paths referenced by the sample, configure the identity proxy at `127.0.0.1:4180` with MFA enforced by the identity provider, replace the example hostname/certificate paths, then validate the configuration before enabling either service. These are templates: they must be adapted and tested on the target host; this repository has not deployed them.
+
 ## Required perimeter
 
 - Terminate TLS at a maintained reverse proxy; redirect HTTP to HTTPS and enable modern TLS.
