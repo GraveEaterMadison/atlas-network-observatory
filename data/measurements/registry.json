@@ -12,7 +12,7 @@
     "selection": "Top 8 public ping measurements by scheduled probe count",
     "summary_window_hours": 24,
     "results_filter": "public_only=true",
-    "latency": "All packet RTT values; RIPE Atlas seconds converted to milliseconds",
+    "latency": "All packet RTT values; RIPE Atlas milliseconds are preserved",
     "loss": "Packets without a valid RTT divided by all returned packet entries",
     "transformation_version": "1.0.0",
     "limitations": [
