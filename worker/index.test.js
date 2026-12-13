@@ -33,7 +33,7 @@ test("Worker verifies an Ed25519 signature over canonical protocol bytes", async
   const issued = new Date(now.getTime() - 60_000).toISOString().replace(".000Z", "Z");
   const expires = new Date(now.getTime() + 600_000).toISOString().replace(".000Z", "Z");
   const payload = {
-    protocol_version: 1,
+    protocol_version: 2,
     node_id: "node-test-001",
     issued_at: issued,
     expires_at: expires,
@@ -49,7 +49,7 @@ test("Worker verifies an Ed25519 signature over canonical protocol bytes", async
 
 test("invalid measurement fields and unsafe numeric values are rejected", () => {
   const payload = {
-    protocol_version: 1, node_id: "node-test-001",
+    protocol_version: 2, node_id: "node-test-001",
     issued_at: "2026-12-13T00:00:00Z", expires_at: "2026-12-13T00:10:00Z",
     measurements: [{ kind: "ping", target_id: "target-1", values: { rtt_ms: Number.MAX_SAFE_INTEGER + 1 } }]
   };
