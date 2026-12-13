@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from community.protocol import (
-    ProtocolError, public_key_fingerprint, verify_report, verify_rotation_statement,
+    OPAQUE_ID, ProtocolError, public_key_fingerprint, verify_report, verify_rotation_statement,
 )
 
 
@@ -181,6 +181,8 @@ class Registry:
 
     def submit_report(self, report: dict[str, Any]) -> str:
         node_id = report.get("node_id") if isinstance(report, dict) else None
+        if not isinstance(node_id, str) or not OPAQUE_ID.fullmatch(node_id) or len(node_id) > 64:
+            raise RegistryError("invalid node identifier")
         now = int(time.time())
         with self._connection() as db:
             node = db.execute("SELECT * FROM nodes WHERE node_id=?", (node_id,)).fetchone()
