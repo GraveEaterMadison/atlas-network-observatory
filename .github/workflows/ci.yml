@@ -21,7 +21,7 @@ jobs:
       - name: Validate the published snapshot
         run: python -m collector.validation data/observatory.json
       - name: Validate the public measurement registry
-        run: python -m collector.measurements --validate data/measurements
+        run: python -m collector.measurements --output data/measurements --validate
       - run: python -m compileall -q collector tests
       - name: Check JavaScript syntax
         run: node --check web/app.js
