@@ -127,8 +127,11 @@ def create_app(registry: Registry, *, admin_token: str):
             return response(start_response, "429 Too Many Requests", {"error": str(exc)})
         except RegistryError as exc:
             return response(start_response, "400 Bad Request", {"error": str(exc)})
-        except Exception:
-            # Do not leak exception details, tokens, or request bodies to clients.
+        except Exception as exc:
+            # Log only the exception class; never log credentials, bodies or exception text.
+            errors = environ.get("wsgi.errors")
+            if errors is not None:
+                errors.write("ATLAS registry internal error: " + type(exc).__name__ + "\\n")
             return response(start_response, "500 Internal Server Error", {"error": "internal server error"})
 
     return app
