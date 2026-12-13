@@ -46,12 +46,15 @@ function validateShape(snapshot) {
     throw new Error("Probe total does not match the published records.");
   }
   const quality = snapshot.quality || {};
+  const legacyQuality = quality.pagination_complete === undefined &&
+    quality.is_complete_probe_census === true;
   if (quality.public_records_only !== true ||
       quality.coordinates_are_source_obfuscated !== true ||
-      quality.pagination_complete !== true ||
-      quality.census_is_snapshot_consistent !== false) {
+      (!legacyQuality && (quality.pagination_complete !== true ||
+        quality.census_is_snapshot_consistent !== false))) {
     throw new Error("Snapshot provenance or collection-quality flags are missing.");
   }
+  return legacyQuality;
 }
 
 function renderCountries(summary) {
@@ -172,22 +175,23 @@ function renderHistory(history) {
   ).join("") || '<p class="loading">No changed snapshots have been archived yet.</p>';
 }
 
-function renderProvenance(snapshot) {
+function renderProvenance(snapshot, legacyQuality) {
   const sources = snapshot.sources || {};
   const atlas = sources.ripe_atlas || {};
   const stat = sources.ripestat || {};
   const quality = snapshot.quality || {};
   const duplicateCount = Number.isInteger(quality.duplicate_probe_records) ? quality.duplicate_probe_records : null;
-  const pagination = quality.pagination_complete === true ? "all returned pages consumed" : "not asserted";
-  const consistency = quality.census_is_snapshot_consistent === false ? "live API; not snapshot-isolated" : "not recorded";
+  const pagination = quality.pagination_complete === true ? "all returned pages consumed" : legacyQuality ? "legacy completeness flag; refresh pending" : "not asserted";
+  const consistency = quality.census_is_snapshot_consistent === false ? "live API; not snapshot-isolated" : legacyQuality ? "not recorded in legacy snapshot" : "not recorded";
   byId("provenance").textContent =
     "Generated " + formatDate(snapshot.generated_at) + " · Schema " + snapshot.schema_version +
     " · RIPE Atlas collected " + formatDate(atlas.collected_at) + " (" + (atlas.pages_read ?? "—") + " pages)" +
     " · RIPEstat collected " + formatDate(stat.collected_at) + " (" + (stat.records ?? snapshot.asns.length) + " records)" +
     " · Pagination: " + pagination + " · Consistency: " + consistency +
     " · Duplicate probe rows removed: " + (duplicateCount === null ? "not recorded" : numberFormat.format(duplicateCount)) +
+    (legacyQuality ? " · LEGACY DATA: duplicate handling not recorded; refresh required" : "") +
     " · SHA-256 " + (snapshot.sha256 || "not supplied");
-  byId("quality-status").textContent = "SCHEMA & SOURCE FLAGS OK";
+  byId("quality-status").textContent = legacyQuality ? "LEGACY SNAPSHOT · REFRESH PENDING" : "SCHEMA & SOURCE FLAGS OK";
 }
 
 async function boot() {
@@ -196,7 +200,7 @@ async function boot() {
     const [snapshot, history] = await Promise.all([
       loadJson("data/observatory.json"), loadJson("data/history.json")
     ]);
-    validateShape(snapshot);
+    const legacyQuality = validateShape(snapshot);
     const summary = snapshot.summary;
     byId("probes").textContent = numberFormat.format(summary.probe_count);
     byId("countries").textContent = numberFormat.format(summary.country_count);
@@ -206,7 +210,7 @@ async function boot() {
     const ageHours = (Date.now() - generated.getTime()) / 3600000;
     const freshness = ageHours > 18 ? "STALE · " : ageHours < -1 ? "FUTURE TIMESTAMP · " : "GENERATED ";
     byId("freshness").textContent = freshness + formatDate(snapshot.generated_at).toUpperCase();
-    status.textContent = ageHours > 18 ? "STALE DATA" : "DATA LOADED";
+    status.textContent = legacyQuality ? "LEGACY DATA" : ageHours > 18 ? "STALE DATA" : "DATA LOADED";
 
     networkRecords = snapshot.asns.map((item) => {
       const match = (summary.asns || []).find((entry) => Number(entry.asn) === Number(item.asn));
@@ -219,7 +223,7 @@ async function boot() {
     renderNetworks(networkRecords);
     renderProbePage();
     renderHistory(history);
-    renderProvenance(snapshot);
+    renderProvenance(snapshot, legacyQuality);
     attachControls(snapshot);
   } catch (error) {
     status.textContent = "UNAVAILABLE";

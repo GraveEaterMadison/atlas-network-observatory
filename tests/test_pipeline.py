@@ -89,6 +89,23 @@ class CollectorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "probe_count"):
             validation.validate_snapshot(snapshot)
 
+    def test_validator_accepts_legacy_snapshot_until_next_refresh(self):
+        snapshot = self._valid_snapshot()
+        quality = snapshot["quality"]
+        quality.pop("pagination_complete")
+        quality.pop("census_is_snapshot_consistent")
+        quality.pop("duplicate_probe_records")
+        quality["is_complete_probe_census"] = True
+        snapshot["probes"].append(dict(snapshot["probes"][0]))
+        snapshot["summary"]["probe_count"] = 2
+        snapshot["summary"]["countries"] = [{"code": "IN", "probes": 2}]
+        snapshot["summary"]["asns"] = [{"asn": 64500, "probes": 2}]
+        core = {key: value for key, value in snapshot.items() if key != "sha256"}
+        snapshot["sha256"] = hashlib.sha256(
+            json.dumps(core, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+        ).hexdigest()
+        self.assertTrue(validation.validate_snapshot(snapshot))
+
     @staticmethod
     def _valid_snapshot():
         core = {
