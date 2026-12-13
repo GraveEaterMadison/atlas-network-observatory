@@ -213,7 +213,7 @@ def build_registry(now=None, catalogue=None, result_fetcher=None):
             "summary_window_hours": WINDOW_HOURS,
             "results_filter": "public_only=true",
             "latency": "All packet RTT values; RIPE Atlas milliseconds are preserved",
-            "loss": "Packets without a valid RTT divided by all returned packet entries",
+            "loss": "RIPE Atlas sent minus received packet counters; result-entry fallback when counters are absent",
             "transformation_version": TRANSFORMATION_VERSION,
             "limitations": [
                 "The catalogue is a live paginated API, not an atomic snapshot.",
