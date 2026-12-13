@@ -48,6 +48,7 @@ class Registry:
                     received_at INTEGER NOT NULL, report_json TEXT NOT NULL
                 );
                 CREATE INDEX IF NOT EXISTS reports_node_idx ON reports(node_id);
+                CREATE UNIQUE INDEX IF NOT EXISTS nodes_key_id_unique ON nodes(key_id);
                 CREATE TABLE IF NOT EXISTS rate_windows (
                     subject TEXT NOT NULL, window_start INTEGER NOT NULL, hits INTEGER NOT NULL,
                     PRIMARY KEY(subject, window_start)
@@ -152,10 +153,13 @@ class Registry:
             )
             if updated.rowcount != 1:
                 raise RegistryError("invalid or expired enrollment invitation")
-            db.execute(
-                "INSERT INTO nodes(node_id,public_key_pem,key_id,created_at,updated_at) VALUES(?,?,?,?,?)",
-                (node_id, public_key_pem, key_id, now, now),
-            )
+            try:
+                db.execute(
+                    "INSERT INTO nodes(node_id,public_key_pem,key_id,created_at,updated_at) VALUES(?,?,?,?,?)",
+                    (node_id, public_key_pem, key_id, now, now),
+                )
+            except sqlite3.IntegrityError as exc:
+                raise RegistryError("public key is already registered") from exc
             self._event(db, node_id, "enrolled", {"key_id": key_id})
         return node_id
 
@@ -167,8 +171,11 @@ class Registry:
             raise RegistryError("invalid Ed25519 public key") from exc
         node_id, now = uuid.uuid4().hex, int(time.time())
         with self._connection() as db:
-            db.execute("INSERT INTO nodes(node_id,public_key_pem,key_id,created_at,updated_at) VALUES(?,?,?,?,?)",
-                       (node_id, public_key_pem, key_id, now, now))
+            try:
+                db.execute("INSERT INTO nodes(node_id,public_key_pem,key_id,created_at,updated_at) VALUES(?,?,?,?,?)",
+                           (node_id, public_key_pem, key_id, now, now))
+            except sqlite3.IntegrityError as exc:
+                raise RegistryError("public key is already registered") from exc
             self._event(db, node_id, "enrolled", {"key_id": key_id})
         return node_id
 
