@@ -39,7 +39,8 @@ def create_app(registry: Registry, *, admin_token: str):
         try:
             if method == "GET" and path == "/health":
                 return response(start_response, "200 OK", {"status": "ok", "protocol": 1})
-            if not registry.consume_rate_limit("global"):
+            # Coarse service-wide backstop; enforce client/IP limits at the trusted edge.
+            if not registry.consume_rate_limit("global", limit=600):
                 return response(start_response, "429 Too Many Requests", {"error": "service rate limit exceeded"})
 
             data = {}
