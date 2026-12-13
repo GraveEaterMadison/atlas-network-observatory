@@ -206,7 +206,12 @@ def verify_rotation_statement(statement: dict[str, Any], old_public_key_pem: byt
         raise ProtocolError("unsupported rotation protocol")
     if not isinstance(statement["node_id"], str) or not OPAQUE_ID.fullmatch(statement["node_id"]):
         raise ProtocolError("invalid node identifier")
-    _parse_time(statement["issued_at"])
+    issued_at = _parse_time(statement["issued_at"])
+    now = datetime.now(timezone.utc)
+    if (issued_at - now).total_seconds() > CLOCK_SKEW_SECONDS:
+        raise ProtocolError("rotation proof is dated too far in the future")
+    if (now - issued_at).total_seconds() > 600:
+        raise ProtocolError("rotation proof has expired")
     if statement["old_key_id"] != public_key_fingerprint(old_public_key_pem):
         raise ProtocolError("rotation does not match the currently registered key")
     if not isinstance(statement["new_key_id"], str) or not re.fullmatch(r"[0-9a-f]{64}", statement["new_key_id"]):
