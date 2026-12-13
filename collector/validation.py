@@ -146,6 +146,26 @@ def validate_snapshot(snapshot):
         raise ValueError("RIPEstat source record count does not match records")
     if not isinstance(quality.get("ripestat_partial_errors"), list):
         raise ValueError("RIPEstat partial errors must be recorded as a list")
+    probe_states = snapshot.get("probe_states")
+    if probe_states is not None:
+        if not isinstance(probe_states, list) or not probe_states:
+            raise ValueError("probe_states must be a non-empty list when present")
+        state_ids = []
+        for record in probe_states:
+            if not isinstance(record, dict):
+                raise ValueError("Every public probe state must be an object")
+            probe_id = record.get("id")
+            if isinstance(probe_id, bool) or not isinstance(probe_id, int) or probe_id <= 0:
+                raise ValueError("Public probe state IDs must be positive integers")
+            if "status" not in record:
+                raise ValueError(f"Public probe {probe_id} is missing status")
+            state_ids.append(probe_id)
+        if len(state_ids) != len(set(state_ids)):
+            raise ValueError("Duplicate public probe state records detected")
+        if quality.get("probe_state_pagination_complete") is not True:
+            raise ValueError("Public probe state pagination must be explicitly complete")
+        if isinstance(quality.get("probe_state_duplicate_records"), bool) or not isinstance(quality.get("probe_state_duplicate_records"), int) or quality["probe_state_duplicate_records"] < 0:
+            raise ValueError("probe_state_duplicate_records must be a non-negative integer")
     routing = snapshot.get("routing")
     if routing is not None:
         if not isinstance(routing, list):
