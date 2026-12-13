@@ -6,12 +6,13 @@ from collector.temporal import build_delta, events_csv
 from collector.api import query_events
 
 
-def snapshot(at, probes, asns=None, routing=None):
+def snapshot(at, probes, asns=None, routing=None, probe_states=None):
     return {
         "generated_at": at,
         "sha256": at.replace("-", "").ljust(64, "0")[:64],
         "quality": {"pagination_complete": True},
         "probes": probes,
+        "probe_states": probe_states,
         "asns": asns or [],
         "routing": routing or [],
     }
@@ -45,6 +46,20 @@ class TemporalTests(unittest.TestCase):
         event = next(e for e in delta["events"] if e["subject"].get("id") == 9)
         self.assertEqual(event["event_type"], "observation_gap")
         self.assertIn("not proof", event["explanation"])
+
+    def test_connected_to_disconnected_is_a_source_state_change(self):
+        before = snapshot("2026-12-12T00:00:00+00:00", [
+            {"id": 12, "country": "IN", "asn_v4": 64500, "status": 1}
+        ], probe_states=[
+            {"id": 12, "country": "IN", "asn_v4": 64500, "status": 1}
+        ])
+        after = snapshot("2026-12-13T00:00:00+00:00", [], probe_states=[
+            {"id": 12, "country": "IN", "asn_v4": 64500, "status": 0}
+        ])
+        delta = build_delta(before, after, "a.json.gz", "b.json.gz")
+        event = next(e for e in delta["events"] if e["subject"]["id"] == 12)
+        self.assertEqual(event["event_type"], "source_change")
+        self.assertEqual(event["change"]["status"], {"from": 1, "to": 0})
 
     def test_prefix_changes_are_recorded(self):
         before = snapshot("2026-12-12T00:00:00+00:00", [], routing=[
