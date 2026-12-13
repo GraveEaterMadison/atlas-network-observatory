@@ -48,15 +48,17 @@ def build_delta(previous, current, previous_archive, current_archive):
     new = dict(current)
     old["_archive_path"] = previous_archive
     new["_archive_path"] = current_archive
-    old_probes = {int(p["id"]): p for p in old.get("probes", [])}
-    new_probes = {int(p["id"]): p for p in new.get("probes", [])}
+    old_probe_source = old.get("probe_states") or old.get("probes", [])
+    new_probe_source = new.get("probe_states") or new.get("probes", [])
+    old_probes = {int(p["id"]): p for p in old_probe_source}
+    new_probes = {int(p["id"]): p for p in new_probe_source}
     old_at = old.get("generated_at")
     new_at = new.get("generated_at")
     events = []
 
     coverage = {
-        "previous_probe_records": len(old_probes),
-        "current_probe_records": len(new_probes),
+        "previous_public_probe_records": len(old_probes),
+        "current_public_probe_records": len(new_probes),
         "previous_pagination_complete": old.get("quality", {}).get("pagination_complete") is True,
         "current_pagination_complete": new.get("quality", {}).get("pagination_complete") is True,
         "census_snapshot_isolated": False,
@@ -122,15 +124,19 @@ def build_delta(previous, current, previous_archive, current_archive):
                 "previous_prefix_count": len(before_prefixes), "current_prefix_count": len(after_prefixes),
                 "min_peers_seeing": 10, "window": "RIPEstat default recent window",
             }, "RIPEstat announced-prefixes results differ; default peer visibility filtering applies."))
-        if before.get("routing_status") != after.get("routing_status"):
+        before_status = before.get("routing_status") or {}
+        after_status = after.get("routing_status") or {}
+        comparable = ("visibility", "announced_space", "observed_neighbours")
+        before_view = {key: before_status.get(key) for key in comparable}
+        after_view = {key: after_status.get(key) for key in comparable}
+        if before_view != after_view:
             events.append(_event("source_change", subject, {
-                "kind": "routing_status_changed",
-                "from": before.get("routing_status"), "to": after.get("routing_status"),
+                "kind": "routing_status_changed", "from": before_view, "to": after_view,
             }, old, new, "medium", {"previous_routing_observation": True, "current_routing_observation": True},
-                "RIPEstat routing-status response changed between collection times."))
+                "RIPEstat routing visibility or announced-space fields changed between collection times."))
 
     # A large count swing is a review signal, not an outage or attribution claim.
-    old_count, new_count = len(old_probes), len(new_probes)
+    old_count, new_count = len(old.get("probes", [])), len(new.get("probes", []))
     if old_count and abs(new_count - old_count) / old_count >= 0.20:
         events.append(_event("inferred_anomaly", {"type": "probe_census", "id": "public-connected-probes"},
             {"kind": "large_census_change", "from": old_count, "to": new_count,
