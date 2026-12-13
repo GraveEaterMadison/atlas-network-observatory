@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 from wsgiref.simple_server import make_server
 
-from community.registry import Registry, RegistryError
+from community.registry import RateLimitError, Registry, RegistryError
 
 MAX_BODY = 64 * 1024
 NODE_ID = re.compile(r"^[a-f0-9]{32}$")
@@ -122,6 +122,8 @@ def create_app(registry: Registry, *, admin_token: str):
             return response(start_response, "404 Not Found", {"error": "not found"})
         except (json.JSONDecodeError, UnicodeDecodeError):
             return response(start_response, "400 Bad Request", {"error": "invalid JSON"})
+        except RateLimitError as exc:
+            return response(start_response, "429 Too Many Requests", {"error": str(exc)})
         except RegistryError as exc:
             return response(start_response, "400 Bad Request", {"error": str(exc)})
         except Exception:
