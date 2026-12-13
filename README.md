@@ -13,7 +13,7 @@ ATLAS is an evidence-first public observatory for Internet infrastructure. It tu
 - Archive compressed, digest-addressed raw snapshots and generate event deltas with links to both source snapshots.
 - Distinguish source changes, observation gaps and low-confidence inferred census anomalies; every event includes confidence and coverage metadata.
 - Publish a historical JSON event feed and CSV export; query the retained event archive locally by time, event type, country, ASN or probe ID.
-- Catalogue public RIPE Atlas measurements and publish reproducible ping latency / packet-loss summaries with exact windows, observed probe IDs and transformation versions.
+- Catalogue public RIPE Atlas measurements and publish reproducible ping latency / packet-loss summaries with exact windows, observed probe IDs and transformation versions. RIPE Atlas RTT values are already in milliseconds and are preserved as supplied.
 - Normalize records, compute a SHA-256 digest and write a versioned JSON snapshot.
 - Publish a responsive static website with coverage, ASN and provenance views.
 - Explore public probe records with country / ID / ASN filters and export the filtered result as CSV.
