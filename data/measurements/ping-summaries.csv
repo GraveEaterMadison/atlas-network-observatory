@@ -1,0 +1,1 @@
+measurement_id,measurement_url,window_start,window_end,transformation_version,probe_count,result_sample_count,packets_sent,packets_lost,packet_loss_percent,rtt_sample_count,rtt_min_ms,rtt_mean_ms,rtt_median_ms,rtt_p95_ms,rtt_max_ms,probe_ids
