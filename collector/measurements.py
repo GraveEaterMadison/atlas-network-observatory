@@ -94,7 +94,7 @@ def _percentile(values, fraction):
 
 
 def summarize_ping_results(measurement_id, payload, start, stop):
-    """Summarize raw ping packet RTTs; RTT values are seconds in RIPE Atlas results."""
+    """Summarize raw ping packet RTTs; RTT values are milliseconds in RIPE Atlas results."""
     if not isinstance(payload, list):
         raise ValueError("Measurement results must be a JSON array")
     rtts_ms, probes = [], set()
@@ -117,7 +117,7 @@ def summarize_ping_results(measurement_id, payload, start, stop):
             packets_sent += 1
             value = packet.get("rtt")
             if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0:
-                rtts_ms.append(float(value) * 1000.0)
+                rtts_ms.append(float(value))
             else:
                 packets_lost += 1
     return {
@@ -205,7 +205,7 @@ def build_registry(now=None, catalogue=None, result_fetcher=None):
             "selection": f"Top {SUMMARY_LIMIT} public ping measurements by scheduled probe count",
             "summary_window_hours": WINDOW_HOURS,
             "results_filter": "public_only=true",
-            "latency": "All packet RTT values; RIPE Atlas seconds converted to milliseconds",
+            "latency": "All packet RTT values; RIPE Atlas milliseconds are preserved",
             "loss": "Packets without a valid RTT divided by all returned packet entries",
             "transformation_version": TRANSFORMATION_VERSION,
             "limitations": [
