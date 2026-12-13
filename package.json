@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "node --check worker/index.js",
-    "test": "node --test",
+    "test": "node --test worker/index.test.js",
     "test:integration": "node worker/integration.test.js"
   },
   "devDependencies": {
