@@ -170,6 +170,19 @@ def atomic_write_gzip(path, value):
         raise
 
 
+def atomic_write_text(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as handle:
+            handle.write(value)
+        os.replace(tmp, path)
+    except Exception:
+        try: os.unlink(tmp)
+        except FileNotFoundError: pass
+        raise
+
+
 def atomic_write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
@@ -254,7 +267,7 @@ def run(out):
             "count": len(all_events), "deltas_retained": min(len(delta_files), 180),
             "events": all_events,
         })
-        atomic_write(out / "api" / "events.csv", events_csv(all_events))
+        atomic_write_text(out / "api" / "events.csv", events_csv(all_events))
     history=[]
     if history_path.exists():
         try:
