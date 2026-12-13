@@ -51,7 +51,8 @@ class CollectorTests(unittest.TestCase):
 
     @patch("collector.pipeline.fetch_probes")
     @patch("collector.pipeline.fetch_asns")
-    def test_run_writes_versioned_snapshot_and_digest(self, fetch_asns, fetch_probes):
+    @patch("collector.pipeline.fetch_routing")
+    def test_run_writes_versioned_snapshot_and_digest(self, fetch_routing, fetch_asns, fetch_probes):
         fetch_probes.return_value = ([{
             "id": 1, "asn_v4": 64500, "asn_v6": None, "country": "IN",
             "latitude": 20.0, "longitude": 78.0, "status": 1, "is_anchor": False,
