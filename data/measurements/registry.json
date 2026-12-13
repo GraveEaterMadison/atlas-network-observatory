@@ -13,7 +13,7 @@
     "summary_window_hours": 24,
     "results_filter": "public_only=true",
     "latency": "All packet RTT values; RIPE Atlas milliseconds are preserved",
-    "loss": "Packets without a valid RTT divided by all returned packet entries",
+    "loss": "RIPE Atlas sent minus received packet counters; result-entry fallback when counters are absent",
     "transformation_version": "1.0.0",
     "limitations": [
       "Initial empty feed; populated by the first successful scheduled refresh."
