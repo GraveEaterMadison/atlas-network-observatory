@@ -12,11 +12,10 @@ ATLAS is an evidence-first public infrastructure project. Contributions should i
 
 ## Local checks
 
-```bash
-python -m unittest discover -s tests -v
-python -m compileall -q collector tests
-node --check web/app.js
-```
+    python -m pip install -r requirements.txt
+    python -m unittest discover -s tests -v
+    python -m compileall -q collector community tests
+    node --check web/app.js
 
 ## Data correctness rules
 
@@ -30,7 +29,11 @@ node --check web/app.js
 
 ## Community nodes
 
-Node agents are not accepted in the current release. A future node contribution must wait for a published threat model, opt-in consent flow, signed report format, revocation design, network egress controls and privacy review.
+The M3 branch contains an implementation preview: local Ed25519 key generation and report signing, a transactional SQLite registry, signed report verification, duplicate detection, credential rotation, revocation publication, operator-gated contribution deletion and basic rate limits.
+
+The registry does not run probes or execute contributor code. Its report schema excludes browsing history, URLs, DNS query names, page contents, request bodies, cookies, credentials and user payloads. It stores signed aggregate reports and minimal lifecycle audit events. Contribution deletion removes stored report JSON but retains minimal audit metadata; backup expiry is an operator responsibility.
+
+**Community enrollment is not open.** Do not deploy the service publicly or submit real telemetry until the deployment guide's TLS, firewall, secrets, backups, abuse response, independent security/privacy review and staging acceptance gates are completed. See docs/COMMUNITY_NODE_THREAT_MODEL.md and docs/COMMUNITY_REGISTRY_OPERATIONS.md.
 
 ## Pull request expectations
 

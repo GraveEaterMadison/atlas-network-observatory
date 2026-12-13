@@ -1,0 +1,32 @@
+[Unit]
+Description=ATLAS Community Registry API
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=atlas
+Group=atlas
+WorkingDirectory=/opt/atlas
+EnvironmentFile=/etc/atlas/registry.env
+ExecStart=/opt/atlas/.venv/bin/gunicorn --config /opt/atlas/gunicorn.conf.py community.server:application
+Restart=on-failure
+RestartSec=5
+UMask=0077
+StateDirectory=atlas
+StateDirectoryMode=0750
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/atlas
+
+[Install]
+WantedBy=multi-user.target
