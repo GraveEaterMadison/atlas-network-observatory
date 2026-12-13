@@ -20,7 +20,7 @@ ATLAS is an evidence-first public observatory for Internet infrastructure. It tu
 ## Architecture
 RIPE Atlas public REST API + RIPEstat Data API → collector → validation → compressed immutable snapshots → temporal event engine → JSON/CSV historical API → static site / GitHub Pages.
 
-The community registry is a separate WSGI service and is not deployed by GitHub Pages. It does not execute probes or collect end-user traffic. See [the operations guide](docs/COMMUNITY_REGISTRY_OPERATIONS.md) and [the threat model](docs/COMMUNITY_NODE_THREAT_MODEL.md).
+The community registry is a separate WSGI service and is not deployed by GitHub Pages. It does not execute probes or collect end-user traffic. See [the operations guide](docs/COMMUNITY_REGISTRY_OPERATIONS.md), [the threat model](docs/COMMUNITY_NODE_THREAT_MODEL.md), and the example [systemd](deploy/atlas-registry.service) / [Nginx](deploy/nginx-atlas-registry.conf) deployment files. These templates still require host-specific configuration and validation.
 
 ## Community registry preview — not open for enrollment
 
