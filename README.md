@@ -15,16 +15,16 @@ ATLAS is an evidence-first public observatory for Internet infrastructure. It tu
 - Publish historical JSON/CSV event feeds and query retained event archives locally.
 - Catalogue public RIPE Atlas measurements and publish reproducible ping latency/loss summaries with exact windows, observed probe IDs and transformation versions.
 - Provide a responsive static website with coverage, ASN, measurement and provenance views.
-- Provide a community registry preview with signed reports, operator-gated enrollment, persistent duplicate detection, key rotation, revocation publication, contribution deletion and SQLite-backed throttles. This service is not yet approved for public enrollment.
+- Provide a Cloudflare Workers + D1 community registry API with invitation-gated node enrollment, protocol v2 RFC 8785 / Ed25519-signed aggregate reports, persistent duplicate detection, key rotation, revocation publication, contribution deletion, public read feeds and D1-backed throttles. Registry routes remain disabled until operational launch approval.
 
 ## Architecture
 RIPE Atlas public REST API + RIPEstat Data API → collector → validation → compressed immutable snapshots → temporal event engine → JSON/CSV historical API → static site / GitHub Pages.
 
-The community registry is a separate WSGI service and is not deployed by GitHub Pages. It does not execute probes or collect end-user traffic. See [the operations guide](docs/COMMUNITY_REGISTRY_OPERATIONS.md), [the threat model](docs/COMMUNITY_NODE_THREAT_MODEL.md), and the example [systemd](deploy/atlas-registry.service) / [Nginx](deploy/nginx-atlas-registry.conf) deployment files. These templates still require host-specific configuration and validation.
+The community registry runs separately from GitHub Pages on Cloudflare Workers with persistent Cloudflare D1 storage. Its public API is at `https://atlas-network-observatory.zeroyogurt.workers.dev`; `/health` is live and `/v1/*` remains disabled until operational launch approval. It does not execute probes or collect end-user traffic. See [the operations guide](docs/COMMUNITY_REGISTRY_OPERATIONS.md) and [the threat model](docs/COMMUNITY_NODE_THREAT_MODEL.md).
 
-## Community registry preview — not open for enrollment
+## Community registry — invitation-gated API, launch approval pending
 
-The local helper generates Ed25519 keys and signs prepared privacy-minimal reports. The registry service can verify reports, prevent duplicate submissions, rotate credentials using old-key proofs, issue short-lived single-use enrollment invitations, publish revocations, and delete stored report contributions.
+The local helper generates Ed25519 keys and signs prepared privacy-minimal reports using RFC 8785 canonical JSON. The Cloudflare Worker implementation verifies reports, prevents duplicate submissions, rotates credentials using old-key proofs, issues short-lived single-use enrollment invitations, publishes revocations and deletes stored report contributions. Public summary and paginated report-feed routes are included.
 
 For local key creation and report signing:
 
@@ -32,7 +32,7 @@ For local key creation and report signing:
     python -m community.agent keygen --private-key node-private.pem --public-key node-public.pem
     python -m community.agent sign-report --private-key node-private.pem --input report.json --output report.signed.json
 
-Never share the private key. The service is not a public launch: it requires a separately provisioned host, TLS reverse proxy, persistent protected database, secret management, monitoring, backups, abuse response and independent security/privacy review. Do not invite nodes or send real telemetry until the operational launch gates in the operations guide are completed.
+Never share the private key. The registry is not yet enabled: `/v1/*` returns HTTP 503 unless `REGISTRY_ENABLED=true` is set after the operational launch gates in the operations guide are completed. Do not invite nodes or send real telemetry before independent security/privacy review, Cloudflare Access MFA, secret management, monitoring, backup/restore validation and abuse-response readiness.
 
 ## Run locally
 Python 3.12+ is used by CI. Install requirements for the community protocol and registry.

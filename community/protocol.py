@@ -9,6 +9,8 @@ import hashlib
 import json
 import math
 import re
+
+import rfc8785
 from datetime import datetime, timezone
 from typing import Any
 
@@ -16,7 +18,7 @@ from cryptography.exceptions import UnsupportedAlgorithm
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
-PROTOCOL_VERSION = 1
+PROTOCOL_VERSION = 2
 MAX_REPORT_BYTES = 64 * 1024
 MAX_REPORT_LIFETIME_SECONDS = 3600
 CLOCK_SKEW_SECONDS = 300
@@ -37,9 +39,10 @@ class ProtocolError(ValueError):
 
 def canonical_json(value: dict[str, Any]) -> bytes:
     try:
-        return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
-                          allow_nan=False).encode("utf-8")
-    except (TypeError, ValueError, OverflowError) as exc:
+        # RFC 8785 uses ECMAScript number serialization, so Python and the
+        # Cloudflare Worker sign exactly the same bytes (including 10.0 -> 10).
+        return rfc8785.dumps(value)
+    except Exception as exc:
         raise ProtocolError("payload is not canonical-JSON serializable") from exc
 
 
@@ -97,8 +100,8 @@ def _validate_payload(payload: dict[str, Any]) -> None:
                 finite = math.isfinite(value)
             except (OverflowError, TypeError):
                 finite = False
-            if not finite or value < 0:
-                raise ProtocolError("measurement values must be finite and non-negative")
+            if not finite or value < 0 or value > 9007199254740991:
+                raise ProtocolError("measurement values must be finite, non-negative and within the safe numeric range")
             if key in COUNT_FIELDS and type(value) is not int:
                 raise ProtocolError("count and status fields must be integers")
             if key == "loss_pct" and value > 100:

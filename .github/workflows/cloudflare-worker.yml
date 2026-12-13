@@ -38,5 +38,7 @@ jobs:
         run: npm run check
       - name: Run Worker tests
         run: npm test
+      - name: Run local D1 registry integration test
+        run: npm run test:integration
       - name: Validate Wrangler bundle without deploying
         run: npx wrangler deploy --dry-run --outdir=/tmp/atlas-worker-dry-run

@@ -2,6 +2,12 @@
   "name": "atlas-community-registry-worker",
   "private": true,
   "type": "module",
-  "scripts": { "check": "node --check worker/index.js", "test": "node --test" },
-  "devDependencies": { "wrangler": "^4.0.0" }
+  "scripts": {
+    "check": "node --check worker/index.js",
+    "test": "node --test worker/index.test.js",
+    "test:integration": "node worker/integration.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
 }

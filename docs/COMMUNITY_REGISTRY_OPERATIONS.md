@@ -1,12 +1,25 @@
-# Community registry operations (M3 preview)
+# Community registry operations (Cloudflare Worker + D1)
 
 ## Scope and launch status
 
 The registry verifies Ed25519-signed aggregate reports, stores them transactionally, rejects duplicate report digests, supports key rotation, revocation and contribution deletion, and issues short-lived single-use enrollment invitations. It does not execute contributor code, run probes, or collect browser history, URLs, DNS query names, page contents, request bodies, cookies, credentials or end-user traffic.
 
-The service is **not approved for public launch** until the external deployment, independent review and operational acceptance gates below are completed. CI success does not certify the deployed host.
+The Cloudflare Worker is deployed as a hosting target. Registry operations are implemented but fail closed unless the Worker variable `REGISTRY_ENABLED=true` is explicitly set. Keep it unset until the external deployment, independent review and operational acceptance gates below are completed. CI success does not certify the deployed host.
 
-## Runtime
+## Cloudflare runtime
+
+- Worker: `https://atlas-network-observatory.zeroyogurt.workers.dev`
+- D1 database binding: `DB` → `atlas-community-registry`
+- Wrangler configuration: `wrangler.jsonc`
+- D1 migrations: `migrations/0001_registry.sql` and `migrations/0002_registry_indexes.sql`
+- Apply migration 0002 in the Cloudflare D1 Console before enabling registry operations. It adds unique key-fingerprint enforcement and the public-feed pagination index.
+- Set the Worker variable `REGISTRY_ENABLED=true` only after every launch gate below is signed off. Without it, every `/v1/*` route returns HTTP 503 while `/health` remains available.
+- Set `ATLAS_ADMIN_TOKEN` as a Worker secret (minimum 32 random characters). Never put it in Git or chat. Operator routes must additionally be protected by Cloudflare Access with MFA and a narrowly scoped allowlist before launch.
+- Public read routes: `GET /v1/registry`, `GET /v1/reports?limit=50&cursor=...`, and `GET /v1/revocations`.
+- Write routes: `POST /v1/enroll` requires a one-time invitation; `POST /v1/reports` requires a valid Ed25519 signature; `POST /v1/nodes/{id}/rotate` requires an old-key signature. Invitation creation, revocation and deletion require the admin bearer secret.
+- The Worker uses protocol version 2 with RFC 8785 canonical JSON for Ed25519 signatures. The Python agent and verifier use the `rfc8785` package so both runtimes sign identical bytes. Numeric measurement values are bounded to the JavaScript safe-integer range for cross-runtime consistency.
+
+## Legacy self-hosted Python runtime
 
 Python 3.12 is used in CI. Install the project dependencies in a virtual environment:
 
@@ -48,7 +61,9 @@ Install the systemd unit as `/etc/systemd/system/atlas-registry.service`, create
 
 ## API
 
-- `GET /health`: process health.
+- `GET /health`: process health and registry-enabled flag.
+- `GET /v1/registry`: privacy-minimal public counts (active nodes, report count and latest report time).
+- `GET /v1/reports`: paginated public signed aggregate reports; `limit` is 1–100 and `cursor` is the previous page's final report ID.
 - `GET /v1/revocations`: public versioned list of revoked opaque node IDs.
 - `POST /v1/invitations`: admin bearer token; optional `ttl_seconds` from 60 to 604800; returns a plaintext invitation token exactly once.
 - `POST /v1/enroll`: JSON `invitation_token` and `public_key_pem`; consumes the invitation and returns an opaque node ID. No reusable enrollment secret exists.
@@ -65,7 +80,7 @@ POST requests require a declared content length, `application/json` content type
 
 The delete endpoint removes all stored report JSON for the node and revokes it to prevent further submissions. It retains the opaque node record and minimal lifecycle audit metadata (node ID, event type, timestamp and deletion count). This is not erasure of backups or external copies. The privacy policy must define audit retention and backup expiry; operators must expire backups accordingly.
 
-## Mandatory gates before public enrollment
+## Mandatory gates before enabling registry operations
 
 1. Independent security and privacy review of the code, protocol and deployment.
 2. Admin MFA/SSO and scoped operator roles through a trusted identity-aware proxy; documented secret rotation and operator audit.
@@ -76,4 +91,4 @@ The delete endpoint removes all stored report JSON for the node and revokes it t
 7. Staging load tests, fuzz/property tests and penetration testing, including credential recovery and rotation.
 8. End-to-end staging verification of TLS, firewall, secret handling, DB permissions, log redaction, monitoring, enrollment, report acceptance, rotation, revocation and deletion.
 
-Do not invite community nodes or accept real telemetry until these gates have an accountable owner and are signed off. A passing repository CI run does not certify deployed infrastructure.
+Do not set `REGISTRY_ENABLED=true`, invite community nodes or accept real telemetry until these gates have an accountable owner and are signed off. A passing repository CI run does not certify deployed infrastructure.

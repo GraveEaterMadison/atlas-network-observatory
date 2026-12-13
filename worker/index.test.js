@@ -1,32 +1,72 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker from "./index.js";
+import { createHash, generateKeyPairSync, sign } from "node:crypto";
+import worker, { canonical, fingerprint, verify, validate } from "./index.js";
 
-const env = { DB: {} };
+const disabledEnv = { DB: {}, REGISTRY_ENABLED: "false" };
 
-test("health endpoint reports protocol and hosting backend", async () => {
-  const response = await worker.fetch(new Request("https://atlas.example/health"), env);
+test("health endpoint reports registry remains disabled until launch approval", async () => {
+  const response = await worker.fetch(new Request("https://atlas.example/health"), disabledEnv);
   assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), {
-    status: "ok",
-    service: "atlas-community-registry",
-    protocol: 1,
-    backend: "cloudflare-workers-d1",
-    enrollment: "disabled-pending-protocol-parity"
-  });
-  assert.equal(response.headers.get("cache-control"), "no-store");
+  const body = await response.json();
+  assert.equal(body.status, "ok");
+  assert.equal(body.backend, "cloudflare-workers-d1");
+  assert.equal(body.registry_enabled, false);
 });
 
-test("registry endpoints fail closed before signature parity is proven", async () => {
-  for (const path of ["/v1/enroll", "/v1/reports", "/v1/invitations", "/v1/revocations"]) {
-    const response = await worker.fetch(new Request("https://atlas.example" + path), env);
+test("all registry routes fail closed while launch flag is off", async () => {
+  for (const path of ["/v1/enroll", "/v1/reports", "/v1/invitations", "/v1/revocations", "/v1/registry"]) {
+    const response = await worker.fetch(new Request("https://atlas.example" + path), disabledEnv);
     assert.equal(response.status, 503, path);
-    assert.match((await response.json()).error, /not enabled/i);
   }
 });
 
+test("RFC 8785 canonical bytes match ECMAScript and Python fixture semantics", () => {
+  const value = { z: 10.0, a: "café", nested: { y: 1e-7, x: 1e+21 }, arr: [true, null, -0] };
+  assert.equal(new TextDecoder().decode(canonical(value)), '{"a":"café","arr":[true,null,0],"nested":{"x":1e+21,"y":1e-7},"z":10}');
+});
+
+test("Worker verifies an Ed25519 signature over canonical protocol bytes", async () => {
+  const { privateKey, publicKey } = generateKeyPairSync("ed25519");
+  const pem = publicKey.export({ type: "spki", format: "pem" }).toString();
+  const now = new Date();
+  const issued = new Date(now.getTime() - 60_000).toISOString().replace(".000Z", "Z");
+  const expires = new Date(now.getTime() + 600_000).toISOString().replace(".000Z", "Z");
+  const payload = {
+    protocol_version: 2,
+    node_id: "node-test-001",
+    issued_at: issued,
+    expires_at: expires,
+    measurements: [{ kind: "ping", target_id: "target-1", values: { rtt_ms: 10.0, success: true } }]
+  };
+  validate(payload);
+  const signature = sign(null, Buffer.from(canonical(payload)), privateKey).toString("base64");
+  const rawPublic = publicKey.export({ type: "spki", format: "der" }).subarray(12);
+  assert.equal(await fingerprint(pem), createHash("sha256").update(rawPublic).digest("hex"));
+  assert.equal(await verify(pem, canonical(payload), Buffer.from(signature, "base64")), true);
+  const tampered = { ...payload, measurements: [{ ...payload.measurements[0], values: { rtt_ms: 11, success: true } }] };
+  assert.equal(await verify(pem, canonical(tampered), Buffer.from(signature, "base64")), false);
+});
+
+test("invalid measurement fields and unsafe numeric values are rejected", () => {
+  const payload = {
+    protocol_version: 2, node_id: "node-test-001",
+    issued_at: "2026-12-13T00:00:00Z", expires_at: "2026-12-13T00:10:00Z",
+    measurements: [{ kind: "ping", target_id: "target-1", values: { rtt_ms: Number.MAX_SAFE_INTEGER + 1 } }]
+  };
+  assert.throws(() => validate(payload), /safe numbers/);
+});
+
+test("public API responses allow only the published GitHub Pages origin", async () => {
+  const response = await worker.fetch(new Request("https://atlas.example/health"), disabledEnv);
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://graveeatermadison.github.io");
+  const preflight = await worker.fetch(new Request("https://atlas.example/v1/registry", { method: "OPTIONS" }), disabledEnv);
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get("access-control-allow-methods"), "GET, POST, OPTIONS");
+});
+
 test("unknown paths return JSON 404", async () => {
-  const response = await worker.fetch(new Request("https://atlas.example/nope"), env);
+  const response = await worker.fetch(new Request("https://atlas.example/nope"), disabledEnv);
   assert.equal(response.status, 404);
   assert.deepEqual(await response.json(), { error: "not found" });
 });

@@ -13,7 +13,7 @@ class CommunityProtocolTests(unittest.TestCase):
         self.now = datetime.now(timezone.utc).replace(microsecond=0)
         self.rotation_time = self.now.isoformat().replace("+00:00", "Z")
         self.payload = {
-            "protocol_version": 1,
+            "protocol_version": 2,
             "node_id": "node-test-001",
             "issued_at": (self.now.replace(minute=max(0, self.now.minute - 1))).isoformat().replace("+00:00", "Z"),
             "expires_at": (self.now.replace(minute=(self.now.minute + 9) % 60)).isoformat().replace("+00:00", "Z"),
