@@ -77,6 +77,10 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(RegistryError, "revoked"):
             self.registry.submit_report(sign_report(self.payload, self.private))
 
+    def test_report_rejects_non_string_node_id_cleanly(self):
+        with self.assertRaisesRegex(RegistryError, "invalid node identifier"):
+            self.registry.submit_report({"node_id": ["unhashable"]})
+
     def test_public_key_cannot_register_multiple_node_ids(self):
         with self.assertRaisesRegex(RegistryError, "already registered"):
             self.registry.enroll(self.public)
@@ -148,6 +152,10 @@ class RegistryTests(unittest.TestCase):
     def test_wsgi_rejects_unbounded_or_missing_body_length(self):
         status, _, _ = self.request("POST", "/v1/invitations", None, self.admin)
         self.assertEqual(status, "411 Length Required")
+
+    def test_wsgi_rejects_non_ascii_bearer_header_without_server_error(self):
+        status, _, _ = self.request("POST", "/v1/invitations", {"ttl_seconds": 300}, "☃" * 40)
+        self.assertEqual(status, "401 Unauthorized")
 
     def test_wsgi_requires_json_content_type(self):
         status, _, _ = self.request("POST", "/v1/invitations", {"ttl_seconds": 300},
