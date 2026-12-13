@@ -28,11 +28,15 @@ Acceptance: met by digest-addressed compressed raw snapshots, two-source referen
 Acceptance: each published summary links to its public measurement ID and records the observed probe set, exact query window, sample counts and transformation version. The registry page exposes the same provenance alongside downloadable JSON/CSV. Regression tests cover RTT units, packet-loss arithmetic, filtering of non-public measurements, missing samples and exports.
 
 ## M3 — Community node protocol
-- [ ] Explicit opt-in node agent
-- [ ] Signed reports, rotating credentials and revocation
+- [ ] Explicit opt-in node agent with operator-controlled local key generation
+- [ ] Signed reports with canonical serialization, strict allowlist and expiry verification
+- [ ] Rotating credentials with old-key authorization proofs
+- [ ] Published revocation registry and contribution-deletion workflow
 - [ ] Minimal telemetry; no browsing history or user payload capture
 - [ ] Rate limits, egress safeguards and abuse reporting
 - [ ] Reproducible builds and published threat model
+
+**M3 foundation delivered in the current protocol branch:** local-only Ed25519 key generation and report signing, canonical JSON verification, key fingerprints, rotation proofs, report bounds/expiry, a verifier-side revocation check, protocol tests and a draft threat model. This is not production enrollment: there is no node registry, upload endpoint, deletion workflow, rate-limited ingestion service, egress-controlled measurement runner or reproducible signed release yet. All M3 checklist items remain open until the complete operator-facing acceptance criteria are met.
 
 Acceptance: operators can verify builds, inspect every measurement, revoke a node and delete contributions.
 
