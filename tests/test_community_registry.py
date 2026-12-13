@@ -107,7 +107,8 @@ class RegistryTests(unittest.TestCase):
 
     def test_invitation_is_single_use_and_only_digest_is_stored(self):
         token, expiry = self.registry.create_invitation(ttl_seconds=300)
-        node = self.registry.enroll_with_invitation(token, self.public)
+        _, invited_public = generate_keypair()
+        node = self.registry.enroll_with_invitation(token, invited_public)
         self.assertTrue(node)
         with self.assertRaisesRegex(RegistryError, "invalid or expired"):
             self.registry.enroll_with_invitation(token, self.public)
@@ -129,13 +130,14 @@ class RegistryTests(unittest.TestCase):
         status, body, _ = self.request("POST", "/v1/invitations", {"ttl_seconds": 300}, self.admin)
         self.assertEqual(status, "201 Created")
         self.assertIn("invitation_token", body)
+        _, invited_public = generate_keypair()
         status, enrolled, _ = self.request("POST", "/v1/enroll", {
-            "invitation_token": body["invitation_token"], "public_key_pem": self.public.decode("ascii")
+            "invitation_token": body["invitation_token"], "public_key_pem": invited_public.decode("ascii")
         })
         self.assertEqual(status, "201 Created")
         self.assertIn("node_id", enrolled)
         status, _, _ = self.request("POST", "/v1/enroll", {
-            "invitation_token": body["invitation_token"], "public_key_pem": self.public.decode("ascii")
+            "invitation_token": body["invitation_token"], "public_key_pem": invited_public.decode("ascii")
         })
         self.assertEqual(status, "400 Bad Request")
 
