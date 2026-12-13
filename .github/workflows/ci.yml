@@ -25,6 +25,13 @@ jobs:
       - name: Validate the public measurement registry
         run: python -m collector.measurements --output data/measurements --validate
       - run: python -m compileall -q collector community tests
+      - run: python -m py_compile gunicorn.conf.py
+      - name: Check deployment templates
+        run: |
+          test -s deploy/atlas-registry.service
+          test -s deploy/nginx-http-context.conf
+          test -s deploy/nginx-atlas-registry.conf
+          test -s deploy/atlas-proxy-headers.conf
       - name: Check JavaScript syntax
         run: node --check web/app.js
       - name: Check required web assets
