@@ -191,3 +191,30 @@ footer .copyright { color: var(--muted); }
   footer .copyright { grid-column: 2; text-align: right; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+
+/* Public probe register */
+.probe-tools { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:13px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); }
+.probe-tools label { color:var(--muted); font:9px var(--mono); letter-spacing:.08em; }
+.probe-tools input, .probe-tools select { min-width:130px; max-width:220px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; padding:8px 3px; color:var(--ink); font:12px var(--sans); }
+.probe-tools input:focus, .probe-tools select:focus { outline:2px solid var(--signal); outline-offset:3px; }
+.probe-tools button, .probe-pagination button { border:1px solid var(--line-dark); background:transparent; color:var(--ink); padding:9px 11px; font:8px var(--mono); letter-spacing:.06em; cursor:pointer; }
+.probe-tools button:hover, .probe-pagination button:hover:not(:disabled) { background:var(--ink); color:var(--paper); }
+.probe-tools button:disabled, .probe-pagination button:disabled { opacity:.4; cursor:not-allowed; }
+.probe-tools>span { margin-left:auto; color:var(--muted); font:8px var(--mono); white-space:nowrap; }
+.probe-table { min-width:760px; }
+.probe-table td { font-variant-numeric:tabular-nums; }
+.probe-pagination { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:13px 0; border-bottom:1px solid var(--ink); color:var(--muted); font:8px var(--mono); letter-spacing:.07em; }
+.probe-pagination>div { display:flex; gap:8px; }
+@media (max-width:800px) {
+  .probe-tools { align-items:stretch; }
+  .probe-tools input { flex:1 1 150px; }
+  .probe-tools select { flex:1 1 110px; }
+  .probe-tools button { flex:1 1 100%; }
+  .probe-tools>span { margin-left:0; }
+}
+@media (max-width:520px) {
+  .probe-pagination { align-items:flex-start; flex-direction:column; }
+  .probe-pagination>div { width:100%; }
+  .probe-pagination button { flex:1; }
+}

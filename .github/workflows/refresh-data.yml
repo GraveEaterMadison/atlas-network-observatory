@@ -26,8 +26,9 @@ jobs:
           python-version: '3.12'
       - name: Collect public measurements metadata
         run: python -m collector.pipeline --output data
-      - name: Run regression tests
+      - name: Run regression tests and validate the published snapshot
         run: |
+          python -m collector.validation data/observatory.json
           python -m unittest discover -s tests -v
           python -m compileall -q collector tests
           node --check web/app.js
@@ -49,7 +50,7 @@ jobs:
       - name: Assemble site from the rebased main branch
         run: |
           mkdir -p site/data
-          cp web/index.html web/styles.css web/app.js site/
+          cp web/* site/
           cp data/observatory.json data/history.json site/data/
       - uses: actions/configure-pages@v5
         with:

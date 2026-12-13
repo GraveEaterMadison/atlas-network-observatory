@@ -12,6 +12,8 @@ ATLAS is an evidence-first public observatory for Internet infrastructure. It tu
 - Collect RIPEstat ASN overview records for the most represented ASNs.
 - Normalize records, compute a SHA-256 digest and write a versioned JSON snapshot.
 - Publish a responsive static website with coverage, ASN and provenance views.
+- Explore public probe records with country / ID / ASN filters and export the filtered result as CSV.
+- Verify snapshot structure and source-quality flags in CI and before publication.
 - Run scheduled collection, CI, security checks and dependency updates.
 
 ## Architecture

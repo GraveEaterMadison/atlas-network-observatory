@@ -84,7 +84,7 @@
             <div><strong id="countries">—</strong><span>COUNTRIES &amp; TERRITORIES</span></div>
           </div>
         </div>
-        <div class="edition-foot"><span id="freshness">Loading published snapshot…</span><span class="edition-status" id="snapshot-status">CONNECTING</span></div>
+        <div class="edition-foot"><span id="freshness">Loading published snapshot…</span><span class="edition-status" id="snapshot-status" role="status" aria-live="polite">CONNECTING</span></div>
       </aside>
     </section>
 
@@ -115,8 +115,35 @@
       </div>
     </section>
 
+    <section id="probes" class="content-section">
+      <div class="section-index"><span>02</span><span>PUBLIC PROBE REGISTER</span></div>
+      <div class="section-heading section-heading-inline">
+        <h2>Inspect the<br><i>records.</i></h2>
+        <p>Search the published public-probe metadata directly. This register deliberately omits coordinates; source obfuscation is preserved in the downloadable snapshot.</p>
+      </div>
+      <div class="probe-tools">
+        <label for="probe-search">SEARCH RECORDS</label>
+        <input id="probe-search" type="search" placeholder="Probe ID or ASN" autocomplete="off">
+        <label for="probe-country">COUNTRY</label>
+        <select id="probe-country"><option value="">All countries</option></select>
+        <button id="probe-export" type="button">EXPORT FILTERED CSV ↓</button>
+        <span id="probe-count" aria-live="polite">— RECORDS</span>
+      </div>
+      <div class="network-table-wrap">
+        <table class="probe-table">
+          <thead><tr><th scope="col">PROBE ID</th><th scope="col">COUNTRY</th><th scope="col">ASN V4</th><th scope="col">ANCHOR</th><th scope="col">LAST CONNECTED</th><th scope="col">SOURCE</th></tr></thead>
+          <tbody id="probe-rows"><tr><td colspan="6" class="loading">Waiting for the observation file.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="probe-pagination">
+        <span id="probe-page-label">PAGE —</span>
+        <div><button id="probe-prev" type="button" disabled>← PREVIOUS</button><button id="probe-next" type="button" disabled>NEXT →</button></div>
+      </div>
+      <p class="table-caption">PUBLIC METADATA ONLY · 50 RECORDS PER PAGE · CSV EXPORT RESPECTS THE CURRENT FILTER · NO PRECISE LOCATIONS</p>
+    </section>
+
     <section id="networks" class="content-section">
-      <div class="section-index"><span>02</span><span>NETWORKS</span></div>
+      <div class="section-index"><span>03</span><span>NETWORKS</span></div>
       <div class="section-heading section-heading-inline">
         <h2>The networks<br><i>in the sample.</i></h2>
         <p>Autonomous System Numbers identify independently routed networks. The list is selected by probe representation; it is not a complete routing table.</p>
@@ -136,7 +163,7 @@
     </section>
 
     <section id="method" class="content-section">
-      <div class="section-index"><span>03</span><span>METHOD &amp; LIMITS</span></div>
+      <div class="section-index"><span>04</span><span>METHOD &amp; LIMITS</span></div>
       <div class="section-heading">
         <h2>Show the work.<br><i>Keep the limits.</i></h2>
         <p>ATLAS is a small public-data project. Its job is to make source material easier to inspect—not to claim more certainty than the upstream data supports.</p>
@@ -148,7 +175,7 @@
         <article><span class="method-letter">D</span><h3>Publish</h3><p>Publish the observation and its history. A failed collection should leave the last good file intact.</p><span>PUBLIC ARCHIVE</span></article>
       </div>
       <div class="provenance">
-        <div class="provenance-title"><span>OBSERVATION PROVENANCE</span><span id="quality-status">AWAITING SNAPSHOT</span></div>
+        <div class="provenance-title"><span>OBSERVATION PROVENANCE</span><span id="quality-status" role="status" aria-live="polite">AWAITING SNAPSHOT</span></div>
         <p id="provenance">Source timestamps and collection notes will appear here.</p>
       </div>
       <div class="caveat">
@@ -158,7 +185,7 @@
     </section>
 
     <section class="content-section history-section">
-      <div class="section-index"><span>04</span><span>TIME</span></div>
+      <div class="section-index"><span>05</span><span>TIME</span></div>
       <div class="section-heading section-heading-inline">
         <h2>A record of<br><i>change.</i></h2>
         <p>Only changed snapshots are added to the history. A flat line or a gap is not evidence that the network itself stood still.</p>

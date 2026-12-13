@@ -25,7 +25,8 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p site/data
-          cp web/index.html web/styles.css web/app.js web/robots.txt web/sitemap.xml web/google0627d525808895c3.html site/
+          cp web/* site/
+          python -m collector.validation data/observatory.json
           if [ -s data/observatory.json ] && [ -s data/history.json ]; then
             cp data/observatory.json data/history.json site/data/
           fi
