@@ -56,6 +56,14 @@ test("invalid measurement fields and unsafe numeric values are rejected", () => 
   assert.throws(() => validate(payload), /safe numbers/);
 });
 
+test("public API responses allow only the published GitHub Pages origin", async () => {
+  const response = await worker.fetch(new Request("https://atlas.example/health"), disabledEnv);
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://graveeatermadison.github.io");
+  const preflight = await worker.fetch(new Request("https://atlas.example/v1/registry", { method: "OPTIONS" }), disabledEnv);
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get("access-control-allow-methods"), "GET, POST, OPTIONS");
+});
+
 test("unknown paths return JSON 404", async () => {
   const response = await worker.fetch(new Request("https://atlas.example/nope"), disabledEnv);
   assert.equal(response.status, 404);
