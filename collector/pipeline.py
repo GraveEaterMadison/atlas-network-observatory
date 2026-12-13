@@ -36,10 +36,13 @@ def get_json(url, retries=3):
             raise RuntimeError(f"Upstream request failed: {url}: {exc}") from exc
     raise RuntimeError(f"Retries exhausted: {url}")
 
-def fetch_probes(max_pages=30):
+def fetch_probes(max_pages=30, connected_only=True):
     records_by_id, page, duplicate_count = {}, 1, 0
     while page <= max_pages:
-        params = urllib.parse.urlencode({"is_public":"true","status":"1","page":page,"page_size":500,"fields":FIELDS,"format":"json"})
+        query = {"is_public":"true","page":page,"page_size":500,"fields":FIELDS,"format":"json"}
+        if connected_only:
+            query["status"] = "1"
+        params = urllib.parse.urlencode(query)
         payload = get_json(f"{ATLAS}?{params}")
         results = payload.get("results")
         if not isinstance(results, list):
@@ -197,6 +200,7 @@ def atomic_write(path, value):
 
 def run(out):
     probes, pages, duplicate_probe_records = fetch_probes()
+    probe_states, state_pages, state_duplicates = fetch_probes(max_pages=100, connected_only=False)
     if not probes:
         raise RuntimeError("No public connected probes returned; keeping previous snapshot")
     countries = Counter(p["country"] for p in probes if p["country"])
@@ -207,16 +211,16 @@ def run(out):
     now = datetime.now(timezone.utc).isoformat()
     core = {
       "schema_version":SCHEMA,"generated_at":now,
-      "sources":{"ripe_atlas":{"collected_at":now,"url":ATLAS,"pages_read":pages},
+      "sources":{"ripe_atlas":{"collected_at":now,"url":ATLAS,"pages_read":pages,\n                               "probe_state_pages_read":state_pages},
                  "ripestat":{"collected_at":now,"url":RIPESTAT,"records":len(asns)},
                  "ripestat_routing":{"collected_at":now,"records":len(routing)}},
       "summary":{"probe_count":len(probes),"anchor_count":sum(p["is_anchor"] for p in probes),
                  "country_count":len(countries),
                  "countries":[{"code":k,"probes":v} for k,v in countries.most_common()],
                  "asns":summary_asns},
-      "probes":probes,"asns":asns,"routing":routing,
+      "probes":probes,"probe_states":probe_states,"asns":asns,"routing":routing,
       "quality":{"pagination_complete":True,"census_is_snapshot_consistent":False,
-                 "duplicate_probe_records":duplicate_probe_records,"public_records_only":True,
+                 "duplicate_probe_records":duplicate_probe_records,"probe_state_duplicate_records":state_duplicates,\n                 "probe_state_pagination_complete":True,"public_records_only":True,
                  "coordinates_are_source_obfuscated":True,"ripestat_partial_errors":errors,
                  "ripestat_routing_partial_errors":routing_errors}
     }
