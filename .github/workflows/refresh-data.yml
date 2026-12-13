@@ -30,7 +30,7 @@ jobs:
         continue-on-error: true
         run: python -m collector.measurements --output data/measurements
       - name: Validate the measurement registry if available
-        run: python -m collector.measurements --validate data/measurements
+        run: python -m collector.measurements --output data/measurements --validate
       - name: Run regression tests and validate the published snapshot
         run: |
           python -m collector.validation data/observatory.json
