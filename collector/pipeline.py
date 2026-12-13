@@ -191,7 +191,8 @@ def atomic_write(path, value):
     fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
     try:
         with os.fdopen(fd,"w",encoding="utf-8") as f:
-            json.dump(value,f,indent=2,ensure_ascii=False); f.write("\n")
+            json.dump(value,f,indent=2,ensure_ascii=False); f.write("
+")
         os.replace(tmp,path)
     except Exception:
         try: os.unlink(tmp)
@@ -211,7 +212,8 @@ def run(out):
     now = datetime.now(timezone.utc).isoformat()
     core = {
       "schema_version":SCHEMA,"generated_at":now,
-      "sources":{"ripe_atlas":{"collected_at":now,"url":ATLAS,"pages_read":pages,\n                               "probe_state_pages_read":state_pages},
+      "sources":{"ripe_atlas":{"collected_at":now,"url":ATLAS,"pages_read":pages,
+                               "probe_state_pages_read":state_pages},
                  "ripestat":{"collected_at":now,"url":RIPESTAT,"records":len(asns)},
                  "ripestat_routing":{"collected_at":now,"records":len(routing)}},
       "summary":{"probe_count":len(probes),"anchor_count":sum(p["is_anchor"] for p in probes),
@@ -220,7 +222,8 @@ def run(out):
                  "asns":summary_asns},
       "probes":probes,"probe_states":probe_states,"asns":asns,"routing":routing,
       "quality":{"pagination_complete":True,"census_is_snapshot_consistent":False,
-                 "duplicate_probe_records":duplicate_probe_records,"probe_state_duplicate_records":state_duplicates,\n                 "probe_state_pagination_complete":True,"public_records_only":True,
+                 "duplicate_probe_records":duplicate_probe_records,"probe_state_duplicate_records":state_duplicates,
+                 "probe_state_pagination_complete":True,"public_records_only":True,
                  "coordinates_are_source_obfuscated":True,"ripestat_partial_errors":errors,
                  "ripestat_routing_partial_errors":routing_errors}
     }
