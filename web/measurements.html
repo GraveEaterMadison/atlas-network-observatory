@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae1">
+  <meta name="description" content="A reproducible catalogue of public RIPE Atlas measurements, with transparent ping latency and packet-loss summaries, sample counts and query windows.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://graveeatermadison.github.io/atlas-network-observatory/measurements.html">
+  <title>Measurement Registry | ATLAS Network Observatory</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .registry-intro{padding:55px 0 35px;border-bottom:1px solid var(--ink)}
+    .registry-intro h1{font-size:clamp(46px,6vw,72px);margin:20px 0}
+    .registry-intro p{max-width:760px;color:var(--muted);font:15px/1.7 var(--serif)}
+    .registry-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0 55px;border-bottom:1px solid var(--line)}
+    .registry-meta div{padding:0 0 18px}
+    .registry-meta strong{display:block;font:34px var(--serif)}
+    .registry-meta span,.registry-kicker{font:9px var(--mono);letter-spacing:.08em;color:var(--muted)}
+    .registry-tools{display:flex;gap:15px;align-items:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:13px 0;margin:20px 0}
+    .registry-tools input{border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px;font:12px var(--sans);min-width:220px}
+    .registry-tools span{margin-left:auto;font:9px var(--mono);color:var(--muted)}
+    .registry-table{min-width:850px}
+    .registry-table td{vertical-align:top}
+    .registry-table td:first-child{width:auto}
+    .registry-table td small{display:block;color:var(--muted);margin-top:4px;max-width:280px}
+    .metric{font:12px var(--mono);white-space:nowrap}
+    .probe-set{max-width:240px;overflow-wrap:anywhere;color:var(--muted);font:10px/1.6 var(--mono)}
+    .method-note{padding:20px;background:var(--paper-deep);border:1px solid var(--line);margin:28px 0 65px}
+    .method-note p{font-size:11px;color:var(--muted);line-height:1.8}
+    .registry-downloads{display:flex;gap:20px;flex-wrap:wrap;margin:15px 0 35px}
+    .registry-downloads a{font:9px var(--mono);text-decoration:none;border-bottom:1px solid var(--signal);padding-bottom:5px}
+    .status-line{font:10px var(--mono);color:var(--muted);margin:15px 0}
+    @media(max-width:620px){.registry-meta{grid-template-columns:1fr 1fr}.registry-tools{flex-wrap:wrap}.registry-tools input{width:100%}.registry-tools span{margin-left:0}}
+  </style>
+</head>
+<body>
+  <div class="topline"><span>INDEPENDENT NETWORK RESEARCH</span><span>PUBLIC RIPE ATLAS MEASUREMENTS / READ ONLY</span></div>
+  <header class="masthead">
+    <a class="wordmark" href="index.html" aria-label="ATLAS home"><span class="wordmark-symbol">A<span>/</span></span><span>ATLAS<small>NETWORK OBSERVATORY</small></span></a>
+    <nav aria-label="Main navigation"><a href="index.html">Observatory</a><a href="#catalogue">Catalogue</a><a href="#summaries">Summaries</a><a href="#method">Method</a></nav>
+  </header>
+  <main>
+    <section class="registry-intro">
+      <div class="overline"><span class="live-dot"></span> FIELD RECORD 006 <span class="overline-rule"></span> MEASUREMENT METHODS</div>
+      <h1>Measurements,<br><i>with receipts.</i></h1>
+      <p>A read-only catalogue of public RIPE Atlas measurements. Ping summaries expose the exact measurement, observed probe set, 24-hour query window, packet/sample counts and transformation version. Other public measurement types are catalogued without pretending they are latency tests.</p>
+      <div class="registry-downloads">
+        <a href="data/measurements/registry.json">DOWNLOAD CATALOGUE · JSON ↓</a>
+        <a href="data/measurements/ping-summaries.json">DOWNLOAD SUMMARIES · JSON ↓</a>
+        <a href="data/measurements/ping-summaries.csv">DOWNLOAD SUMMARIES · CSV ↓</a>
+      </div>
+    </section>
+    <section class="registry-meta" aria-label="Registry statistics">
+      <div><strong id="measurement-count">—</strong><span>PUBLIC MEASUREMENTS CATALOGUED</span></div>
+      <div><strong id="summary-count">—</strong><span>PING SUMMARIES AVAILABLE</span></div>
+      <div><strong id="generated-at">—</strong><span>REGISTRY GENERATED · UTC</span></div>
+    </section>
+    <section id="catalogue" class="content-section">
+      <div class="section-index"><span>01</span><span>PUBLIC CATALOGUE</span></div>
+      <div class="section-heading section-heading-inline"><h2>What is being<br><i>measured.</i></h2><p>Public metadata only. Measurement owners, targets and status are shown as returned by RIPE Atlas. The catalogue is a paginated live-source read, not an atomic census.</p></div>
+      <div class="registry-tools"><label for="registry-search">FILTER</label><input id="registry-search" type="search" placeholder="Type, target, description or ID"><span id="catalogue-count">LOADING</span></div>
+      <div class="network-table-wrap">
+        <table class="registry-table">
+          <thead><tr><th>ID / TYPE</th><th>DESCRIPTION / TARGET</th><th>STATUS</th><th>PROBES</th><th>INTERVAL</th><th>SOURCE</th></tr></thead>
+          <tbody id="catalogue-rows"><tr><td colspan="6" class="loading">Loading public measurement catalogue…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="summaries" class="content-section">
+      <div class="section-index"><span>02</span><span>LATENCY &amp; LOSS</span></div>
+      <div class="section-heading section-heading-inline"><h2>Numbers with<br><i>a method.</i></h2><p>Summaries are computed only from public ping result records in a fixed 24-hour window. No result is not the same as a failed network path.</p></div>
+      <div class="network-table-wrap">
+        <table class="registry-table">
+          <thead><tr><th>MEASUREMENT</th><th>RTT MEDIAN / P95</th><th>PACKET LOSS</th><th>SAMPLES / PROBES</th><th>OBSERVED PROBE SET</th><th>WINDOW / VERSION</th></tr></thead>
+          <tbody id="summary-rows"><tr><td colspan="6" class="loading">Loading ping summaries…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="table-caption">RTT IN MILLISECONDS · LOSS = PACKETS WITHOUT A VALID RTT / ALL RETURNED PACKET ENTRIES · SAMPLE COUNTS ARE NOT ESTIMATES</p>
+    </section>
+    <section id="method" class="content-section">
+      <div class="section-index"><span>03</span><span>METHOD &amp; LIMITS</span></div>
+      <div class="section-heading"><h2>Reproduce<br><i>the query.</i></h2><p>Every published summary carries its source measurement, actual observed probe IDs, query window and transformation version.</p></div>
+      <div class="method-note">
+        <div class="registry-kicker">COLLECTION POLICY</div>
+        <p id="methodology">Loading the published methodology…</p>
+        <p>ATLAS does not create, update, stop or otherwise operate measurements. It reads public RIPE Atlas metadata and public results only. Measurement result windows are bounded to the most recent 24 hours at collection time; results are limited to a 12 MiB response per measurement. A response over that safety limit is recorded as an error and omitted, never silently represented as a complete summary.</p>
+      </div>
+      <p class="status-line" id="registry-status" role="status" aria-live="polite">Connecting to published registry…</p>
+    </section>
+  </main>
+  <footer><a class="footer-mark" href="index.html">ATLAS<span>/</span></a><p>Independent project. Not affiliated with RIPE NCC.<br>Built for inspection, not spectacle.</p><a href="https://github.com/GraveEaterMadison/atlas-network-observatory">GITHUB REPOSITORY ↗</a><span class="copyright">© 2026</span></footer>
+  <script>
+    "use strict";
+    const byId = (id) => document.getElementById(id);
+    const escapeHtml = (value) => String(value ?? "—").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const fmt = new Intl.NumberFormat();
+    const date = (value) => value ? new Date(value).toISOString().replace("T"," ").replace(".000Z"," UTC") : "—";
+    let measurements = [];
+    async function load(path) {
+      const response = await fetch(path, {cache:"no-store"});
+      if (!response.ok) throw new Error(path + " returned HTTP " + response.status);
+      return response.json();
+    }
+    function renderCatalogue() {
+      const q = byId("registry-search").value.trim().toLowerCase();
+      const rows = measurements.filter(m => [m.measurement_id,m.type,m.description,m.target].join(" ").toLowerCase().includes(q));
+      byId("catalogue-count").textContent = fmt.format(rows.length) + " / " + fmt.format(measurements.length) + " RECORDS";
+      byId("catalogue-rows").innerHTML = rows.slice(0,500).map(m => {
+        const url = "https://atlas.ripe.net/measurements/" + encodeURIComponent(m.measurement_id) + "/";
+        return "<tr><td><a href=\"" + url + "\" target=\"_blank\" rel=\"noopener noreferrer\">#" + escapeHtml(m.measurement_id) + " ↗</a><small>" + escapeHtml(m.type) + (m.af ? " · IPv" + escapeHtml(m.af) : "") + "</small></td><td>" + escapeHtml(m.description || "No description") + "<small>" + escapeHtml(m.target || "No target supplied") + "</small></td><td>" + escapeHtml(m.status && (m.status.name || m.status) || "Unknown") + "</td><td>" + escapeHtml(m.probes_scheduled ?? "—") + " / " + escapeHtml(m.probes_requested ?? "—") + "</td><td>" + escapeHtml(m.interval_seconds ?? "—") + " s</td><td><a href=\"" + url + "\" target=\"_blank\" rel=\"noopener noreferrer\">RIPE Atlas ↗</a></td></tr>";
+      }).join("") || '<tr><td colspan="6" class="loading">No matching public measurements.</td></tr>';
+      if (rows.length > 500) byId("catalogue-rows").insertAdjacentHTML("beforeend", '<tr><td colspan="6" class="loading">Showing first 500 matches. Download the JSON catalogue for the complete list.</td></tr>');
+    }
+    async function boot() {
+      try {
+        const [registry, summaries] = await Promise.all([
+          load("data/measurements/registry.json"),
+          load("data/measurements/ping-summaries.json")
+        ]);
+        measurements = registry.measurements || [];
+        const summaryRows = summaries.summaries || [];
+        byId("measurement-count").textContent = fmt.format(measurements.length);
+        byId("summary-count").textContent = fmt.format(summaryRows.length);
+        byId("generated-at").textContent = date(registry.generated_at);
+        byId("methodology").textContent = (registry.methodology || summaries.methodology || {}).selection + ". Window: " + ((registry.methodology || {}).summary_window_hours || 24) + " hours. Transformation: " + ((registry.methodology || {}).transformation_version || "—") + ". Public results only.";
+        renderCatalogue();
+        byId("registry-search").addEventListener("input", renderCatalogue);
+        byId("summary-rows").innerHTML = summaryRows.map(s => {
+          const url = "https://atlas.ripe.net/measurements/" + encodeURIComponent(s.measurement_id) + "/";
+          const probes = (s.probe_ids || []).join(", ");
+          return "<tr><td><a href=\"" + url + "\" target=\"_blank\" rel=\"noopener noreferrer\">#" + escapeHtml(s.measurement_id) + " ↗</a><small>" + escapeHtml(s.measurement_url) + "</small></td><td class=\"metric\">" + escapeHtml(s.rtt_median_ms ?? "—") + " / " + escapeHtml(s.rtt_p95_ms ?? "—") + " ms</td><td class=\"metric\">" + escapeHtml(s.packet_loss_percent ?? "—") + "%<small>" + fmt.format(s.packets_lost) + " / " + fmt.format(s.packets_sent) + " packets</small></td><td class=\"metric\">" + fmt.format(s.rtt_sample_count) + " RTTs<small>" + fmt.format(s.result_sample_count) + " result rows · " + fmt.format(s.probe_count) + " probes</small></td><td class=\"probe-set\">" + escapeHtml(probes || "No probe IDs observed") + "</td><td><small>" + escapeHtml(date(s.window_start)) + " → " + escapeHtml(date(s.window_end)) + "</small><small>Transform " + escapeHtml(s.transformation_version) + "</small></td></tr>";
+        }).join("") || '<tr><td colspan="6" class="loading">No ping summaries available for this window. This is not an outage signal.</td></tr>';
+        const errors = summaries.errors || [];
+        byId("registry-status").textContent = "CATALOGUE GENERATED " + date(registry.generated_at) + " · " + fmt.format(errors.length) + " PER-MEASUREMENT SUMMARY ERRORS · " + fmt.format(summaryRows.length) + " SUMMARIES PUBLISHED";
+      } catch (error) {
+        byId("registry-status").textContent = "REGISTRY UNAVAILABLE: " + error.message + ". No synthetic values are displayed.";
+        byId("catalogue-rows").innerHTML = '<tr><td colspan="6" class="loading">Published registry unavailable.</td></tr>';
+        byId("summary-rows").innerHTML = '<tr><td colspan="6" class="loading">Published summaries unavailable.</td></tr>';
+      }
+    }
+    boot();
+  </script>
+</body>
+</html>
