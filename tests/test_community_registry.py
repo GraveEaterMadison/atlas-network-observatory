@@ -21,7 +21,7 @@ class RegistryTests(unittest.TestCase):
         self.expires = (now + timedelta(minutes=9)).isoformat().replace("+00:00", "Z")
         self.rotation_time = now.isoformat().replace("+00:00", "Z")
         self.payload = {
-            "protocol_version": 1, "node_id": self.node,
+            "protocol_version": 2, "node_id": self.node,
             "issued_at": self.issued, "expires_at": self.expires,
             "measurements": [{"kind": "ping", "target_id": "target-1",
                               "values": {"rtt_ms": 10.0, "success": True}}],
@@ -104,7 +104,7 @@ class RegistryTests(unittest.TestCase):
         node = limited.enroll(public)
         now = datetime.now(timezone.utc).replace(microsecond=0)
         payload = {
-            "protocol_version": 1, "node_id": node,
+            "protocol_version": 2, "node_id": node,
             "issued_at": (now - timedelta(minutes=1)).isoformat().replace("+00:00", "Z"),
             "expires_at": (now + timedelta(minutes=9)).isoformat().replace("+00:00", "Z"),
             "measurements": [{"kind": "ping", "target_id": "target-1",
