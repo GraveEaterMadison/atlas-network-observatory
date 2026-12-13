@@ -63,10 +63,10 @@ class MeasurementRegistryTests(unittest.TestCase):
     def test_write_outputs_produces_json_and_real_csv(self):
         registry = {
             "schema_version": "1.0.0", "generated_at": "2026-12-13T00:00:00+00:00",
-            "methodology": {}, "catalogue": {}, "measurements": [],
+            "methodology": {}, "catalogue": {}, "measurements": [{"measurement_id": 9}],
             "ping_summaries": [{
                 "measurement_id": 9, "measurement_url": "https://atlas.ripe.net/measurements/9/",
-                "window_start": "start", "window_end": "end", "transformation_version": "1.0.0",
+                "window_start": "2026-12-12T00:00:00+00:00", "window_end": "2026-12-13T00:00:00+00:00", "transformation_version": "1.0.0",
                 "probe_ids": [1, 2], "probe_count": 2, "result_sample_count": 3,
                 "packets_sent": 6, "packets_lost": 1, "packet_loss_percent": 16.6667,
                 "rtt_sample_count": 5, "rtt_min_ms": 1, "rtt_mean_ms": 2,
@@ -84,6 +84,17 @@ class MeasurementRegistryTests(unittest.TestCase):
             self.assertEqual(rows[0]["probe_ids"], "1;2")
             parsed = json.loads((Path(directory) / "ping-summaries.json").read_text())
             self.assertEqual(parsed["count"], 1)
+            self.assertTrue(measurements.validate_outputs(directory))
+
+    def test_validator_accepts_empty_bootstrap_feeds(self):
+        registry = {
+            "schema_version": "1.0.0", "generated_at": None,
+            "methodology": {}, "catalogue": {}, "measurements": [],
+            "ping_summaries": [], "summary_errors": [],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            measurements.write_outputs(registry, directory)
+            self.assertTrue(measurements.validate_outputs(directory))
 
     @patch("collector.measurements.fetch_json")
     def test_catalogue_refuses_page_limit_truncation(self, fetch):
