@@ -63,11 +63,19 @@ class CollectorTests(unittest.TestCase):
             "asn": 64500, "holder": "Example Network", "announced": True,
             "query_time": "now", "source_url": "https://stat.ripe.net/AS64500"
         }], [])
+        fetch_routing.return_value = ([{
+            "asn": 64500, "announced_prefixes": ["192.0.2.0/24"],
+            "routing_status": {}, "query_time": "now", "sources": {
+                "routing_status": "https://stat.ripe.net/data/routing-status/data.json?resource=AS64500",
+                "announced_prefixes": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS64500"
+            }, "response_versions": {}
+        }], [])
         with tempfile.TemporaryDirectory() as directory:
             snapshot = pipeline.run(Path(directory))
             self.assertEqual(snapshot["schema_version"], "1.0.0")
             self.assertTrue((Path(directory) / "observatory.json").exists())
             self.assertTrue((Path(directory) / "history.json").exists())
+            self.assertEqual(len(list((Path(directory) / "snapshots").glob("*.json.gz"))), 1)
             expected = dict(snapshot)
             digest = expected.pop("sha256")
             canonical = json.dumps(expected, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
