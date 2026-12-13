@@ -13,6 +13,7 @@ ATLAS is an evidence-first public observatory for Internet infrastructure. It tu
 - Archive compressed, digest-addressed raw snapshots and generate event deltas with links to both source snapshots.
 - Distinguish source changes, observation gaps and low-confidence inferred census anomalies; every event includes confidence and coverage metadata.
 - Publish a historical JSON event feed and CSV export; query the retained event archive locally by time, event type, country, ASN or probe ID.
+- Catalogue public RIPE Atlas measurements and publish reproducible ping latency / packet-loss summaries with exact windows, observed probe IDs and transformation versions.
 - Normalize records, compute a SHA-256 digest and write a versioned JSON snapshot.
 - Publish a responsive static website with coverage, ASN and provenance views.
 - Explore public probe records with country / ID / ASN filters and export the filtered result as CSV.
@@ -31,6 +32,7 @@ Python 3.11+; runtime collector uses only the standard library.
 python -m collector.pipeline --output data
 python -m collector.api --data data --since 2026-12-01T00:00:00+00:00 --format json
 python -m collector.api --data data --type source_change --format csv
+python -m collector.measurements --output data/measurements
 python -m unittest discover -s tests -v
 python -m http.server 8000 --directory web
 ```
@@ -38,6 +40,7 @@ python -m http.server 8000 --directory web
 ## Data sources
 - [RIPE Atlas API](https://atlas.ripe.net/docs/apis/): public probe metadata.
 - [RIPEstat Data API](https://stat.ripe.net/docs/data-api/ripestat-data-api): public ASN metadata.
+- [RIPE Atlas measurement API](https://atlas.ripe.net/docs/apis/rest-api-reference/measurements/): public measurement metadata and result records.
 
 ATLAS is independent and is not affiliated with RIPE NCC. Public read-only endpoints are used; no API keys are required.
 
@@ -52,6 +55,8 @@ ATLAS is independent and is not affiliated with RIPE NCC. Public read-only endpo
 8. Temporal archives retain the most recent 180 deltas and the raw snapshots required to reproduce those deltas. Snapshot files are gzip-compressed and addressed by their SHA-256 digest.
 9. RIPEstat announced-prefix results use the documented default visibility threshold (10 RIS peers); low-visibility announcements may be omitted.
 10. A probe missing from a later connected-probe census is an observation gap, not proof of an outage. Census-size anomalies are review signals only.
+11. Measurement summaries use public ping results from a fixed 24-hour window. Each summary records observed probe IDs, result and packet counts, source measurement URL, window bounds and transformation version. Other public measurement types are catalogued but not misrepresented as latency tests.
+12. Measurement collection is read-only: ATLAS does not create, update or stop measurements. A result response exceeding 12 MiB is omitted and reported as a per-measurement error.
 
 ## Continuous maintenance schedule
 - **Every 6 hours:** refresh public probe and ASN datasets.
