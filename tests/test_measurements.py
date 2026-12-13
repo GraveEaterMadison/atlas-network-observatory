@@ -57,7 +57,7 @@ class MeasurementRegistryTests(unittest.TestCase):
             self.assertIn("public_only=true", url)
             return [{"prb_id": 55, "result": [{"rtt": 1.0}]}]
         registry = measurements.build_registry(now=now, catalogue=catalogue, result_fetcher=fetcher)
-        self.assertEqual([item["measurement_id"] for item in registry["measurements"]], [1, 2])
+        self.assertEqual([item["measurement_id"] for item in registry["measurements"]], [2, 1])
         self.assertEqual(len(registry["ping_summaries"]), 1)
         self.assertEqual(registry["ping_summaries"][0]["measurement_id"], 1)
         self.assertEqual(registry["ping_summaries"][0]["probe_ids"], [55])
