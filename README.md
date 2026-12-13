@@ -24,7 +24,7 @@ The community registry is a separate WSGI service and is not deployed by GitHub 
 
 ## Community registry preview — not open for enrollment
 
-The local helper generates Ed25519 keys and signs prepared privacy-minimal reports. The registry service can verify reports, prevent duplicate submissions, rotate credentials using old-key proofs, publish revocations, and delete stored report contributions.
+The local helper generates Ed25519 keys and signs prepared privacy-minimal reports. The registry service can verify reports, prevent duplicate submissions, rotate credentials using old-key proofs, issue short-lived single-use enrollment invitations, publish revocations, and delete stored report contributions.
 
 For local key creation and report signing:
 
