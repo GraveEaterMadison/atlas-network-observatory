@@ -249,7 +249,7 @@ def run(out):
         previous_path = snapshots_dir / previous_name
         if not previous_path.exists():
             atomic_write_gzip(previous_path, previous)
-        delta = build_delta(previous, snapshot, f"snapshots/{previous_name}", f"snapshots/{archive_name}")
+        delta = build_delta(previous, snapshot, f"data/snapshots/{previous_name}", f"data/snapshots/{archive_name}")
         delta_name = f"{now[:10]}-{digest[:12]}.json"
         atomic_write(deltas_dir / delta_name, delta)
         delta_files = sorted(deltas_dir.glob("*.json"))
