@@ -17,7 +17,7 @@ The Cloudflare Worker is deployed as a hosting target. Registry operations are i
 - Set `ATLAS_ADMIN_TOKEN` as a Worker secret (minimum 32 random characters). Never put it in Git or chat. Operator routes must additionally be protected by Cloudflare Access with MFA and a narrowly scoped allowlist before launch.
 - Public read routes: `GET /v1/registry`, `GET /v1/reports?limit=50&cursor=...`, and `GET /v1/revocations`.
 - Write routes: `POST /v1/enroll` requires a one-time invitation; `POST /v1/reports` requires a valid Ed25519 signature; `POST /v1/nodes/{id}/rotate` requires an old-key signature. Invitation creation, revocation and deletion require the admin bearer secret.
-- The Worker uses RFC 8785 canonical JSON for Ed25519 signatures. The Python agent and verifier use the `rfc8785` package so both runtimes sign identical bytes. Numeric measurement values are bounded to the JavaScript safe-integer range for cross-runtime consistency.
+- The Worker uses protocol version 2 with RFC 8785 canonical JSON for Ed25519 signatures. The Python agent and verifier use the `rfc8785` package so both runtimes sign identical bytes. Numeric measurement values are bounded to the JavaScript safe-integer range for cross-runtime consistency.
 
 ## Legacy self-hosted Python runtime
 
