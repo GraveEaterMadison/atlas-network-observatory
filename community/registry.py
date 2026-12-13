@@ -87,11 +87,13 @@ class Registry:
             (node_id, event, int(time.time()), json.dumps(details or {}, sort_keys=True)),
         )
 
-    def _consume_rate_limit(self, db: sqlite3.Connection, subject: str, now: int) -> bool:
+    def _consume_rate_limit(self, db: sqlite3.Connection, subject: str, now: int,
+                            limit: int | None = None) -> bool:
+        effective_limit = self.rate_limit if limit is None else limit
         start = now - now % self.rate_window
         row = db.execute("SELECT hits FROM rate_windows WHERE subject=? AND window_start=?",
                          (subject, start)).fetchone()
-        if row and row["hits"] >= self.rate_limit:
+        if row and row["hits"] >= effective_limit:
             return False
         db.execute("""INSERT INTO rate_windows(subject,window_start,hits) VALUES(?,?,1)
                       ON CONFLICT(subject,window_start) DO UPDATE SET hits=hits+1""",
@@ -99,10 +101,12 @@ class Registry:
         db.execute("DELETE FROM rate_windows WHERE window_start < ?", (start - self.rate_window,))
         return True
 
-    def consume_rate_limit(self, subject: str) -> bool:
+    def consume_rate_limit(self, subject: str, *, limit: int | None = None) -> bool:
+        if limit is not None and limit < 1:
+            raise ValueError("rate limit must be positive")
         now = int(time.time())
         with self._connection() as db:
-            return self._consume_rate_limit(db, subject, now)
+            return self._consume_rate_limit(db, subject, now, limit)
 
     def create_invitation(self, *, ttl_seconds: int = 3600) -> tuple[str, int]:
         if type(ttl_seconds) is not int or not 60 <= ttl_seconds <= 604800:
@@ -174,12 +178,12 @@ class Registry:
                 raise RegistryError("unknown node")
             if node["revoked_at"] is not None:
                 raise RegistryError("node is revoked")
-            if not self._consume_rate_limit(db, "node:" + node_id, now):
-                raise RateLimitError("node rate limit exceeded")
             try:
                 verify_report(report, bytes(node["public_key_pem"]))
             except ProtocolError as exc:
                 raise RegistryError(str(exc)) from exc
+            if not self._consume_rate_limit(db, "node:" + node_id, now):
+                raise RateLimitError("node rate limit exceeded")
             encoded = json.dumps(report, sort_keys=True, separators=(",", ":"), allow_nan=False)
             digest = hashlib.sha256(encoded.encode("utf-8")).hexdigest()
             report_id = uuid.uuid4().hex
