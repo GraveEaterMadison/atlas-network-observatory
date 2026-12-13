@@ -1,62 +1,70 @@
 # Community registry operations (M3 preview)
 
-## Scope and status
+## Scope and launch status
 
-The registry service adds operator-token-gated enrollment, Ed25519 report verification, persistent duplicate detection, node-key rotation, revocation publication, operator-triggered contribution deletion and SQLite-backed request throttles. It stores aggregate signed reports only. It does not run probes or collect browser, DNS-query, URL, request-body or end-user traffic data.
+The registry verifies Ed25519-signed aggregate reports, stores them transactionally, rejects duplicate report digests, supports key rotation, revocation and contribution deletion, and issues short-lived single-use enrollment invitations. It does not execute contributor code, run probes, or collect browser history, URLs, DNS query names, page contents, request bodies, cookies, credentials or end-user traffic.
 
-This service is **not approved for public launch yet**. Before accepting real contributors, complete the deployment and independent review gates below. The default service binds to loopback and the standard-library server is development-only.
+The service is **not approved for public launch** until the external deployment, independent review and operational acceptance gates below are completed. CI success does not certify the deployed host.
 
 ## Runtime
 
-Python 3.12 is used in CI. Install pinned project runtime requirements in a virtual environment, then run Gunicorn:
+Python 3.12 is used in CI. Install the project dependencies in a virtual environment:
 
     python -m venv .venv
     . .venv/bin/activate
     python -m pip install -r requirements.txt
-    export ATLAS_ADMIN_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
-        export ATLAS_REGISTRY_DB=/var/lib/atlas/registry.sqlite3
-    gunicorn --bind 127.0.0.1:8765 --workers 2 --timeout 15 community.server:application
 
-Provide secrets through a service manager's protected environment/secret store, not shell history, source control, web server config exposed to users, or logs. Keep the database on persistent storage owned by the service account with restrictive filesystem permissions. Do not use a network filesystem unless SQLite locking semantics have been validated.
+Provision a long random admin bearer token using a protected secret manager. Do not put secrets in source control, shell history, logs or web-accessible files. Configure:
+
+- `ATLAS_ADMIN_TOKEN`: required admin API secret (minimum 32 characters).
+- `ATLAS_REGISTRY_DB`: persistent SQLite path, e.g. `/var/lib/atlas/registry.sqlite3`.
+
+Run Gunicorn with the checked-in loopback-only configuration:
+
+    gunicorn --config gunicorn.conf.py community.server:application
+
+The development-only `python -m community.server` entrypoint uses the standard-library server and must not be exposed publicly.
 
 ## Required perimeter
 
-- Put Gunicorn behind a maintained TLS reverse proxy; redirect HTTP to HTTPS and enable modern TLS.
-- Firewall the Gunicorn port so only the local proxy can reach it. Never bind the app directly to a public interface.
-- Apply request/connection limits at the proxy as well as the application's body and node throttles.
-- Configure proxy header handling explicitly; the app does not trust forwarded client-IP headers.
-- Use a dedicated unprivileged OS account, read-only application checkout, writable database directory only, and host security updates.
-- Protect the admin bearer token with a secrets manager, rotate it, restrict it to a small operator group, and place the admin API behind an authenticated access proxy (OIDC/MFA or mTLS). The application token is a second control, not a substitute for MFA or role-based access control.
-- Create one-time invitations through the admin API. Only a SHA-256 digest is stored; the plaintext invitation is returned once, expires within at most seven days, and can be redeemed once.
-- Back up the SQLite database encrypted, test restores, monitor disk capacity and service health, and define retention.
+- Terminate TLS at a maintained reverse proxy; redirect HTTP to HTTPS and enable modern TLS.
+- Firewall Gunicorn so only the local reverse proxy can reach `127.0.0.1:8765`.
+- Put the admin API behind an authenticated access proxy with OIDC/MFA or mTLS. The bearer token is an additional control, not a substitute for MFA or role-based access control.
+- Apply per-client/IP request and connection limits at the trusted edge. The app deliberately does not trust forwarded client-IP headers.
+- Use a dedicated unprivileged OS account, read-only application checkout, writable database directory only, and timely host security updates.
+- Keep the admin token in a secrets manager, rotate it, restrict it to a small operator group and never log it.
+- Use persistent local storage with validated SQLite locking semantics. Do not assume network filesystems are safe for SQLite.
+- Back up the database encrypted, test restores, monitor disk capacity and service health, and define backup expiry.
 - Do not expose database files, backups, private node keys or environment files through static hosting.
 
 ## API
 
 - `GET /health`: process health.
 - `GET /v1/revocations`: public versioned list of revoked opaque node IDs.
-- `POST /v1/invitations`: admin bearer token; optional `ttl_seconds` (60–604800); returns a one-time invitation token exactly once.
+- `POST /v1/invitations`: admin bearer token; optional `ttl_seconds` from 60 to 604800; returns a plaintext invitation token exactly once.
 - `POST /v1/enroll`: JSON `invitation_token` and `public_key_pem`; consumes the invitation and returns an opaque node ID. No reusable enrollment secret exists.
-- `POST /v1/reports`: signed report envelope; validates signature, registered active key, report time bounds and duplicate digest.
-- `POST /v1/nodes/{node_id}/rotate`: old-key-signed rotation statement and new public key; no admin token because proof of possession authorizes the transition.
+- `POST /v1/reports`: signed report envelope; validates signature, active registered key, report time bounds and duplicate digest.
+- `POST /v1/nodes/{node_id}/rotate`: old-key-signed rotation statement and replacement public key.
 - `POST /v1/nodes/{node_id}/revoke`: admin bearer token; optional controlled reason code.
-- `POST /v1/nodes/{node_id}/delete`: admin bearer token; deletes stored report contributions.
+- `POST /v1/nodes/{node_id}/delete`: admin bearer token; deletes stored report contributions and revokes the node.
 
-All POST requests require a declared content length and are limited to 64 KiB. Responses are JSON with no-store headers. Rate windows are persisted in SQLite. A coarse service-wide ceiling (600 requests/minute) and verified-node ceiling (60 accepted report/rotation operations per minute) are enforced. Unknown node IDs do not create rate-limit rows, and invalid signatures do not consume a node's quota. These are single-database controls, not a substitute for trusted-proxy per-client controls, WAF/bot protection or a distributed rate limiter.
+Invitation tokens are generated from cryptographically secure randomness; only their SHA-256 digests are persisted. They expire within at most seven days and can be redeemed once. The plaintext token is returned once by the invitation endpoint and must be delivered securely.
 
-## Deletion semantics
+POST requests require a declared content length, `application/json` content type and a body no larger than 64 KiB. Responses are JSON with `no-store` headers. A coarse service-wide ceiling of 600 requests/minute and a verified-node ceiling of 60 report/rotation operations/minute are persisted in SQLite. Unknown node IDs do not create per-node rate-limit rows, and invalid signatures do not consume a node's quota. These are single-database controls, not substitutes for edge per-client limits, WAF/bot protection or a distributed rate limiter.
 
-The delete endpoint removes all stored report JSON for the node and revokes it to prevent further submissions. The invitation endpoint creates short-lived, single-use enrollment tokens whose digests (not plaintext tokens) are persisted. It retains the opaque node record and minimal lifecycle audit event (including node ID, timestamp and number of deleted reports) to preserve abuse/security accountability. This is not an erasure of backups or external copies. A production privacy policy must define backup expiry and any legally required audit retention, and operators must expire backups accordingly.
+## Deletion and retention
 
-## Before public launch
+The delete endpoint removes all stored report JSON for the node and revokes it to prevent further submissions. It retains the opaque node record and minimal lifecycle audit metadata (node ID, event type, timestamp and deletion count). This is not erasure of backups or external copies. The privacy policy must define audit retention and backup expiry; operators must expire backups accordingly.
 
-1. Independent security review and privacy review of the full service and deployment.
-2. Admin MFA/SSO and scoped operator roles through a trusted identity-aware access proxy; rotate and audit the admin bearer secret.
-3. Per-client abuse controls at the edge, queue/DB capacity limits, alerting and incident response.
-4. Automated backup/restore drills, disaster recovery objectives and documented retention/deletion of backups.
-5. Reproducible agent builds, signed releases, SBOM and provenance attestations.
-6. Public terms, consent UX, abuse contact, contribution deletion request workflow and operational owner.
-7. Staging load tests, fuzzing/property tests, penetration test, and security review of key recovery and rotation.
-8. Verify TLS, firewall, secret handling, database permissions, logging redaction and monitoring in the actual host environment.
+## Mandatory gates before public enrollment
 
-Do not invite community nodes or collect real telemetry until those gates are signed off. A passing CI run only verifies the repository test suite; it does not certify the deployed service.
+1. Independent security and privacy review of the code, protocol and deployment.
+2. Admin MFA/SSO and scoped operator roles through a trusted identity-aware proxy; documented secret rotation and operator audit.
+3. Proxy-level per-client abuse controls, DB capacity limits, alerting and incident response.
+4. Encrypted backup/restore drills, disaster recovery objectives and backup deletion/expiry policy.
+5. Reproducible signed agent releases, SBOM and provenance attestations.
+6. Public consent/terms, abuse contact, privacy/retention policy and a contribution deletion request workflow.
+7. Staging load tests, fuzz/property tests and penetration testing, including credential recovery and rotation.
+8. End-to-end staging verification of TLS, firewall, secret handling, DB permissions, log redaction, monitoring, enrollment, report acceptance, rotation, revocation and deletion.
+
+Do not invite community nodes or accept real telemetry until these gates have an accountable owner and are signed off. A passing repository CI run does not certify deployed infrastructure.
