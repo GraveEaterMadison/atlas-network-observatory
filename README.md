@@ -18,24 +18,32 @@ ATLAS is an evidence-first public observatory for Internet infrastructure. It tu
 - Publish a responsive static website with coverage, ASN and provenance views.
 - Explore public probe records with country / ID / ASN filters and export the filtered result as CSV.
 - Verify snapshot structure and source-quality flags in CI and before publication.
-- Run scheduled collection, CI, security checks and dependency updates.
+- Provide opt-in, local-only Ed25519 node identity and signed-report protocol primitives; live community enrollment and report ingestion remain disabled.
 
 ## Architecture
 RIPE Atlas public REST API + RIPEstat Data API → collector → validation → compressed immutable snapshots → temporal event engine → JSON/CSV historical API → static site / GitHub Pages.
 
-GitHub Actions orchestrates ingestion and publication; it is not the measurement plane. Community-operated nodes and active measurements are future phases requiring explicit opt-in, secure identity, abuse controls and operational funding. This repository does not launch active probes.
+GitHub Actions orchestrates ingestion and publication; it is not the measurement plane. The community-node protocol is currently a local signing/verifying foundation only: it does not install a daemon, run measurements, open a listener, enroll a node, or upload reports.
+
+## Community-node protocol preview (not live enrollment)
+
+The M3 foundation defines bounded, canonical JSON reports signed with Ed25519, public-key fingerprints, old-key-authorized credential rotation proofs, expiry checks and verifier-side revocation checks. The local helper is opt-in and performs no network activity.
+
+    python -m pip install -r requirements.txt
+    python -m community.agent keygen --private-key node-private.pem --public-key node-public.pem
+    python -m community.agent sign-report --private-key node-private.pem --input report.json --output report.signed.json
+
+The report input must follow the strict schema in community/protocol.py and use opaque pre-registered target identifiers. Keep the private key secret. A signed report is only a local artifact; there is currently no enrollment, upload or ingestion endpoint. Read the community-node threat model at docs/COMMUNITY_NODE_THREAT_MODEL.md before experimenting. Do not run a node on a production network or submit real telemetry until the remaining M3 controls are implemented and reviewed.
 
 ## Run locally
-Python 3.11+; runtime collector uses only the standard library.
+Python 3.11+; the existing collector uses the standard library. The community protocol additionally requires the cryptography package listed in requirements.txt.
 
-```bash
-python -m collector.pipeline --output data
-python -m collector.api --data data --since 2026-12-01T00:00:00+00:00 --format json
-python -m collector.api --data data --type source_change --format csv
-python -m collector.measurements --output data/measurements
-python -m unittest discover -s tests -v
-python -m http.server 8000 --directory web
-```
+    python -m collector.pipeline --output data
+    python -m collector.api --data data --since 2026-12-01T00:00:00+00:00 --format json
+    python -m collector.api --data data --type source_change --format csv
+    python -m collector.measurements --output data/measurements
+    python -m unittest discover -s tests -v
+    python -m http.server 8000 --directory web
 
 ## Data sources
 - [RIPE Atlas API](https://atlas.ripe.net/docs/apis/): public probe metadata.
@@ -57,6 +65,7 @@ ATLAS is independent and is not affiliated with RIPE NCC. Public read-only endpo
 10. A probe missing from a later connected-probe census is an observation gap, not proof of an outage. Census-size anomalies are review signals only.
 11. Measurement summaries use public ping results from a fixed 24-hour window. Each summary records observed probe IDs, result and packet counts, source measurement URL, window bounds and transformation version. Other public measurement types are catalogued but not misrepresented as latency tests.
 12. Measurement collection is read-only: ATLAS does not create, update or stop measurements. A result response exceeding 12 MiB is omitted and reported as a per-measurement error.
+13. Community-node reports reject unknown fields, raw target names, URLs and payloads; only bounded measurement summaries with opaque target identifiers are permitted. The current helper does not transmit data.
 
 ## Continuous maintenance schedule
 - **Every 6 hours:** refresh public probe and ASN datasets.
@@ -70,7 +79,7 @@ Scheduled GitHub workflows can be delayed under platform load. ATLAS records act
 ## Upgrade policy
 ATLAS upgrades safely, not blindly: dependency changes arrive as PRs, tests must pass, data refreshes are validated, and privacy or measurement-protocol changes require reviewed pull requests.
 
-See [ROADMAP.md](ROADMAP.md) for phased development.
+See ROADMAP.md for phased development.
 
 ## License
 MIT. Upstream datasets remain subject to their source terms and attribution requirements.
