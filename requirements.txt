@@ -1,2 +1,2 @@
 # ATLAS collector runtime uses the standard library; community-node signatures use cryptography.
-cryptography>=43.0,<47.0
+cryptography>=50.0.0,<51.0.0
