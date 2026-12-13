@@ -9,7 +9,10 @@ ATLAS is an evidence-first public observatory for Internet infrastructure. It tu
 ## Current capabilities
 - Collect public, connected RIPE Atlas probe metadata with bounded pagination and deduplicate repeated probe IDs.
 - Validate snapshot digests, record uniqueness, aggregate counts, coordinate bounds and provenance before publication.
-- Collect RIPEstat ASN overview records for the most represented ASNs.
+- Collect RIPEstat ASN overview, BGP routing-status and announced-prefix snapshots for the most represented ASNs.
+- Archive compressed, digest-addressed raw snapshots and generate event deltas with links to both source snapshots.
+- Distinguish source changes, observation gaps and low-confidence inferred census anomalies; every event includes confidence and coverage metadata.
+- Publish a historical JSON event feed and CSV export; query the retained event archive locally by time, event type, country, ASN or probe ID.
 - Normalize records, compute a SHA-256 digest and write a versioned JSON snapshot.
 - Publish a responsive static website with coverage, ASN and provenance views.
 - Explore public probe records with country / ID / ASN filters and export the filtered result as CSV.
@@ -17,7 +20,7 @@ ATLAS is an evidence-first public observatory for Internet infrastructure. It tu
 - Run scheduled collection, CI, security checks and dependency updates.
 
 ## Architecture
-RIPE Atlas public REST API + RIPEstat Data API → collector → validation → versioned JSON snapshots → static site / GitHub Pages.
+RIPE Atlas public REST API + RIPEstat Data API → collector → validation → compressed immutable snapshots → temporal event engine → JSON/CSV historical API → static site / GitHub Pages.
 
 GitHub Actions orchestrates ingestion and publication; it is not the measurement plane. Community-operated nodes and active measurements are future phases requiring explicit opt-in, secure identity, abuse controls and operational funding. This repository does not launch active probes.
 
@@ -26,6 +29,8 @@ Python 3.11+; runtime collector uses only the standard library.
 
 ```bash
 python -m collector.pipeline --output data
+python -m collector.api --data data --since 2026-12-01T00:00:00+00:00 --format json
+python -m collector.api --data data --type source_change --format csv
 python -m unittest discover -s tests -v
 python -m http.server 8000 --directory web
 ```
@@ -44,7 +49,9 @@ ATLAS is independent and is not affiliated with RIPE NCC. Public read-only endpo
 5. Pagination is completed, but the upstream API is not snapshot-isolated. ATLAS therefore does not claim that all pages represent one perfectly consistent instant.
 6. Each snapshot includes schema version, source timestamps and a SHA-256 digest.
 7. Failed or invalid collection never overwrites the last known-good snapshot.
-8. Historical snapshots are bounded to keep the repository practical.
+8. Temporal archives retain the most recent 180 deltas and the raw snapshots required to reproduce those deltas. Snapshot files are gzip-compressed and addressed by their SHA-256 digest.
+9. RIPEstat announced-prefix results use the documented default visibility threshold (10 RIS peers); low-visibility announcements may be omitted.
+10. A probe missing from a later connected-probe census is an observation gap, not proof of an outage. Census-size anomalies are review signals only.
 
 ## Continuous maintenance schedule
 - **Every 6 hours:** refresh public probe and ASN datasets.
