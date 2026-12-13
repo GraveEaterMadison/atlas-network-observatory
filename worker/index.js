@@ -3,7 +3,7 @@ const OPAQUE=/^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$/, NODE=/^[a-f0-9]{32}$/;
 const FIELDS={ping:new Set(["rtt_ms","loss_pct","success","sample_count"]),dns:new Set(["answer_count","success","sample_count"]),tls:new Set(["success","handshake_ms","tls_version","sample_count"]),http:new Set(["success","status_code","latency_ms","sample_count"])};
 const COUNTS=new Set(["sample_count","answer_count","status_code"]), enc=new TextEncoder();
 class RegistryError extends Error{} class RateLimitError extends RegistryError{}
-const reply=(v,s=200)=>new Response(JSON.stringify(v),{status:s,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer"}});
+const reply=(v,s=200)=>new Response(JSON.stringify(v),{status:s,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","access-control-allow-origin":"https://graveeatermadison.github.io","vary":"Origin"}});
 const err=(m,s=400)=>reply({error:m},s), hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
 const sorted=v=>Array.isArray(v)?v.map(sorted):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sorted(v[k])])):v;
 const canonical=v=>enc.encode(JSON.stringify(sorted(v))); // RFC 8785-compatible after Python rfc8785 migration
