@@ -12,6 +12,7 @@ import re
 from datetime import datetime, timezone
 from typing import Any
 
+from cryptography.exceptions import UnsupportedAlgorithm
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
@@ -119,7 +120,10 @@ def generate_keypair() -> tuple[bytes, bytes]:
 
 
 def public_key_fingerprint(public_key_pem: bytes) -> str:
-    key = serialization.load_pem_public_key(public_key_pem)
+    try:
+        key = serialization.load_pem_public_key(public_key_pem)
+    except (ValueError, TypeError, UnsupportedAlgorithm) as exc:
+        raise ProtocolError("invalid public key encoding") from exc
     if not isinstance(key, Ed25519PublicKey):
         raise ProtocolError("only Ed25519 public keys are accepted")
     raw = key.public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
