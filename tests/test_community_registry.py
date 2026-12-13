@@ -53,6 +53,11 @@ class RegistryTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT COUNT(*) FROM reports").fetchone()[0], 0)
             self.assertTrue(db.execute(
                 "SELECT 1 FROM lifecycle_events WHERE event_type='contributions_deleted'").fetchone())
+        with self.registry._connection() as db:
+            self.assertIsNotNone(db.execute(
+                "SELECT revoked_at FROM nodes WHERE node_id=?", (self.node,)).fetchone()["revoked_at"])
+        with self.assertRaisesRegex(RegistryError, "revoked"):
+            self.registry.submit_report(sign_report(self.payload, self.private))
 
     def test_rate_limit_is_persistent_and_enforced(self):
         limited = Registry(self.tmp.name + "/limited.sqlite3", rate_limit=1, rate_window=3600)
