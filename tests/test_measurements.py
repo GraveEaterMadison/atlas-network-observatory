@@ -14,8 +14,8 @@ class MeasurementRegistryTests(unittest.TestCase):
         start = datetime(2026, 12, 12, tzinfo=timezone.utc)
         stop = datetime(2026, 12, 13, tzinfo=timezone.utc)
         result = measurements.summarize_ping_results(123, [
-            {"prb_id": 10, "result": [{"rtt": 0.010}, {"x": "*"}]},
-            {"prb_id": 11, "result": [{"rtt": 0.020}, {"rtt": 0.030}]},
+            {"prb_id": 10, "result": [{"rtt": 10.0}, {"x": "*"}]},
+            {"prb_id": 11, "result": [{"rtt": 20.0}, {"rtt": 30.0}]},
         ], start, stop)
         self.assertEqual(result["probe_ids"], [10, 11])
         self.assertEqual(result["probe_count"], 2)
@@ -40,7 +40,7 @@ class MeasurementRegistryTests(unittest.TestCase):
         ]
         def fetcher(url, limit):
             self.assertIn("public_only=true", url)
-            return [{"prb_id": 55, "result": [{"rtt": 0.001}]}]
+            return [{"prb_id": 55, "result": [{"rtt": 1.0}]}]
         registry = measurements.build_registry(now=now, catalogue=catalogue, result_fetcher=fetcher)
         self.assertEqual([item["measurement_id"] for item in registry["measurements"]], [1, 2])
         self.assertEqual(len(registry["ping_summaries"]), 1)
