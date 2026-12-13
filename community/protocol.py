@@ -18,7 +18,7 @@ from cryptography.exceptions import UnsupportedAlgorithm
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
-PROTOCOL_VERSION = 1
+PROTOCOL_VERSION = 2
 MAX_REPORT_BYTES = 64 * 1024
 MAX_REPORT_LIFETIME_SECONDS = 3600
 CLOCK_SKEW_SECONDS = 300
