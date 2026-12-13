@@ -200,6 +200,8 @@ class Registry:
             return report_id
 
     def rotate_key(self, node_id: str, statement: dict[str, Any], new_public_key_pem: bytes) -> str:
+        if not isinstance(statement, dict):
+            raise RegistryError("invalid credential rotation statement")
         try:
             new_key_id = public_key_fingerprint(new_public_key_pem)
         except (ProtocolError, ValueError, TypeError) as exc:
