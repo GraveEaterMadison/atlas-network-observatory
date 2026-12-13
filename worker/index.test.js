@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateKeyPairSync, sign } from "node:crypto";
+import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import worker, { canonical, fingerprint, verify, validate } from "./index.js";
 
 const disabledEnv = { DB: {}, REGISTRY_ENABLED: "false" };
@@ -41,7 +41,8 @@ test("Worker verifies an Ed25519 signature over canonical protocol bytes", async
   };
   validate(payload);
   const signature = sign(null, Buffer.from(canonical(payload)), privateKey).toString("base64");
-  assert.equal(await fingerprint(pem), await fingerprint(pem));
+  const rawPublic = publicKey.export({ type: "spki", format: "der" }).subarray(12);
+  assert.equal(await fingerprint(pem), createHash("sha256").update(rawPublic).digest("hex"));
   assert.equal(await verify(pem, canonical(payload), Buffer.from(signature, "base64")), true);
   const tampered = { ...payload, measurements: [{ ...payload.measurements[0], values: { rtt_ms: 11, success: true } }] };
   assert.equal(await verify(pem, canonical(tampered), Buffer.from(signature, "base64")), false);
