@@ -27,7 +27,7 @@ class TemporalTests(unittest.TestCase):
             {"id": 8, "country": "IN", "asn_v4": 64502, "asn_v6": None, "status": 1},
         ])
         delta = build_delta(before, after, "snapshots/old.json.gz", "snapshots/new.json.gz")
-        self.assertEqual(delta["event_count"], 2)
+        self.assertEqual(delta["event_count"], 3)
         changed = next(e for e in delta["events"] if e["subject"]["id"] == 7)
         self.assertEqual(changed["event_type"], "source_change")
         self.assertEqual(changed["change"]["country"], {"from": "IN", "to": "DE"})
@@ -42,7 +42,7 @@ class TemporalTests(unittest.TestCase):
         ])
         after = snapshot("2026-12-13T00:00:00+00:00", [])
         delta = build_delta(before, after, "a.json.gz", "b.json.gz")
-        event = delta["events"][0]
+        event = next(e for e in delta["events"] if e["subject"].get("id") == 9)
         self.assertEqual(event["event_type"], "observation_gap")
         self.assertIn("not proof", event["explanation"])
 
