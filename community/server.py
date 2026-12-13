@@ -50,6 +50,8 @@ def create_app(registry: Registry, *, admin_token: str):
                     return response(start_response, "411 Length Required", {"error": "content length required"})
                 if not length.isdigit():
                     return response(start_response, "400 Bad Request", {"error": "invalid content length"})
+                if len(length) > 10:
+                    return response(start_response, "413 Payload Too Large", {"error": "request too large"})
                 if int(length) > MAX_BODY:
                     return response(start_response, "413 Payload Too Large", {"error": "request too large"})
                 content_type = environ.get("CONTENT_TYPE", "").split(";", 1)[0].strip().lower()
@@ -64,7 +66,7 @@ def create_app(registry: Registry, *, admin_token: str):
 
             auth = environ.get("HTTP_AUTHORIZATION", "")
             token = auth[7:] if auth.startswith("Bearer ") else ""
-            is_admin = hmac.compare_digest(token, admin_token)
+            is_admin = hmac.compare_digest(token.encode("utf-8"), admin_token.encode("utf-8"))
 
             if method == "POST" and path == "/v1/invitations":
                 if not is_admin:
@@ -121,7 +123,7 @@ def create_app(registry: Registry, *, admin_token: str):
             if method == "GET" and path == "/v1/revocations":
                 return response(start_response, "200 OK", registry.public_revocations())
             return response(start_response, "404 Not Found", {"error": "not found"})
-        except (json.JSONDecodeError, UnicodeDecodeError):
+        except (json.JSONDecodeError, UnicodeDecodeError, RecursionError):
             return response(start_response, "400 Bad Request", {"error": "invalid JSON"})
         except RateLimitError as exc:
             return response(start_response, "429 Too Many Requests", {"error": str(exc)})
