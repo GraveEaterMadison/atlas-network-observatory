@@ -12,10 +12,12 @@ def snapshot(at, probes, asns=None, routing=None, probe_states=None):
         "sha256": at.replace("-", "").ljust(64, "0")[:64],
         "quality": {"pagination_complete": True},
         "probes": probes,
-        "probe_states": probe_states,
         "asns": asns or [],
         "routing": routing or [],
     }
+    if probe_states is not None:
+        value["probe_states"] = probe_states
+    return value
 
 
 class TemporalTests(unittest.TestCase):
@@ -46,6 +48,26 @@ class TemporalTests(unittest.TestCase):
         event = next(e for e in delta["events"] if e["subject"].get("id") == 9)
         self.assertEqual(event["event_type"], "observation_gap")
         self.assertIn("not proof", event["explanation"])
+
+    def test_new_probe_state_series_starts_with_coverage_gap_not_mass_additions(self):
+        before = snapshot("2026-12-12T00:00:00+00:00", [])
+        after = snapshot("2026-12-13T00:00:00+00:00", [], probe_states=[
+            {"id": 100, "country": "IN", "asn_v4": 64500, "status": 0}
+        ])
+        delta = build_delta(before, after, "old.json.gz", "new.json.gz")
+        self.assertEqual(len(delta["events"]), 1)
+        self.assertEqual(delta["events"][0]["event_type"], "observation_gap")
+        self.assertEqual(delta["events"][0]["subject"]["id"], "probe-state-baseline")
+
+    def test_new_routing_series_starts_with_baseline_gap(self):
+        before = snapshot("2026-12-12T00:00:00+00:00", [])
+        del before["routing"]
+        after = snapshot("2026-12-13T00:00:00+00:00", [], routing=[
+            {"asn": 64500, "announced_prefixes": ["192.0.2.0/24"], "routing_status": {}}
+        ])
+        delta = build_delta(before, after, "old.json.gz", "new.json.gz")
+        self.assertEqual(len(delta["events"]), 1)
+        self.assertEqual(delta["events"][0]["subject"]["id"], "ripestat-routing-baseline")
 
     def test_connected_to_disconnected_is_a_source_state_change(self):
         before = snapshot("2026-12-12T00:00:00+00:00", [
