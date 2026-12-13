@@ -1,7 +1,7 @@
 """WSGI API for the ATLAS community registry.
 
-This is a reference service, not a turnkey public deployment. Run behind a
-hardened TLS reverse proxy and persistent, access-controlled storage.
+Use Gunicorn behind a hardened TLS reverse proxy. The stdlib server is for
+local development only. No measurement execution occurs in this service.
 """
 from __future__ import annotations
 
@@ -70,6 +70,20 @@ def create_app(registry: Registry, *, admin_token: str, enrollment_token: str):
                 return response(start_response, "201 Created", {"report_id": report_id})
 
             parts = path.strip("/").split("/")
+            if len(parts) == 4 and parts[:2] == ["v1", "nodes"] and parts[3] == "rotate":
+                node_id = parts[2]
+                if method != "POST":
+                    return response(start_response, "405 Method Not Allowed", {"error": "method not allowed"})
+                if not NODE_ID.fullmatch(node_id):
+                    return response(start_response, "404 Not Found", {"error": "not found"})
+                if not registry.consume_rate_limit("node:" + node_id):
+                    return response(start_response, "429 Too Many Requests", {"error": "node rate limit exceeded"})
+                statement, key = data.get("statement"), data.get("new_public_key_pem")
+                if not isinstance(statement, dict) or not isinstance(key, str) or len(key) > 4096:
+                    return response(start_response, "400 Bad Request", {"error": "invalid rotation request"})
+                key_id = registry.rotate_key(node_id, statement, key.encode())
+                return response(start_response, "200 OK", {"key_id": key_id})
+
             if len(parts) == 4 and parts[:2] == ["v1", "nodes"] and parts[3] in {"revoke", "delete"}:
                 if not hmac.compare_digest(token, admin_token):
                     return response(start_response, "401 Unauthorized", {"error": "unauthorized"})
@@ -97,16 +111,33 @@ def create_app(registry: Registry, *, admin_token: str, enrollment_token: str):
     return app
 
 
-def main():
+def _application_from_environment():
     admin = os.environ.get("ATLAS_ADMIN_TOKEN", "")
     enrollment = os.environ.get("ATLAS_ENROLLMENT_TOKEN", "")
     database = os.environ.get("ATLAS_REGISTRY_DB", "atlas-registry.sqlite3")
+    return create_app(Registry(Path(database)), admin_token=admin, enrollment_token=enrollment)
+
+
+class LazyApplication:
+    """Load secrets and persistent registry at first WSGI request."""
+    def __init__(self):
+        self._app = None
+
+    def __call__(self, environ, start_response):
+        if self._app is None:
+            self._app = _application_from_environment()
+        return self._app(environ, start_response)
+
+
+application = LazyApplication()
+
+
+def main():
+    # Development only. Production should use Gunicorn + TLS reverse proxy.
     host = os.environ.get("ATLAS_REGISTRY_HOST", "127.0.0.1")
     port = int(os.environ.get("ATLAS_REGISTRY_PORT", "8765"))
-    registry = Registry(Path(database))
-    app = create_app(registry, admin_token=admin, enrollment_token=enrollment)
-    with make_server(host, port, app) as server:
-        print(f"ATLAS registry listening on {host}:{port}; place behind a TLS reverse proxy")
+    with make_server(host, port, application) as server:
+        print(f"Development server listening on {host}:{port}; not for public production use")
         server.serve_forever()
 
 
