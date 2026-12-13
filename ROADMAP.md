@@ -25,7 +25,7 @@ Acceptance: met by digest-addressed compressed raw snapshots, two-source referen
 - [x] Ping latency/loss summaries with packet and result sample counts, observed probe IDs and explicit 24-hour query windows
 - [x] No new measurements created; collection is read-only and response sizes are bounded
 
-Acceptance: each published summary links to its public measurement ID and records the observed probe set, exact query window, sample counts and transformation version. The registry page exposes the same provenance alongside downloadable JSON/CSV. Regression tests cover conversion, packet-loss arithmetic, filtering of non-public measurements, missing samples and exports.
+Acceptance: each published summary links to its public measurement ID and records the observed probe set, exact query window, sample counts and transformation version. The registry page exposes the same provenance alongside downloadable JSON/CSV. Regression tests cover RTT units, packet-loss arithmetic, filtering of non-public measurements, missing samples and exports.
 
 ## M3 — Community node protocol
 - [ ] Explicit opt-in node agent
