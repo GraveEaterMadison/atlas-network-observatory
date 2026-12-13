@@ -22,7 +22,7 @@ from pathlib import Path
 BASE = "https://atlas.ripe.net/api/v2/measurements/"
 UA = "ATLAS-Network-Observatory/0.1 (+https://github.com/GraveEaterMadison/atlas-network-observatory)"
 TRANSFORMATION_VERSION = "1.0.0"
-CATALOGUE_MAX_PAGES = 20
+CATALOGUE_MAX_PAGES = 200
 CATALOGUE_PAGE_SIZE = 500
 SUMMARY_LIMIT = 8
 WINDOW_HOURS = 24
@@ -264,12 +264,62 @@ def write_outputs(registry, output_dir):
     (output_dir / "ping-summaries.csv").write_text(output.getvalue(), encoding="utf-8", newline="")
 
 
+def validate_outputs(output_dir):
+    """Validate published JSON/CSV feeds and their reproducibility metadata."""
+    output_dir = Path(output_dir)
+    registry = json.loads((output_dir / "registry.json").read_text(encoding="utf-8"))
+    summaries = json.loads((output_dir / "ping-summaries.json").read_text(encoding="utf-8"))
+    if registry.get("schema_version") != "1.0.0" or summaries.get("schema_version") != "1.0.0":
+        raise ValueError("Unsupported measurement registry schema")
+    measurements = registry.get("measurements")
+    rows = summaries.get("summaries")
+    if not isinstance(measurements, list) or not isinstance(rows, list):
+        raise ValueError("Measurement registry arrays are missing")
+    ids = [item.get("measurement_id") for item in measurements if isinstance(item, dict)]
+    if len(ids) != len(measurements) or len(ids) != len(set(ids)):
+        raise ValueError("Measurement IDs must be unique")
+    if any(isinstance(mid, bool) or not isinstance(mid, int) or mid <= 0 for mid in ids):
+        raise ValueError("Measurement IDs must be positive integers")
+    known = set(ids)
+    for row in rows:
+        if not isinstance(row, dict) or row.get("measurement_id") not in known:
+            raise ValueError("Summary references an unknown measurement")
+        if row.get("measurement_url") != f"https://atlas.ripe.net/measurements/{row['measurement_id']}/":
+            raise ValueError("Summary measurement URL is not canonical")
+        probes = row.get("probe_ids")
+        if not isinstance(probes, list) or probes != sorted(set(probes)):
+            raise ValueError("Summary probe_ids must be sorted and unique")
+        if row.get("probe_count") != len(probes):
+            raise ValueError("Summary probe_count does not match probe_ids")
+        if row.get("transformation_version") != TRANSFORMATION_VERSION:
+            raise ValueError("Summary transformation version is missing or unsupported")
+        start = datetime.fromisoformat(row["window_start"].replace("Z", "+00:00"))
+        stop = datetime.fromisoformat(row["window_end"].replace("Z", "+00:00"))
+        if start.tzinfo is None or stop.tzinfo is None or stop <= start:
+            raise ValueError("Summary query window must be timezone-aware and increasing")
+        if row.get("packets_lost", 0) > row.get("packets_sent", 0):
+            raise ValueError("Packet loss count exceeds packets sent")
+    with (output_dir / "ping-summaries.csv").open(encoding="utf-8", newline="") as handle:
+        header = next(csv.reader(handle), [])
+    if "measurement_id" not in header or "probe_ids" not in header:
+        raise ValueError("Ping summary CSV is missing required columns")
+    if summaries.get("count") != len(rows):
+        raise ValueError("Ping summary count does not match rows")
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("data/measurements"))
+    parser.add_argument("--validate", action="store_true", help="validate existing published registry files without contacting RIPE Atlas")
     args = parser.parse_args()
+    if args.validate:
+        validate_outputs(args.output)
+        print("Measurement registry validation passed.")
+        return
     registry = build_registry()
     write_outputs(registry, args.output)
+    validate_outputs(args.output)
     print(json.dumps({
         "public_measurements": registry["catalogue"]["public_measurement_count"],
         "ping_summaries": len(registry["ping_summaries"]),
