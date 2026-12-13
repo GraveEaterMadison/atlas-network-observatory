@@ -1,7 +1,7 @@
-"""Small WSGI API for the ATLAS community registry.
+"""WSGI API for the ATLAS community registry.
 
-Run behind a TLS-terminating reverse proxy. Bind to loopback by default.
-No measurement execution occurs in this service.
+This is a reference service, not a turnkey public deployment. Run behind a
+hardened TLS reverse proxy and persistent, access-controlled storage.
 """
 from __future__ import annotations
 
@@ -26,10 +26,8 @@ def create_app(registry: Registry, *, admin_token: str, enrollment_token: str):
         payload = json.dumps(body, sort_keys=True, separators=(",", ":")).encode()
         start_response(status, [
             ("Content-Type", "application/json; charset=utf-8"),
-            ("Content-Length", str(len(payload))),
-            ("Cache-Control", "no-store"),
-            ("X-Content-Type-Options", "nosniff"),
-            ("Referrer-Policy", "no-referrer"),
+            ("Content-Length", str(len(payload))), ("Cache-Control", "no-store"),
+            ("X-Content-Type-Options", "nosniff"), ("Referrer-Policy", "no-referrer"),
         ])
         return [payload]
 
@@ -38,15 +36,20 @@ def create_app(registry: Registry, *, admin_token: str, enrollment_token: str):
         try:
             if method == "GET" and path == "/health":
                 return response(start_response, "200 OK", {"status": "ok", "protocol": 1})
-            auth = environ.get("HTTP_AUTHORIZATION", "")
-            token = auth[7:] if auth.startswith("Bearer ") else ""
             if not registry.consume_rate_limit("global"):
                 return response(start_response, "429 Too Many Requests", {"error": "rate limit exceeded"})
             length = environ.get("CONTENT_LENGTH", "")
+            if method in {"POST", "PUT", "PATCH"} and not length:
+                return response(start_response, "411 Length Required", {"error": "content length required"})
             if length and (not length.isdigit() or int(length) > MAX_BODY):
                 return response(start_response, "413 Payload Too Large", {"error": "request too large"})
             raw = environ["wsgi.input"].read(int(length)) if length else b""
             data = json.loads(raw) if raw else {}
+            if not isinstance(data, dict):
+                return response(start_response, "400 Bad Request", {"error": "JSON object required"})
+            auth = environ.get("HTTP_AUTHORIZATION", "")
+            token = auth[7:] if auth.startswith("Bearer ") else ""
+
             if method == "POST" and path == "/v1/enroll":
                 if not hmac.compare_digest(token, enrollment_token):
                     return response(start_response, "401 Unauthorized", {"error": "unauthorized"})
@@ -55,6 +58,7 @@ def create_app(registry: Registry, *, admin_token: str, enrollment_token: str):
                     return response(start_response, "400 Bad Request", {"error": "invalid public key"})
                 node_id = registry.enroll(key.encode())
                 return response(start_response, "201 Created", {"node_id": node_id})
+
             if method == "POST" and path == "/v1/reports":
                 report = data.get("report")
                 if not isinstance(report, dict):
@@ -64,6 +68,7 @@ def create_app(registry: Registry, *, admin_token: str, enrollment_token: str):
                     return response(start_response, "429 Too Many Requests", {"error": "node rate limit exceeded"})
                 report_id = registry.submit_report(report)
                 return response(start_response, "201 Created", {"report_id": report_id})
+
             parts = path.strip("/").split("/")
             if len(parts) == 4 and parts[:2] == ["v1", "nodes"] and parts[3] in {"revoke", "delete"}:
                 if not hmac.compare_digest(token, admin_token):
@@ -78,6 +83,7 @@ def create_app(registry: Registry, *, admin_token: str, enrollment_token: str):
                     return response(start_response, "200 OK", {"revoked": True})
                 deleted = registry.delete_contributions(node_id)
                 return response(start_response, "200 OK", {"deleted_reports": deleted})
+
             if method == "GET" and path == "/v1/revocations":
                 return response(start_response, "200 OK", registry.public_revocations())
             return response(start_response, "404 Not Found", {"error": "not found"})
