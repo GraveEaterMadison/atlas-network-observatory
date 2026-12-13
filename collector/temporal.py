@@ -48,8 +48,12 @@ def build_delta(previous, current, previous_archive, current_archive):
     new = dict(current)
     old["_archive_path"] = previous_archive
     new["_archive_path"] = current_archive
-    old_probe_source = old.get("probe_states") or old.get("probes", [])
-    new_probe_source = new.get("probe_states") or new.get("probes", [])
+    probe_state_baseline = isinstance(old.get("probe_states"), list) and isinstance(new.get("probe_states"), list)
+    if probe_state_baseline:
+        old_probe_source, new_probe_source = old["probe_states"], new["probe_states"]
+    else:
+        # Compare like-for-like connected-probe censuses across the schema transition.
+        old_probe_source, new_probe_source = old.get("probes", []), new.get("probes", [])
     old_probes = {int(p["id"]): p for p in old_probe_source}
     new_probes = {int(p["id"]): p for p in new_probe_source}
     old_at = old.get("generated_at")
@@ -64,6 +68,10 @@ def build_delta(previous, current, previous_archive, current_archive):
         "census_snapshot_isolated": False,
         "matched_probe_records": len(old_probes.keys() & new_probes.keys()),
     }
+    if ("probe_states" in old) != ("probe_states" in new):
+        events.append(_event("observation_gap", {"type": "source", "id": "probe-state-baseline"},
+            {"kind": "probe_state_baseline_transition"}, old, new, "low", coverage,
+            "One snapshot predates the all-public probe-state series; connected-probe records are compared to preserve like-for-like coverage."))
     for probe_id in sorted(old_probes.keys() | new_probes.keys()):
         before, after = old_probes.get(probe_id), new_probes.get(probe_id)
         subject = {"type": "probe", "id": probe_id, "url": f"https://atlas.ripe.net/probes/{probe_id}/"}
@@ -103,8 +111,15 @@ def build_delta(previous, current, previous_archive, current_archive):
             }, old, new, "high", {"previous_asn_records": len(old_asns), "current_asn_records": len(new_asns)},
                 "RIPEstat ASN overview fields changed."))
 
-    old_routing = {int(x["asn"]): x for x in old.get("routing", [])}
-    new_routing = {int(x["asn"]): x for x in new.get("routing", [])}
+    routing_baseline = isinstance(old.get("routing"), list) and isinstance(new.get("routing"), list)
+    old_routing = {int(x["asn"]): x for x in old.get("routing", [])} if routing_baseline else {}
+    new_routing = {int(x["asn"]): x for x in new.get("routing", [])} if routing_baseline else {}
+    if not routing_baseline:
+        events.append(_event("observation_gap", {"type": "source", "id": "ripestat-routing-baseline"},
+            {"kind": "routing_baseline_not_available"}, old, new, "low",
+            {"previous_routing_baseline": isinstance(old.get("routing"), list),
+             "current_routing_baseline": isinstance(new.get("routing"), list)},
+            "The routing time series is being initialized; no prefix withdrawal or routing change is inferred from the missing baseline."))
     for asn in sorted(old_routing.keys() | new_routing.keys()):
         before, after = old_routing.get(asn), new_routing.get(asn)
         subject = {"type": "asn", "id": asn, "url": f"https://stat.ripe.net/AS{asn}"}
