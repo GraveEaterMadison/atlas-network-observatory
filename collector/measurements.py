@@ -106,6 +106,15 @@ def summarize_ping_results(measurement_id, payload, start, stop):
         if isinstance(probe_id, int) and not isinstance(probe_id, bool) and probe_id > 0:
             probes.add(probe_id)
         packets = row.get("result")
+        valid_rtts = []
+        invalid_packet_entries = 0
+        if isinstance(packets, list):
+            for packet in packets:
+                value = packet.get("rtt") if isinstance(packet, dict) else None
+                if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0:
+                    valid_rtts.append(float(value))
+                else:
+                    invalid_packet_entries += 1
         sent, received = row.get("sent"), row.get("rcvd")
         if isinstance(sent, int) and not isinstance(sent, bool) and sent >= 0 and isinstance(received, int) and not isinstance(received, bool) and 0 <= received <= sent:
             samples += 1
@@ -114,21 +123,10 @@ def summarize_ping_results(measurement_id, payload, start, stop):
         elif isinstance(packets, list):
             samples += 1
             packets_sent += len(packets)
-            for packet in packets:
-                if not isinstance(packet, dict):
-                    packets_lost += 1
-                    continue
-                value = packet.get("rtt")
-                if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0:
-                    rtts_ms.append(float(value))
-                else:
-                    packets_lost += 1
+            packets_lost += invalid_packet_entries
         else:
             continue
-        # Individual RTT quantiles are calculated only from per-packet replies.
-        if isinstance(packets, list) and isinstance(sent, int) and sent == len(packets):
-            # The packet-level loss count above is authoritative when sent/rcvd exist.
-            pass
+        rtts_ms.extend(valid_rtts)
     return {
         "measurement_id": measurement_id,
         "measurement_url": f"https://atlas.ripe.net/measurements/{measurement_id}/",
