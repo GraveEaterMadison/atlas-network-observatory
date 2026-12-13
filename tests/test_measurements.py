@@ -30,6 +30,21 @@ class MeasurementRegistryTests(unittest.TestCase):
         self.assertEqual(result["window_end"], stop.isoformat())
         self.assertEqual(result["transformation_version"], "1.0.0")
 
+    def test_ping_summary_uses_source_packet_counters_and_supports_legacy_results(self):
+        start = datetime(2026, 12, 12, tzinfo=timezone.utc)
+        stop = datetime(2026, 12, 13, tzinfo=timezone.utc)
+        result = measurements.summarize_ping_results(321, [
+            {"prb_id": 20, "sent": 4, "rcvd": 3,
+             "result": [{"rtt": 5.0}, {"rtt": 6.0}, {"rtt": 7.0}, {"x": "*"}]},
+            {"prb_id": 21, "sent": 2, "rcvd": 1, "avg": 8.0},
+        ], start, stop)
+        self.assertEqual(result["packets_sent"], 6)
+        self.assertEqual(result["packets_lost"], 2)
+        self.assertEqual(result["packet_loss_percent"], 33.3333)
+        self.assertEqual(result["rtt_sample_count"], 3)
+        self.assertEqual(result["probe_ids"], [20, 21])
+        self.assertEqual(result["result_sample_count"], 2)
+
     def test_registry_catalogues_public_types_but_summarizes_only_ping(self):
         now = datetime(2026, 12, 13, tzinfo=timezone.utc)
         catalogue = [
