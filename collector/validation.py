@@ -1,0 +1,166 @@
+"""Structural and cryptographic validation for published ATLAS snapshots."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+
+
+SCHEMA = "1.0.0"
+
+
+def _timestamp(value, label):
+    if not isinstance(value, str):
+        raise ValueError(f"{label} must be an ISO-8601 timestamp")
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"{label} is not a valid ISO-8601 timestamp") from exc
+    if parsed.tzinfo is None:
+        raise ValueError(f"{label} must include a timezone")
+    return parsed
+
+
+def validate_snapshot(snapshot):
+    """Raise ValueError unless the snapshot is internally consistent and sealed."""
+    if not isinstance(snapshot, dict):
+        raise ValueError("Snapshot root must be a JSON object")
+    if snapshot.get("schema_version") != SCHEMA:
+        raise ValueError(f"Unsupported schema version: {snapshot.get('schema_version')!r}")
+
+    expected_digest = snapshot.get("sha256")
+    if not isinstance(expected_digest, str) or len(expected_digest) != 64:
+        raise ValueError("Snapshot SHA-256 digest is missing or malformed")
+    core = {key: value for key, value in snapshot.items() if key != "sha256"}
+    canonical = json.dumps(
+        core, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+    actual_digest = hashlib.sha256(canonical).hexdigest()
+    if actual_digest != expected_digest:
+        raise ValueError("Snapshot digest mismatch")
+
+    _timestamp(snapshot.get("generated_at"), "generated_at")
+    sources = snapshot.get("sources")
+    if not isinstance(sources, dict):
+        raise ValueError("sources must be an object")
+    atlas = sources.get("ripe_atlas", {})
+    stat = sources.get("ripestat", {})
+    _timestamp(atlas.get("collected_at"), "sources.ripe_atlas.collected_at")
+    _timestamp(stat.get("collected_at"), "sources.ripestat.collected_at")
+    if not isinstance(atlas.get("pages_read"), int) or atlas["pages_read"] < 1:
+        raise ValueError("RIPE Atlas pages_read must be a positive integer")
+
+    probes = snapshot.get("probes")
+    asns = snapshot.get("asns")
+    summary = snapshot.get("summary")
+    quality = snapshot.get("quality")
+    if not isinstance(probes, list) or not probes:
+        raise ValueError("Snapshot must contain probe records")
+    if not isinstance(asns, list) or not asns:
+        raise ValueError("Snapshot must contain RIPEstat ASN records")
+    if not isinstance(summary, dict) or not isinstance(quality, dict):
+        raise ValueError("summary and quality must be objects")
+    if quality.get("pagination_complete") is not True:
+        raise ValueError("RIPE Atlas pagination did not complete")
+    if quality.get("census_is_snapshot_consistent") is not False:
+        raise ValueError("Live RIPE Atlas pagination must not claim snapshot consistency")
+    duplicate_count = quality.get("duplicate_probe_records")
+    if isinstance(duplicate_count, bool) or not isinstance(duplicate_count, int) or duplicate_count < 0:
+        raise ValueError("duplicate_probe_records must be a non-negative integer")
+    if quality.get("public_records_only") is not True:
+        raise ValueError("Public-record privacy invariant failed")
+    if quality.get("coordinates_are_source_obfuscated") is not True:
+        raise ValueError("Coordinate provenance invariant failed")
+
+    probe_ids = []
+    country_counts = Counter()
+    asn_counts = Counter()
+    anchor_count = 0
+    for probe in probes:
+        if not isinstance(probe, dict):
+            raise ValueError("Every probe record must be an object")
+        probe_id = probe.get("id")
+        if isinstance(probe_id, bool) or not isinstance(probe_id, int) or probe_id <= 0:
+            raise ValueError("Probe IDs must be positive integers")
+        probe_ids.append(probe_id)
+        if probe.get("country"):
+            country_counts[probe["country"]] += 1
+        if probe.get("asn_v4"):
+            asn_counts[probe["asn_v4"]] += 1
+        if not isinstance(probe.get("is_anchor"), bool):
+            raise ValueError(f"Probe {probe_id} has a non-boolean is_anchor value")
+        anchor_count += int(probe["is_anchor"])
+        latitude, longitude = probe.get("latitude"), probe.get("longitude")
+        if (latitude is None) != (longitude is None):
+            raise ValueError(f"Probe {probe_id} has only one coordinate")
+        if latitude is not None:
+            if not isinstance(latitude, (int, float)) or not -90 <= latitude <= 90:
+                raise ValueError(f"Probe {probe_id} has an invalid latitude")
+            if not isinstance(longitude, (int, float)) or not -180 <= longitude <= 180:
+                raise ValueError(f"Probe {probe_id} has an invalid longitude")
+    if len(probe_ids) != len(set(probe_ids)):
+        raise ValueError("Duplicate probe IDs detected")
+
+    expected_countries = [
+        {"code": code, "probes": count}
+        for code, count in country_counts.most_common()
+    ]
+    expected_asns = [
+        {"asn": int(asn), "probes": count}
+        for asn, count in asn_counts.most_common(50)
+    ]
+    if summary.get("probe_count") != len(probes):
+        raise ValueError("summary.probe_count does not match probe records")
+    if summary.get("anchor_count") != anchor_count:
+        raise ValueError("summary.anchor_count does not match probe records")
+    if summary.get("country_count") != len(country_counts):
+        raise ValueError("summary.country_count does not match probe records")
+    if summary.get("countries") != expected_countries:
+        raise ValueError("summary.countries does not match probe records")
+    if summary.get("asns") != expected_asns:
+        raise ValueError("summary.asns does not match probe records")
+
+    asn_ids = []
+    for record in asns:
+        if not isinstance(record, dict):
+            raise ValueError("Every RIPEstat record must be an object")
+        asn = record.get("asn")
+        if isinstance(asn, bool) or not isinstance(asn, int) or asn <= 0:
+            raise ValueError("RIPEstat ASN identifiers must be positive integers")
+        asn_ids.append(asn)
+    if len(asn_ids) != len(set(asn_ids)):
+        raise ValueError("Duplicate RIPEstat ASN records detected")
+    if not set(asn_ids).issubset({item["asn"] for item in expected_asns}):
+        raise ValueError("RIPEstat records include an ASN absent from probe summary")
+    if stat.get("records") != len(asns):
+        raise ValueError("RIPEstat source record count does not match records")
+    if not isinstance(quality.get("ripestat_partial_errors"), list):
+        raise ValueError("RIPEstat partial errors must be recorded as a list")
+    return True
+
+
+def validate_file(path):
+    with Path(path).open(encoding="utf-8") as handle:
+        snapshot = json.load(handle)
+    validate_snapshot(snapshot)
+    return snapshot
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("snapshot", nargs="?", type=Path, default=Path("data/observatory.json"))
+    args = parser.parse_args()
+    snapshot = validate_file(args.snapshot)
+    print(
+        "Snapshot valid: "
+        f"{snapshot['summary']['probe_count']} probes, "
+        f"{snapshot['summary']['country_count']} countries, "
+        f"SHA-256 {snapshot['sha256']}"
+    )
+
+
+if __name__ == "__main__":
+    main()
