@@ -20,12 +20,12 @@ Milestones are complete only when implementation, tests and acceptance criteria 
 Acceptance: met by digest-addressed compressed raw snapshots, two-source references on every event, and regression tests for probe and routing deltas. Historical exports are queryable through the CLI and published JSON/CSV feeds.
 
 ## M2 — Reproducible measurement registry
-- [ ] Catalogue existing public RIPE Atlas measurements
-- [ ] Measurement metadata and methodology registry
-- [ ] Latency/loss summaries with sample counts and explicit time windows
-- [ ] No new measurements until credits, permissions and abuse controls are reviewed
+- [x] Catalogue existing public RIPE Atlas measurements (bounded, paginated, public-only registry)
+- [x] Measurement metadata and methodology registry
+- [x] Ping latency/loss summaries with packet and result sample counts, observed probe IDs and explicit 24-hour query windows
+- [x] No new measurements created; collection is read-only and response sizes are bounded
 
-Acceptance: every chart links to a public measurement ID, probe set, query window and transformation version.
+Acceptance: each published summary links to its public measurement ID and records the observed probe set, exact query window, sample counts and transformation version. The registry page exposes the same provenance alongside downloadable JSON/CSV. Regression tests cover RTT units, packet-loss arithmetic, filtering of non-public measurements, missing samples and exports.
 
 ## M3 — Community node protocol
 - [ ] Explicit opt-in node agent
