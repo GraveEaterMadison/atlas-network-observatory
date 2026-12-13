@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const number=new Intl.NumberFormat();
 let cursor=null,page=1,loading=false,enabled=false;
 function safe(value){return String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function date(value){if(!value)return "—";const d=new Date(value);return Number.isNaN(d.getTime())?"—":new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}).format(d)+" UTC";}
+function date(value){if(!value)return "—";const d=new Date(typeof value==="number"?value*1000:value);return Number.isNaN(d.getTime())?"—":new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}).format(d)+" UTC";}
 async function get(path){const r=await fetch(API+path,{cache:"no-store",headers:{accept:"application/json"}});if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}
 function status(title,detail){$("registry-status").innerHTML="<strong>"+safe(title)+"</strong><p>"+safe(detail)+"</p>";}
 function metricValues(values){return Object.entries(values||{}).map(([k,v])=>safe(k.replaceAll("_"," "))+": "+safe(v)).join(" · ");}
