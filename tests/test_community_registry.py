@@ -77,6 +77,10 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(RegistryError, "revoked"):
             self.registry.submit_report(sign_report(self.payload, self.private))
 
+    def test_public_key_cannot_register_multiple_node_ids(self):
+        with self.assertRaisesRegex(RegistryError, "already registered"):
+            self.registry.enroll(self.public)
+
     def test_rate_limit_is_persistent_and_enforced(self):
         limited = Registry(self.tmp.name + "/limited.sqlite3", rate_limit=1, rate_window=3600)
         self.assertTrue(limited.consume_rate_limit("node:test"))
