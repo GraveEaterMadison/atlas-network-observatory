@@ -13,11 +13,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+      - name: Validate the published snapshot
+        run: python -m collector.validation data/observatory.json
       - run: python -m compileall -q collector tests
       - name: Check JavaScript syntax
         run: node --check web/app.js
@@ -26,3 +28,6 @@ jobs:
           test -s web/index.html
           test -s web/app.js
           test -s web/styles.css
+          test -s web/robots.txt
+          test -s web/sitemap.xml
+          test -s web/google0627d525808895c3.html

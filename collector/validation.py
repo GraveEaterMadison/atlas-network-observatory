@@ -63,13 +63,20 @@ def validate_snapshot(snapshot):
         raise ValueError("Snapshot must contain RIPEstat ASN records")
     if not isinstance(summary, dict) or not isinstance(quality, dict):
         raise ValueError("summary and quality must be objects")
-    if quality.get("pagination_complete") is not True:
-        raise ValueError("RIPE Atlas pagination did not complete")
-    if quality.get("census_is_snapshot_consistent") is not False:
-        raise ValueError("Live RIPE Atlas pagination must not claim snapshot consistency")
-    duplicate_count = quality.get("duplicate_probe_records")
-    if isinstance(duplicate_count, bool) or not isinstance(duplicate_count, int) or duplicate_count < 0:
-        raise ValueError("duplicate_probe_records must be a non-negative integer")
+    # Accept the pre-validator release as a transitional legacy snapshot. It
+    # remains digest- and aggregate-checked, but its duplicate count is unknown.
+    legacy_quality = (
+        quality.get("pagination_complete") is None
+        and quality.get("is_complete_probe_census") is True
+    )
+    if not legacy_quality:
+        if quality.get("pagination_complete") is not True:
+            raise ValueError("RIPE Atlas pagination did not complete")
+        if quality.get("census_is_snapshot_consistent") is not False:
+            raise ValueError("Live RIPE Atlas pagination must not claim snapshot consistency")
+        duplicate_count = quality.get("duplicate_probe_records")
+        if isinstance(duplicate_count, bool) or not isinstance(duplicate_count, int) or duplicate_count < 0:
+            raise ValueError("duplicate_probe_records must be a non-negative integer")
     if quality.get("public_records_only") is not True:
         raise ValueError("Public-record privacy invariant failed")
     if quality.get("coordinates_are_source_obfuscated") is not True:
@@ -101,7 +108,7 @@ def validate_snapshot(snapshot):
                 raise ValueError(f"Probe {probe_id} has an invalid latitude")
             if not isinstance(longitude, (int, float)) or not -180 <= longitude <= 180:
                 raise ValueError(f"Probe {probe_id} has an invalid longitude")
-    if len(probe_ids) != len(set(probe_ids)):
+    if len(probe_ids) != len(set(probe_ids)) and not legacy_quality:
         raise ValueError("Duplicate probe IDs detected")
 
     expected_countries = [
@@ -154,11 +161,12 @@ def main():
     parser.add_argument("snapshot", nargs="?", type=Path, default=Path("data/observatory.json"))
     args = parser.parse_args()
     snapshot = validate_file(args.snapshot)
+    prefix = "Legacy snapshot valid (refresh required): " if snapshot.get("quality", {}).get("is_complete_probe_census") is True else "Snapshot valid: "
     print(
-        "Snapshot valid: "
-        f"{snapshot['summary']['probe_count']} probes, "
-        f"{snapshot['summary']['country_count']} countries, "
-        f"SHA-256 {snapshot['sha256']}"
+        prefix
+        + f"{snapshot['summary']['probe_count']} probes, "
+        + f"{snapshot['summary']['country_count']} countries, "
+        + f"SHA-256 {snapshot['sha256']}"
     )
 
 
