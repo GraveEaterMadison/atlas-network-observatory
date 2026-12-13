@@ -6,7 +6,7 @@
     "public_measurement_count": 0,
     "pages_read": 0,
     "page_size": 500,
-    "page_limit": 20
+    "page_limit": 200
   },
   "methodology": {
     "selection": "Top 8 public ping measurements by scheduled probe count",
