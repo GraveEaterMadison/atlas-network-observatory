@@ -151,6 +151,40 @@ class CollectorTests(unittest.TestCase):
         ).hexdigest()
         return {**core, "sha256": digest}
 
+    def test_ripestat_rejects_application_error_inside_http_success(self):
+        payload = {
+            "status": "error", "status_code": 200,
+            "message": "resource not found", "data": {},
+        }
+        with self.assertRaisesRegex(RuntimeError, "status='error'"):
+            pipeline.ripestat_data(payload, "as-overview")
+
+    def test_ripestat_rejects_non_supported_endpoint_lifecycle(self):
+        for lifecycle in ("deprecated", "development", "unsupported"):
+            with self.subTest(lifecycle=lifecycle):
+                payload = {
+                    "status": "ok", "status_code": 200,
+                    "data_call_status": lifecycle, "data": {"holder": "Example"},
+                }
+                with self.assertRaisesRegex(RuntimeError, "data_call_status"):
+                    pipeline.ripestat_data(payload, "as-overview")
+
+    def test_ripestat_rejects_invalid_status_code_and_missing_data(self):
+        with self.assertRaisesRegex(RuntimeError, "status_code"):
+            pipeline.ripestat_data({"status": "ok", "status_code": 503, "data": {}}, "routing-status")
+        with self.assertRaisesRegex(RuntimeError, "data field"):
+            pipeline.ripestat_data({"status": "ok", "data": None}, "announced-prefixes")
+
+    def test_ripestat_accepts_supported_envelope_and_legacy_envelope(self):
+        self.assertEqual(
+            pipeline.ripestat_data({
+                "status": "ok", "status_code": 200, "data_call_status": "supported",
+                "version": "1.2", "cached": True, "data": {"holder": "Example"},
+            }, "as-overview"),
+            {"holder": "Example"},
+        )
+        self.assertEqual(pipeline.ripestat_data({"data": {"holder": None}}, "as-overview"), {"holder": None})
+
 
 if __name__ == "__main__":
     unittest.main()

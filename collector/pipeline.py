@@ -71,6 +71,34 @@ def fetch_probes(max_pages=30, connected_only=True):
         page += 1
     raise RuntimeError("Probe page limit reached; refusing to publish an incomplete census")
 
+def ripestat_data(payload, endpoint):
+    """Validate RIPEstat's common response envelope before consuming its data.
+
+    RIPEstat reports application errors inside HTTP-successful JSON responses.
+    Refuse unsuccessful calls and endpoint versions marked deprecated or
+    development so an error payload cannot be published as an empty ASN.
+    Older fixtures without optional envelope metadata remain supported.
+    """
+    if not isinstance(payload, dict):
+        raise RuntimeError(f"{endpoint}: response must be a JSON object")
+    status = payload.get("status")
+    if status is not None and status != "ok":
+        raise RuntimeError(f"{endpoint}: RIPEstat status={status!r}: {payload.get('message', '')}")
+    status_code = payload.get("status_code")
+    if status_code is not None and (
+        isinstance(status_code, bool) or not isinstance(status_code, int)
+        or not 200 <= status_code < 300
+    ):
+        raise RuntimeError(f"{endpoint}: RIPEstat status_code={status_code!r}: {payload.get('message', '')}")
+    call_status = payload.get("data_call_status")
+    if call_status is not None and call_status != "supported":
+        raise RuntimeError(f"{endpoint}: RIPEstat data_call_status={call_status!r}")
+    data = payload.get("data")
+    if not isinstance(data, dict):
+        raise RuntimeError(f"{endpoint}: RIPEstat data field must be an object")
+    return data
+
+
 def fetch_asns(asns):
     selected = sorted(set(int(a) for a in asns if isinstance(a, int) and a > 0))[:24]
     output, errors = [], []
@@ -78,12 +106,18 @@ def fetch_asns(asns):
     def fetch_one(asn):
         query = urllib.parse.urlencode({"resource": f"AS{asn}", "sourceapp": "atlas-network-observatory"})
         payload = get_json(f"{RIPESTAT}?{query}")
-        data = payload.get("data") or {}
+        data = ripestat_data(payload, "as-overview")
         return {
             "asn": asn,
             "holder": data.get("holder"),
             "announced": data.get("announced"),
             "query_time": payload.get("time"),
+            "response_metadata": {
+                "data_call_name": payload.get("data_call_name"),
+                "data_call_status": payload.get("data_call_status"),
+                "version": payload.get("version"),
+                "cached": payload.get("cached"),
+            },
             "source_url": f"https://stat.ripe.net/AS{asn}",
         }
 
@@ -114,12 +148,8 @@ def fetch_routing(asns):
         prefixes_url = "https://stat.ripe.net/data/announced-prefixes/data.json?" + urllib.parse.urlencode(common)
         status_payload = get_json(status_url)
         prefixes_payload = get_json(prefixes_url)
-        if status_payload.get("status") not in (None, "ok"):
-            raise RuntimeError(f"routing-status: {status_payload.get('message', status_payload.get('status'))}")
-        if prefixes_payload.get("status") not in (None, "ok"):
-            raise RuntimeError(f"announced-prefixes: {prefixes_payload.get('message', prefixes_payload.get('status'))}")
-        status_data = status_payload.get("data") or {}
-        prefix_data = prefixes_payload.get("data") or {}
+        status_data = ripestat_data(status_payload, "routing-status")
+        prefix_data = ripestat_data(prefixes_payload, "announced-prefixes")
         prefixes = sorted({item.get("prefix") for item in prefix_data.get("prefixes", [])
                            if isinstance(item, dict) and isinstance(item.get("prefix"), str)})
         return {
