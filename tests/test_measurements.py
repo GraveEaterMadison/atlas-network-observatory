@@ -117,6 +117,21 @@ class MeasurementRegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "page limit"):
             measurements.fetch_catalogue(max_pages=1)
 
+    def test_catalogue_preserves_new_ripe_atlas_measurement_statuses(self):
+        catalogue = [
+            {"id": 10, "type": "ping", "is_public": True, "status": "Denied"},
+            {"id": 11, "type": "ping", "is_public": True, "status": "Cancelled"},
+            {"id": 12, "type": "ping", "is_public": True, "status": "Ongoing"},
+        ]
+        registry = measurements.build_registry(
+            now=datetime(2026, 12, 13, tzinfo=timezone.utc),
+            catalogue=catalogue,
+            result_fetcher=lambda url, limit: [],
+        )
+        statuses = {item["measurement_id"]: item["status"] for item in registry["measurements"]}
+        self.assertEqual(statuses, {10: "Denied", 11: "Cancelled", 12: "Ongoing"})
+        self.assertEqual(registry["ping_summaries"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
