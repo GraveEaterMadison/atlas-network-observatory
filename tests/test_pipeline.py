@@ -31,6 +31,24 @@ class CollectorTests(unittest.TestCase):
         self.assertTrue(records[0]["is_anchor"])
 
     @patch("collector.pipeline.get_json")
+    def test_fetch_probes_skips_non_integer_or_non_positive_ids(self, get_json):
+        get_json.return_value = {
+            "results": [
+                {"id": True, "is_public": True, "country_code": "IN"},
+                {"id": 1.9, "is_public": True, "country_code": "IN"},
+                {"id": "2", "is_public": True, "country_code": "IN"},
+                {"id": 0, "is_public": True, "country_code": "IN"},
+                {"id": -1, "is_public": True, "country_code": "IN"},
+                {"id": 3, "is_public": True, "country_code": "IN"},
+            ],
+            "next": None,
+        }
+        records, pages, duplicates = pipeline.fetch_probes(max_pages=1)
+        self.assertEqual(pages, 1)
+        self.assertEqual(duplicates, 0)
+        self.assertEqual([record["id"] for record in records], [3])
+
+    @patch("collector.pipeline.get_json")
     def test_fetch_probes_refuses_truncated_census(self, get_json):
         get_json.return_value = {"results": [{"id": 1, "is_public": True}], "next": "next-page"}
         with self.assertRaisesRegex(RuntimeError, "page limit"):
