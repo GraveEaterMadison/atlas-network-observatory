@@ -1,5 +1,5 @@
 # Cryptographic signing and verification for opt-in community-node reports.
-cryptography>=50.0.0,<51.0.0
+cryptography>=51.0.1,<52.0.0
 # Production WSGI server; terminate TLS at a hardened reverse proxy.
 gunicorn>=23.0.0,<24.0.0
 # RFC 8785 canonical JSON shared with the Cloudflare Worker.
