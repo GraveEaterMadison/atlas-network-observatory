@@ -48,11 +48,16 @@ def fetch_probes(max_pages=30, connected_only=True):
         if not isinstance(results, list):
             raise RuntimeError("RIPE Atlas response has no results array")
         for p in results:
-            if not isinstance(p, dict) or p.get("is_public") is not True or p.get("id") is None:
+            if not isinstance(p, dict) or p.get("is_public") is not True:
+                continue
+            # RIPE Atlas probe IDs are positive JSON integers. Do not coerce
+            # strings, floats or booleans (bool is an int subclass in Python).
+            probe_id = p.get("id")
+            if isinstance(probe_id, bool) or not isinstance(probe_id, int) or probe_id <= 0:
                 continue
             def num(v):
                 return float(v) if isinstance(v, (int,float)) and not isinstance(v,bool) else None
-            pid = int(p["id"])
+            pid = probe_id
             record = {
                 "id":pid,"asn_v4":p.get("asn_v4"),"asn_v6":p.get("asn_v6"),
                 "country":p.get("country_code"),"latitude":num(p.get("latitude")),
