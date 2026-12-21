@@ -235,7 +235,9 @@ def atomic_write(path, value):
 
 def run(out):
     probes, pages, duplicate_probe_records = fetch_probes()
-    probe_states, state_pages, state_duplicates = fetch_probes(max_pages=100, connected_only=False)
+    # The public probe inventory has grown beyond the previous 50,000-record cap.
+    # Keep a generous hard stop while retaining the incomplete-census guard.
+    probe_states, state_pages, state_duplicates = fetch_probes(max_pages=500, connected_only=False)
     if not probes:
         raise RuntimeError("No public connected probes returned; keeping previous snapshot")
     countries = Counter(p["country"] for p in probes if p["country"])
