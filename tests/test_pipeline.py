@@ -73,6 +73,26 @@ class CollectorTests(unittest.TestCase):
             pipeline.fetch_probes(max_pages=1)
 
     @patch("collector.pipeline.get_json")
+    def test_fetch_asns_reports_upstream_errors_when_all_fail(self, get_json):
+        get_json.side_effect = RuntimeError("RIPEstat upstream unavailable")
+        with self.assertRaisesRegex(
+            RuntimeError,
+            r"no usable ASN records: AS64500: RIPEstat upstream unavailable",
+        ):
+            pipeline.fetch_asns([64500])
+
+    @patch("collector.pipeline.get_json")
+    def test_fetch_asns_bounds_diagnostics_when_many_requests_fail(self, get_json):
+        get_json.side_effect = RuntimeError("x" * 500)
+        with self.assertRaises(RuntimeError) as raised:
+            pipeline.fetch_asns([64500, 64501, 64502, 64503, 64504, 64505, 64506])
+
+        message = str(raised.exception)
+        self.assertIn("and 2 more ASN failures", message)
+        self.assertEqual(message.count("AS645"), 5)
+        self.assertLessEqual(len(message), 5 * 300 + 100)
+
+    @patch("collector.pipeline.get_json")
     def test_fetch_asns_uses_source_metadata(self, get_json):
         def response(url):
             if "AS64500" in url:

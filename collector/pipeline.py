@@ -138,7 +138,15 @@ def fetch_asns(asns):
 
     output.sort(key=lambda item: item["asn"])
     if not output:
-        raise RuntimeError("RIPEstat returned no usable ASN records")
+        # Keep the last-known-good snapshot protected, but surface enough
+        # upstream context to diagnose a complete RIPEstat outage from CI logs.
+        # Bound the message so a large failure set cannot flood workflow logs.
+        details = "; ".join(error[:300] for error in errors[:5])
+        omitted = max(0, len(errors) - 5)
+        if omitted:
+            details += f"; and {omitted} more ASN failures"
+        suffix = f": {details}" if details else ""
+        raise RuntimeError(f"RIPEstat returned no usable ASN records{suffix}")
     return output, errors
 
 def fetch_routing(asns):

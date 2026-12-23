@@ -29,3 +29,18 @@ and version information when changing ingestion behaviour.
 No probe identities beyond public probe IDs already returned in public result
 records are inferred, and this change does not create or modify RIPE Atlas
 measurements.
+
+## Complete upstream failures and CI diagnostics
+
+The collector records partial per-ASN failures when at least one ASN overview
+request succeeds. If every selected request fails, it aborts the refresh so the
+last-known-good snapshot is not replaced by incomplete data. The raised error
+now includes up to five bounded per-ASN failure messages and a count of any
+additional failures. This makes scheduled workflow logs actionable without
+dumping full upstream response bodies or collecting additional probe data.
+
+RIPEstat documents application-level response status, endpoint lifecycle
+metadata and cache behaviour in its
+[Data API reference](https://stat.ripe.net/docs/data-api/ripestat-data-api).
+A failed refresh should be investigated at the upstream/API layer; it must not
+be worked around by publishing an empty or partial ASN dataset.
