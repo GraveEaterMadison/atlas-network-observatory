@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import worker, { canonical, fingerprint, verify, validate } from "./index.js";
 
@@ -98,4 +99,10 @@ test("unknown paths return JSON 404", async () => {
   const response = await worker.fetch(new Request("https://atlas.example/nope"), disabledEnv);
   assert.equal(response.status, 404);
   assert.deepEqual(await response.json(), { error: "not found" });
+});
+
+test("browser app imports probe status helpers exactly once", () => {
+  const app = readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  const imports = app.match(/import \\{ probeStatusId, probeStatusName, probeCsvRecord \} from ["']\\.\\/probe-utils\\.js["'];/g) || [];
+  assert.equal(imports.length, 1);
 });
