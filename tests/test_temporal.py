@@ -39,6 +39,19 @@ class TemporalTests(unittest.TestCase):
         self.assertEqual(changed["confidence"], "high")
         self.assertIn("matched_probe_records", changed["coverage"])
 
+    def test_snapshot_archives_use_utc_daily_release_assets(self):
+        from collector.temporal import snapshot_release_url, update_delta_release_urls
+        previous = snapshot("2026-12-24T22:00:00+00:00", [])
+        current = snapshot("2026-12-25T01:00:00+00:00", [])
+        delta = build_delta(previous, current, "old.json.gz", "new.json.gz")
+        updated = update_delta_release_urls(delta)
+        expected_previous = snapshot_release_url(previous["generated_at"], previous["sha256"])
+        expected_current = snapshot_release_url(current["generated_at"], current["sha256"])
+        self.assertIn("/atlas-snapshots-20261224/", expected_previous)
+        self.assertIn("/atlas-snapshots-20261225/", expected_current)
+        self.assertEqual(updated["previous_snapshot"]["path"], expected_previous)
+        self.assertEqual(updated["current_snapshot"]["path"], expected_current)
+
     def test_absent_probe_is_gap_not_outage(self):
         before = snapshot("2026-12-12T00:00:00+00:00", [
             {"id": 9, "country": "IN", "asn_v4": 64500, "status": 1}

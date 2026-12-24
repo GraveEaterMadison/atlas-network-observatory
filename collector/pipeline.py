@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from collector.validation import validate_snapshot
-from collector.temporal import build_delta, events_csv
+from collector.temporal import build_delta, events_csv, snapshot_release_url, update_delta_release_urls
 
 UA = "ATLAS-Network-Observatory/0.1 (+https://github.com/GraveEaterMadison/atlas-network-observatory)"
 ATLAS = "https://atlas.ripe.net/api/v2/probes/"
@@ -330,7 +330,9 @@ def run(out):
         previous_path = snapshots_dir / previous_name
         if not previous_path.exists():
             atomic_write_gzip(previous_path, previous)
-        delta = build_delta(previous, snapshot, f"data/snapshots/{previous_name}", f"data/snapshots/{archive_name}")
+        previous_url = snapshot_release_url(previous["generated_at"], previous["sha256"])
+        current_url = snapshot_release_url(now, digest)
+        delta = build_delta(previous, snapshot, previous_url, current_url)
         delta_name = delta_filename(now, digest)
         atomic_write(deltas_dir / delta_name, delta)
         delta_files = sorted(deltas_dir.glob("*.json"))
@@ -340,6 +342,8 @@ def run(out):
         for path in sorted(deltas_dir.glob("*.json")):
             try:
                 value = json.loads(path.read_text(encoding="utf-8"))
+                value = update_delta_release_urls(value)
+                atomic_write(path, value)
                 all_events.extend(value.get("events", []))
             except (OSError, json.JSONDecodeError):
                 continue

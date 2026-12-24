@@ -42,6 +42,37 @@ def _event(kind, subject, change, previous, current, confidence, coverage, expla
     return payload
 
 
+def snapshot_release_url(generated_at, digest):
+    """Return the immutable GitHub Release asset URL for a snapshot archive."""
+    observed = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
+    if observed.tzinfo is None:
+        raise ValueError("snapshot generated_at must include a timezone")
+    day = observed.astimezone(timezone.utc).strftime("%Y%m%d")
+    tag = f"atlas-snapshots-{day}"
+    return (
+        "https://github.com/GraveEaterMadison/atlas-network-observatory/"
+        f"releases/download/{tag}/{digest}.json.gz"
+    )
+
+
+def update_delta_release_urls(delta):
+    """Rewrite snapshot references in a delta to their immutable release assets."""
+    urls = {}
+    for key in ("previous_snapshot", "current_snapshot"):
+        snapshot = delta.get(key) or {}
+        digest, generated_at = snapshot.get("sha256"), snapshot.get("generated_at")
+        if isinstance(digest, str) and isinstance(generated_at, str):
+            url = snapshot_release_url(generated_at, digest)
+            snapshot["path"] = url
+            urls["previous" if key == "previous_snapshot" else "current"] = url
+    for event in delta.get("events", []):
+        sources = event.get("source_snapshots")
+        if isinstance(sources, dict):
+            for side, url in urls.items():
+                sources[side] = url
+    return delta
+
+
 def build_delta(previous, current, previous_archive, current_archive):
     """Compare two sealed snapshots; never interpret missing records as outages."""
     old = dict(previous)

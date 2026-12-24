@@ -38,6 +38,10 @@ jobs:
           python -m unittest discover -s tests -v
           python -m compileall -q collector tests
           node --check web/app.js
+      - name: Archive snapshots in GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m collector.archive --data data --retention 120
       - name: Commit changed observations safely
         run: |
           git config user.name 'github-actions[bot]'
