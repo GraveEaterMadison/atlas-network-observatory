@@ -143,3 +143,10 @@ test("request limits charge the client bucket before the global ceiling", async 
   assert.match(subjects[0], /^client:[a-f0-9]{32}$/);
   assert.equal(subjects[1], "global");
 });
+
+test("Worker entrypoint remains formatted as readable source", () => {
+  const source = readFileSync(new URL("./index.js", import.meta.url), "utf8");
+  const lines = source.split("\n");
+  assert.ok(lines.length > 100);
+  assert.ok(Math.max(...lines.map((line) => line.length)) < 300);
+});
