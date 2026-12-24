@@ -99,3 +99,8 @@ test("unknown paths return JSON 404", async () => {
   assert.equal(response.status, 404);
   assert.deepEqual(await response.json(), { error: "not found" });
 });
+
+test("browser app falls back to the full snapshot before compact views exist", () => {
+  const app = readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  assert.ok(app.includes('loadJson("data/summary.json").catch(() => loadJson("data/observatory.json"))'));
+});

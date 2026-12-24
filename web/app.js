@@ -320,8 +320,10 @@ async function boot() {
   const status = byId("snapshot-status");
   try {
     const [snapshot, history] = await Promise.all([
-      loadJson("data/summary.json"), loadJson("data/history.json")
+      loadJson("data/summary.json").catch(() => loadJson("data/observatory.json")),
+      loadJson("data/history.json")
     ]);
+    const usingFullSnapshotFallback = Array.isArray(snapshot.probes);
     const legacyQuality = validateShape(snapshot);
     const summary = snapshot.summary;
     currentSnapshotHash = snapshot.sha256;
@@ -339,17 +341,29 @@ async function boot() {
       const match = (summary.asns || []).find((entry) => Number(entry.asn) === Number(item.asn));
       return { ...item, probes: match ? match.probes : 0 };
     }).sort((a, b) => Number(b.probes) - Number(a.probes));
-    probeRecords = [];
-    filteredProbeRecords = [];
+    if (usingFullSnapshotFallback) {
+      probeRecords = Array.isArray(snapshot.probe_states) && snapshot.probe_states.length
+        ? snapshot.probe_states : snapshot.probes;
+      filteredProbeRecords = probeRecords;
+    } else {
+      probeRecords = [];
+      filteredProbeRecords = [];
+    }
 
     renderCountries(summary);
     renderNetworks(networkRecords);
-    byId("probe-count").textContent = "SCROLL TO LOAD PUBLIC RECORDS";
-    byId("probe-rows").innerHTML = '<tr><td colspan="7" class="loading">Probe records load when this section is near the viewport.</td></tr>';
+    if (usingFullSnapshotFallback) {
+      byId("probe-count").textContent = "LEGACY FULL SNAPSHOT · PROBE RECORDS READY";
+      renderProbePage();
+    } else {
+      byId("probe-count").textContent = "SCROLL TO LOAD PUBLIC RECORDS";
+      byId("probe-rows").innerHTML = '<tr><td colspan="7" class="loading">Probe records load when this section is near the viewport.</td></tr>';
+    }
     renderHistory(history);
     renderProvenance(snapshot, legacyQuality);
     attachControls(snapshot);
-    observeProbeSection();
+    if (usingFullSnapshotFallback) applyProbeFilters();
+    else observeProbeSection();
   } catch (error) {
     status.textContent = "UNAVAILABLE";
     byId("freshness").textContent = "NO USABLE SNAPSHOT";
