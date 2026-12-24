@@ -1,6 +1,5 @@
 import { probeStatusId, probeStatusName, probeCsvRecord } from "./probe-utils.js";
-
-"use strict";
+import { drawCensus } from "./census.js";
 
 const numberFormat = new Intl.NumberFormat();
 const PAGE_SIZE = 50;
@@ -10,6 +9,8 @@ function escapeHtml(value) {
   const replacements = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   return String(value ?? "—").replace(/[&<>"']/g, (character) => replacements[character]);
 }
+
+const when = (value) => typeof value === "number" ? formatDate(value * 1000) : value;
 
 function formatDate(value) {
   if (!value) return "Unknown timestamp";
@@ -58,6 +59,24 @@ function validateShape(snapshot) {
   return legacyQuality;
 }
 
+function pickCountry(code) {
+  byId("probe-country").value = code;
+  applyProbeFilters();
+  loadProbeRecords().then(applyProbeFilters);
+  byId("probe-register").scrollIntoView();
+}
+
+function renderBlindSpots(summary) {
+  const all = summary.countries || [];
+  const few = all.filter((c) => c.probes <= 3).sort((a, b) => a.probes - b.probes || a.code.localeCompare(b.code));
+  const top = all.slice(0, 5).reduce((sum, c) => sum + c.probes, 0);
+  const names = new Intl.DisplayNames(["en"], { type: "region" });
+  const name = (code) => { try { return code === "UK" ? "UK (non-standard code in source)" : names.of(code); } catch (_) { return code; } };
+  byId("blind-summary").textContent = few.length + " of " + all.length + " countries and territories have three probes or fewer. " +
+    "Meanwhile just five countries hold " + Math.round((top / summary.probe_count) * 100) + "% of all connected probes.";
+  byId("blind-list").innerHTML = few.map((c) => "<li>" + escapeHtml(name(c.code)) + " <b>" + c.probes + "</b></li>").join("");
+}
+
 function renderCountries(summary) {
   const countries = (summary.countries || []).slice(0, 15);
   const maximum = Math.max(1, ...countries.map((item) => Number(item.probes) || 0));
@@ -65,7 +84,7 @@ function renderCountries(summary) {
     const count = Number(item.probes) || 0;
     const width = Math.max(0.5, (count / maximum) * 100);
     return '<div class="country-row">' +
-      '<span class="country-rank">' + String(index + 1).padStart(2, "0") + '</span>' +
+      '<span class="country-rank">' + (index + 1) + '</span>' +
       '<span class="country-code">' + escapeHtml(item.code) + '</span>' +
       '<span class="country-meter"><span style="width:' + width.toFixed(2) + '%"></span></span>' +
       '<span class="country-value">' + numberFormat.format(count) + '</span></div>';
@@ -76,7 +95,7 @@ function renderCountries(summary) {
 let networkRecords = [];
 function renderNetworks(records) {
   const target = byId("asn-rows");
-  byId("network-count").textContent = numberFormat.format(records.length) + " RECORDS";
+  byId("network-count").textContent = numberFormat.format(records.length) + " records";
   if (!records.length) {
     target.innerHTML = '<tr><td colspan="5" class="loading">No networks match that search.</td></tr>';
     return;
@@ -87,7 +106,7 @@ function renderNetworks(records) {
       ? item.source_url : "https://stat.ripe.net/AS" + encodeURIComponent(item.asn);
     return "<tr><td>AS" + escapeHtml(item.asn) + "</td><td>" + escapeHtml(item.holder) +
       "</td><td>" + numberFormat.format(item.probes || 0) + "</td><td>" + announced +
-      '</td><td><a target="_blank" rel="noopener noreferrer" href="' + escapeHtml(href) + '">RIPEstat ↗</a></td></tr>';
+      '</td><td><a target="_blank" rel="noopener noreferrer" href="' + escapeHtml(href) + '">RIPEstat</a></td></tr>';
   }).join("");
 }
 
@@ -102,8 +121,8 @@ function renderProbePage() {
   probePage = Math.min(probePage, totalPages - 1);
   const start = probePage * PAGE_SIZE;
   const visible = filteredProbeRecords.slice(start, start + PAGE_SIZE);
-  byId("probe-count").textContent = numberFormat.format(filteredProbeRecords.length) + " MATCHING RECORDS";
-  byId("probe-page-label").textContent = "PAGE " + (probePage + 1) + " / " + totalPages;
+  byId("probe-count").textContent = numberFormat.format(filteredProbeRecords.length) + " matching probes";
+  byId("probe-page-label").textContent = "Page " + (probePage + 1) + " / " + totalPages;
   byId("probe-prev").disabled = probePage === 0;
   byId("probe-next").disabled = probePage >= totalPages - 1;
   byId("probe-rows").innerHTML = visible.map((probe) => {
@@ -112,8 +131,8 @@ function renderProbePage() {
       "</td><td>" + escapeHtml(probeStatusName(probe.status)) +
       "</td><td>" + (probe.asn_v4 ? "AS" + escapeHtml(probe.asn_v4) : "—") +
       "</td><td>" + (probe.is_anchor === true ? "Yes" : "No") +
-      "</td><td>" + escapeHtml(probe.last_connected || "—") +
-      '</td><td><a target="_blank" rel="noopener noreferrer" href="' + source + '">ATLAS ↗</a></td></tr>';
+      "</td><td>" + escapeHtml(when(probe.last_connected) || "—") +
+      '</td><td><a target="_blank" rel="noopener noreferrer" href="' + source + '">Atlas record</a></td></tr>';
   }).join("") || '<tr><td colspan="7" class="loading">No public probes match those filters.</td></tr>';
 }
 
@@ -164,7 +183,7 @@ function updateProbeUrl() {
     const value = byId(id).value;
     if (value) params.set(key, value);
   }
-  const next = location.pathname + (params.size ? "?" + params.toString() : "") + "#probes";
+  const next = location.pathname + (params.size ? "?" + params.toString() : "") + "#probe-register";
   history.replaceState(null, "", next);
 }
 
@@ -185,12 +204,12 @@ function showProbeDetails(id) {
     ["Status ID", probeStatusId(probe.status)], ["Status since", probe.status && typeof probe.status === "object" ? probe.status.since : null],
     ["Anchor", probe.is_anchor === true ? "Yes" : "No"], ["IPv4 ASN", probe.asn_v4 ? "AS" + probe.asn_v4 : null],
     ["IPv6 ASN", probe.asn_v6 ? "AS" + probe.asn_v6 : null], ["Firmware", probe.firmware_version],
-    ["First connected", probe.first_connected], ["Last connected", probe.last_connected]
+    ["First connected", when(probe.first_connected)], ["Last connected", when(probe.last_connected)]
   ];
   byId("probe-detail-content").innerHTML = rows.map(([label, value]) =>
     '<div class="probe-detail-row"><span>' + escapeHtml(label) + '</span><strong>' + escapeHtml(value ?? "Not supplied by source") + '</strong></div>'
   ).join("") + '<p class="probe-detail-note">Coordinates are intentionally not displayed. The source provides obfuscated locations; ATLAS does not attempt to refine them.</p>' +
-  '<a class="probe-source-link" target="_blank" rel="noopener noreferrer" href="https://atlas.ripe.net/probes/' + encodeURIComponent(probe.id) + '/">OPEN SOURCE RECORD ↗</a>';
+  '<a class="probe-source-link" target="_blank" rel="noopener noreferrer" href="https://atlas.ripe.net/probes/' + encodeURIComponent(probe.id) + '/">Open source record</a>';
   const dialog = byId("probe-detail");
   if (typeof dialog.showModal === "function") dialog.showModal();
   else dialog.setAttribute("open", "");
@@ -210,7 +229,7 @@ function exportProbeJson() {
 async function loadProbeRecords() {
   if (probeLoadPromise) return probeLoadPromise;
   probeLoadPromise = (async () => {
-    byId("probe-count").textContent = "LOADING PUBLIC PROBE RECORDS";
+    byId("probe-count").textContent = "Loading probe records…";
     try {
       const payload = await loadJson("data/probes.json");
       if (payload.schema_version !== "1.0.0" ||
@@ -222,7 +241,7 @@ async function loadProbeRecords() {
       filteredProbeRecords = probeRecords;
       applyProbeFilters();
     } catch (error) {
-      byId("probe-count").textContent = "PROBE DATA UNAVAILABLE";
+      byId("probe-count").textContent = "Probe data unavailable";
       byId("probe-rows").innerHTML = '<tr><td colspan="7" class="loading">' +
         escapeHtml(error.message) + '</td></tr>';
       byId("probe-export").disabled = true;
@@ -233,7 +252,7 @@ async function loadProbeRecords() {
 }
 
 function observeProbeSection() {
-  const section = byId("probes");
+  const section = byId("probe-register");
   if (!section) return;
   if (typeof IntersectionObserver === "undefined") {
     loadProbeRecords();
@@ -273,8 +292,8 @@ function attachControls(snapshot) {
   byId("probe-share").addEventListener("click", async () => {
     updateProbeUrl();
     const url = location.href;
-    try { await navigator.clipboard.writeText(url); byId("probe-share").textContent = "LINK COPIED"; }
-    catch (_) { byId("probe-share").textContent = "COPY BLOCKED"; }
+    try { await navigator.clipboard.writeText(url); byId("probe-share").textContent = "Link copied"; }
+    catch (_) { byId("probe-share").textContent = "Copy blocked"; }
   });
   byId("probe-export-json").addEventListener("click", exportProbeJson);
   byId("probe-rows").addEventListener("click", (event) => {
@@ -327,15 +346,14 @@ async function boot() {
     const legacyQuality = validateShape(snapshot);
     const summary = snapshot.summary;
     currentSnapshotHash = snapshot.sha256;
-    byId("probes").textContent = numberFormat.format(summary.probe_count);
+    byId("probes-count").textContent = numberFormat.format(summary.probe_count);
     byId("countries").textContent = numberFormat.format(summary.country_count);
     byId("anchors").textContent = numberFormat.format(summary.anchor_count);
-    byId("asns").textContent = numberFormat.format(snapshot.asns.length);
     const generated = new Date(snapshot.generated_at);
     const ageHours = (Date.now() - generated.getTime()) / 3600000;
-    const freshness = ageHours > 18 ? "STALE · " : ageHours < -1 ? "FUTURE TIMESTAMP · " : "GENERATED ";
-    byId("freshness").textContent = freshness + formatDate(snapshot.generated_at).toUpperCase();
-    status.textContent = legacyQuality ? "LEGACY DATA" : ageHours > 18 ? "STALE DATA" : "DATA LOADED";
+    const freshness = ageHours > 18 ? "Out of date. Last updated " : ageHours < -1 ? "Timestamp is in the future: " : "Updated ";
+    byId("freshness").textContent = freshness + formatDate(snapshot.generated_at) + ".";
+    status.textContent = legacyQuality ? "Legacy data" : ageHours > 18 ? "Data is stale" : "Data loaded";
 
     networkRecords = snapshot.asns.map((item) => {
       const match = (summary.asns || []).find((entry) => Number(entry.asn) === Number(item.asn));
@@ -350,13 +368,15 @@ async function boot() {
       filteredProbeRecords = [];
     }
 
+    drawCensus(byId("census"), summary.countries, pickCountry);
+    renderBlindSpots(summary);
     renderCountries(summary);
     renderNetworks(networkRecords);
     if (usingFullSnapshotFallback) {
-      byId("probe-count").textContent = "LEGACY FULL SNAPSHOT · PROBE RECORDS READY";
+      byId("probe-count").textContent = "Probe records ready";
       renderProbePage();
     } else {
-      byId("probe-count").textContent = "SCROLL TO LOAD PUBLIC RECORDS";
+      byId("probe-count").textContent = "Records load as you scroll";
       byId("probe-rows").innerHTML = '<tr><td colspan="7" class="loading">Probe records load when this section is near the viewport.</td></tr>';
     }
     renderHistory(history);
