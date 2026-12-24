@@ -100,7 +100,7 @@ def ripestat_data(payload, endpoint):
         call_status == "supported"
         or (
             isinstance(call_status, str)
-            and re.fullmatch(r"supported - based on \\d+\\.\\d+", call_status) is not None
+            and re.fullmatch(r"supported - based on \d+\.\d+", call_status) is not None
         )
     )
     if call_status is not None and not supported_status:
