@@ -1,18 +1,56 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": null,
+  "generated_at": "2026-12-24T20:03:21+00:00",
   "methodology": {
-    "selection": "Top 8 public ping measurements by scheduled probe count",
+    "selection": "Top 8 of up to 500 ongoing public ping measurements by scheduled probe count",
+    "catalogue_scope": "Ongoing public ping measurements only; this is a bounded partial catalogue, not a census.",
     "summary_window_hours": 24,
     "results_filter": "public_only=true",
-    "latency": "All packet RTT values; RIPE Atlas seconds converted to milliseconds",
-    "loss": "Packets without a valid RTT divided by all returned packet entries",
+    "latency": "All packet RTT values; RIPE Atlas milliseconds are preserved",
+    "loss": "RIPE Atlas sent minus received packet counters; result-entry fallback when counters are absent",
     "transformation_version": "1.0.0",
     "limitations": [
-      "Initial empty feed; populated by the first successful scheduled refresh."
+      "The catalogue is a live paginated API, not an atomic snapshot.",
+      "Only ongoing public ping measurements are included; other measurement types and stopped measurements are outside this partial catalogue.",
+      "The 24-hour result window may contain no samples for stopped or intermittent measurements.",
+      "A missing result is not evidence of a network outage.",
+      "Probe IDs are those observed in the returned public result samples, not a promise of the complete configured probe set."
     ]
   },
   "count": 0,
   "summaries": [],
-  "errors": []
+  "errors": [
+    {
+      "measurement_id": 2272323,
+      "error": "Response exceeded the 12582912-byte safety limit"
+    },
+    {
+      "measurement_id": 2247974,
+      "error": "Response exceeded the 12582912-byte safety limit"
+    },
+    {
+      "measurement_id": 2247965,
+      "error": "Response exceeded the 12582912-byte safety limit"
+    },
+    {
+      "measurement_id": 1726551,
+      "error": "Response exceeded the 12582912-byte safety limit"
+    },
+    {
+      "measurement_id": 1722379,
+      "error": "Response exceeded the 12582912-byte safety limit"
+    },
+    {
+      "measurement_id": 2963015,
+      "error": "Response exceeded the 12582912-byte safety limit"
+    },
+    {
+      "measurement_id": 6907267,
+      "error": "Response exceeded the 12582912-byte safety limit"
+    },
+    {
+      "measurement_id": 6927644,
+      "error": "Response exceeded the 12582912-byte safety limit"
+    }
+  ]
 }

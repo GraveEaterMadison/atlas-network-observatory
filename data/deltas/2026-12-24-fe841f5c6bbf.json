@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "generated_at": "2026-12-24T09:24:56.359942+00:00",
   "previous_snapshot": {
-    "path": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+    "path": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
     "sha256": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
     "generated_at": "2026-12-24T07:11:04.358866+00:00"
   },
   "current_snapshot": {
-    "path": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz",
+    "path": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz",
     "sha256": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4",
     "generated_at": "2026-12-24T09:24:54.568338+00:00"
   },
@@ -29,8 +29,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -64,8 +64,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -99,8 +99,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -177,8 +177,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -205,8 +205,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -240,8 +240,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -275,8 +275,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -310,8 +310,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -388,8 +388,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -419,8 +419,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -454,8 +454,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -489,8 +489,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -567,8 +567,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -598,8 +598,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -633,8 +633,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -668,8 +668,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -703,8 +703,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -735,8 +735,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -813,8 +813,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -844,8 +844,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -879,8 +879,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -914,8 +914,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -949,8 +949,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -984,8 +984,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1019,8 +1019,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1054,8 +1054,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1089,8 +1089,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1124,8 +1124,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1202,8 +1202,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1233,8 +1233,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1268,8 +1268,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1303,8 +1303,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1338,8 +1338,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1373,8 +1373,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1408,8 +1408,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1443,8 +1443,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1478,8 +1478,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1513,8 +1513,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1548,8 +1548,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1583,8 +1583,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1618,8 +1618,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1653,8 +1653,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1688,8 +1688,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1723,8 +1723,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1758,8 +1758,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1793,8 +1793,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1828,8 +1828,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1906,8 +1906,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1937,8 +1937,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -1972,8 +1972,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2007,8 +2007,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2085,8 +2085,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2116,8 +2116,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2194,8 +2194,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2268,8 +2268,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2342,8 +2342,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2373,8 +2373,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2408,8 +2408,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2443,8 +2443,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2478,8 +2478,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2513,8 +2513,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2548,8 +2548,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2583,8 +2583,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2661,8 +2661,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2696,8 +2696,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2731,8 +2731,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2766,8 +2766,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2801,8 +2801,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2836,8 +2836,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2914,8 +2914,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2945,8 +2945,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -2980,8 +2980,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3058,8 +3058,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3089,8 +3089,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3124,8 +3124,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3159,8 +3159,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3194,8 +3194,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3229,8 +3229,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3307,8 +3307,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3338,8 +3338,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3373,8 +3373,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3408,8 +3408,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3443,8 +3443,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3478,8 +3478,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3513,8 +3513,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3548,8 +3548,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3583,8 +3583,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3618,8 +3618,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3653,8 +3653,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3688,8 +3688,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3723,8 +3723,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3758,8 +3758,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3793,8 +3793,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3828,8 +3828,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3863,8 +3863,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3898,8 +3898,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3933,8 +3933,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -3968,8 +3968,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4046,8 +4046,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4077,8 +4077,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4112,8 +4112,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4190,8 +4190,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4221,8 +4221,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4256,8 +4256,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4291,8 +4291,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4369,8 +4369,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4400,8 +4400,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4435,8 +4435,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4470,8 +4470,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4505,8 +4505,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4540,8 +4540,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4572,8 +4572,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4607,8 +4607,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4642,8 +4642,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4677,8 +4677,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4712,8 +4712,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4747,8 +4747,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
@@ -4782,8 +4782,8 @@
       "observed_at": "2026-12-24T09:24:54.568338+00:00",
       "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
       "source_snapshots": {
-        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
-        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261224/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
       },
       "source_digests": {
         "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
