@@ -103,6 +103,6 @@ test("unknown paths return JSON 404", async () => {
 
 test("browser app imports probe status helpers exactly once", () => {
   const app = readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
-  const imports = app.match(/import \\{ probeStatusId, probeStatusName, probeCsvRecord \} from ["']\\.\\/probe-utils\\.js["'];/g) || [];
-  assert.equal(imports.length, 1);
+  const importLine = 'import { probeStatusId, probeStatusName, probeCsvRecord } from "./probe-utils.js";';
+  assert.equal(app.split(importLine).length - 1, 1);
 });
