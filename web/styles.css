@@ -218,3 +218,24 @@ footer .copyright { color: var(--muted); }
   .probe-pagination>div { width:100%; }
   .probe-pagination button { flex:1; }
 }
+
+/* Probe explorer controls and record inspector */
+.probe-tools { display:flex; align-items:center; flex-wrap:wrap; gap:10px 12px; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0; margin:20px 0; }
+.probe-tools label { color:var(--muted); font:9px var(--mono); letter-spacing:.06em; }
+.probe-tools input,.probe-tools select { min-height:34px; max-width:180px; border:1px solid var(--line); border-radius:0; background:transparent; color:var(--ink); padding:7px 9px; font:11px var(--sans); }
+.probe-tools button,.probe-pagination button { min-height:34px; border:1px solid var(--line-dark); background:transparent; color:var(--ink); padding:8px 11px; font:9px var(--mono); letter-spacing:.04em; cursor:pointer; }
+.probe-tools button:hover,.probe-pagination button:hover:not(:disabled) { background:var(--ink); color:var(--paper); }
+.probe-tools>span { margin-left:auto; color:var(--muted); }
+.probe-record-link { border:0; padding:0; background:none; color:var(--signal-dark); text-decoration:underline; font:inherit; cursor:pointer; }
+.probe-detail { width:min(560px,calc(100% - 28px)); max-height:85vh; padding:22px; border:1px solid var(--ink); background:var(--paper); color:var(--ink); }
+.probe-detail::backdrop { background:rgba(20,24,22,.58); }
+.probe-detail-head { display:flex; justify-content:space-between; gap:20px; align-items:start; padding-bottom:16px; border-bottom:1px solid var(--line); }
+.probe-detail-head h3 { margin:7px 0 0; font:32px/1 var(--serif); }
+.probe-detail-head button { border:1px solid var(--line); background:none; padding:8px; font:9px var(--mono); cursor:pointer; }
+.probe-detail-content { padding-top:10px; }
+.probe-detail-row { display:grid; grid-template-columns:1fr 1.2fr; gap:15px; padding:11px 0; border-bottom:1px solid var(--line); font-size:12px; }
+.probe-detail-row span { color:var(--muted); }
+.probe-detail-row strong { font-weight:600; overflow-wrap:anywhere; }
+.probe-detail-note { margin:18px 0; color:var(--muted); font-size:11px; line-height:1.7; }
+.probe-source-link { display:inline-block; margin-top:5px; color:var(--signal-dark); font:10px var(--mono); }
+@media(max-width:620px) { .probe-tools input,.probe-tools select { max-width:none; flex:1 1 42%; min-width:130px; } .probe-tools>span { width:100%; margin:4px 0 0; } .probe-detail-row { grid-template-columns:1fr; gap:4px; } }

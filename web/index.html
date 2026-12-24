@@ -127,7 +127,16 @@
         <input id="probe-search" type="search" placeholder="Probe ID or ASN" autocomplete="off">
         <label for="probe-country">COUNTRY</label>
         <select id="probe-country"><option value="">All countries</option></select>
-        <button id="probe-export" type="button">EXPORT FILTERED CSV ↓</button>
+        <label for="probe-status">STATUS</label>
+        <select id="probe-status"><option value="">All statuses</option><option value="1">Connected</option><option value="2">Disconnected</option><option value="3">Abandoned</option></select>
+        <label for="probe-anchor">ANCHOR</label>
+        <select id="probe-anchor"><option value="">All probes</option><option value="yes">Anchors only</option><option value="no">Exclude anchors</option></select>
+        <label for="probe-family">IP FAMILY</label>
+        <select id="probe-family"><option value="">Any IP family</option><option value="4">IPv4</option><option value="6">IPv6</option><option value="dual">Dual stack</option></select>
+        <button id="probe-reset" type="button">RESET</button>
+        <button id="probe-share" type="button">COPY FILTER LINK</button>
+        <button id="probe-export" type="button">EXPORT CSV ↓</button>
+        <button id="probe-export-json" type="button">EXPORT JSON ↓</button>
         <span id="probe-count" aria-live="polite">— RECORDS</span>
       </div>
       <div class="network-table-wrap">
@@ -136,6 +145,10 @@
           <tbody id="probe-rows"><tr><td colspan="6" class="loading">Waiting for the observation file.</td></tr></tbody>
         </table>
       </div>
+      <dialog id="probe-detail" class="probe-detail" aria-labelledby="probe-detail-title">
+        <div class="probe-detail-head"><div><span class="note-number">PUBLIC RECORD</span><h3 id="probe-detail-title">Probe details</h3></div><button id="probe-detail-close" type="button" aria-label="Close probe details">CLOSE ×</button></div>
+        <div id="probe-detail-content" class="probe-detail-content"></div>
+      </dialog>
       <div class="probe-pagination">
         <span id="probe-page-label">PAGE —</span>
         <div><button id="probe-prev" type="button" disabled>← PREVIOUS</button><button id="probe-next" type="button" disabled>NEXT →</button></div>

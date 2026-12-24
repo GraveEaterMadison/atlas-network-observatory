@@ -105,7 +105,7 @@ function renderProbePage() {
   byId("probe-next").disabled = probePage >= totalPages - 1;
   byId("probe-rows").innerHTML = visible.map((probe) => {
     const source = "https://atlas.ripe.net/probes/" + encodeURIComponent(probe.id) + "/";
-    return "<tr><td>" + escapeHtml(probe.id) + "</td><td>" + escapeHtml(probe.country || "—") +
+    return '<tr><td><button class="probe-record-link" type="button" data-probe-id="' + escapeHtml(probe.id) + '">#' + escapeHtml(probe.id) + '</button></td><td>' + escapeHtml(probe.country || "—") +
       "</td><td>" + (probe.asn_v4 ? "AS" + escapeHtml(probe.asn_v4) : "—") +
       "</td><td>" + (probe.is_anchor === true ? "Yes" : "No") +
       "</td><td>" + escapeHtml(probe.last_connected || "—") +
@@ -116,16 +116,25 @@ function renderProbePage() {
 function applyProbeFilters() {
   const query = byId("probe-search").value.trim().toLowerCase();
   const country = byId("probe-country").value;
+  const status = byId("probe-status").value;
+  const anchor = byId("probe-anchor").value;
+  const family = byId("probe-family").value;
   filteredProbeRecords = probeRecords.filter((probe) => {
     const matchesCountry = !country || probe.country === country;
+    const matchesStatus = !status || String(probe.status) === status;
+    const matchesAnchor = !anchor || (anchor === "yes" ? probe.is_anchor === true : probe.is_anchor !== true);
+    const has4 = Boolean(probe.asn_v4), has6 = Boolean(probe.asn_v6);
+    const matchesFamily = !family || (family === "4" ? has4 : family === "6" ? has6 : has4 && has6);
     const matchesQuery = !query ||
       String(probe.id).includes(query) ||
       String(probe.asn_v4 || "").toLowerCase().includes(query) ||
-      String(probe.asn_v6 || "").toLowerCase().includes(query);
-    return matchesCountry && matchesQuery;
+      String(probe.asn_v6 || "").toLowerCase().includes(query) ||
+      String(probe.firmware_version || "").toLowerCase().includes(query);
+    return matchesCountry && matchesStatus && matchesAnchor && matchesFamily && matchesQuery;
   });
   probePage = 0;
   renderProbePage();
+  updateProbeUrl();
 }
 
 function exportProbeCsv() {
@@ -144,6 +153,55 @@ function exportProbeCsv() {
   URL.revokeObjectURL(url);
 }
 
+function updateProbeUrl() {
+  const params = new URLSearchParams();
+  const fields = [["q", "probe-search"], ["country", "probe-country"], ["status", "probe-status"], ["anchor", "probe-anchor"], ["family", "probe-family"]];
+  for (const [key, id] of fields) {
+    const value = byId(id).value;
+    if (value) params.set(key, value);
+  }
+  const next = location.pathname + (params.size ? "?" + params.toString() : "") + "#probes";
+  history.replaceState(null, "", next);
+}
+
+function restoreProbeUrl() {
+  const params = new URLSearchParams(location.search);
+  const fields = [["q", "probe-search"], ["country", "probe-country"], ["status", "probe-status"], ["anchor", "probe-anchor"], ["family", "probe-family"]];
+  for (const [key, id] of fields) {
+    const value = params.get(key);
+    if (value !== null && byId(id)) byId(id).value = value;
+  }
+}
+
+function showProbeDetails(id) {
+  const probe = probeRecords.find((item) => String(item.id) === String(id));
+  if (!probe) return;
+  const rows = [
+    ["Probe ID", probe.id], ["Country", probe.country], ["Status code", probe.status],
+    ["Anchor", probe.is_anchor === true ? "Yes" : "No"], ["IPv4 ASN", probe.asn_v4 ? "AS" + probe.asn_v4 : null],
+    ["IPv6 ASN", probe.asn_v6 ? "AS" + probe.asn_v6 : null], ["Firmware", probe.firmware_version],
+    ["First connected", probe.first_connected], ["Last connected", probe.last_connected]
+  ];
+  byId("probe-detail-content").innerHTML = rows.map(([label, value]) =>
+    '<div class="probe-detail-row"><span>' + escapeHtml(label) + '</span><strong>' + escapeHtml(value ?? "Not supplied by source") + '</strong></div>'
+  ).join("") + '<p class="probe-detail-note">Coordinates are intentionally not displayed. The source provides obfuscated locations; ATLAS does not attempt to refine them.</p>' +
+  '<a class="probe-source-link" target="_blank" rel="noopener noreferrer" href="https://atlas.ripe.net/probes/' + encodeURIComponent(probe.id) + '/">OPEN SOURCE RECORD ↗</a>';
+  const dialog = byId("probe-detail");
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open", "");
+}
+
+function exportProbeJson() {
+  const blob = new Blob([JSON.stringify({schema_version:"1.0.0", exported_at:new Date().toISOString(), filters:{
+    query:byId("probe-search").value,country:byId("probe-country").value,status:byId("probe-status").value,
+    anchor:byId("probe-anchor").value,family:byId("probe-family").value
+  }, records:filteredProbeRecords}, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url; link.download = "atlas-public-probes.json";
+  document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+}
+
 function attachControls(snapshot) {
   byId("network-search").addEventListener("input", (event) => {
     const query = event.target.value.trim().toLowerCase();
@@ -158,8 +216,26 @@ function attachControls(snapshot) {
     option.textContent = item.code + " (" + numberFormat.format(item.probes) + ")";
     countrySelect.appendChild(option);
   }
-  byId("probe-search").addEventListener("input", applyProbeFilters);
-  countrySelect.addEventListener("change", applyProbeFilters);
+  restoreProbeUrl();
+  for (const id of ["probe-search", "probe-country", "probe-status", "probe-anchor", "probe-family"]) {
+    byId(id).addEventListener(id === "probe-search" ? "input" : "change", applyProbeFilters);
+  }
+  byId("probe-reset").addEventListener("click", () => {
+    for (const id of ["probe-search", "probe-country", "probe-status", "probe-anchor", "probe-family"]) byId(id).value = "";
+    applyProbeFilters();
+  });
+  byId("probe-share").addEventListener("click", async () => {
+    updateProbeUrl();
+    const url = location.href;
+    try { await navigator.clipboard.writeText(url); byId("probe-share").textContent = "LINK COPIED"; }
+    catch (_) { byId("probe-share").textContent = "COPY BLOCKED"; }
+  });
+  byId("probe-export-json").addEventListener("click", exportProbeJson);
+  byId("probe-rows").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-probe-id]");
+    if (button) showProbeDetails(button.dataset.probeId);
+  });
+  byId("probe-detail-close").addEventListener("click", () => byId("probe-detail").close ? byId("probe-detail").close() : byId("probe-detail").removeAttribute("open"));
   byId("probe-prev").addEventListener("click", () => { probePage -= 1; renderProbePage(); });
   byId("probe-next").addEventListener("click", () => { probePage += 1; renderProbePage(); });
   byId("probe-export").addEventListener("click", exportProbeCsv);
