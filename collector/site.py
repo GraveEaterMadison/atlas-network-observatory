@@ -27,6 +27,10 @@ def assemble_site(repository_root: Path, output_dir: Path) -> Path:
     published_data.mkdir(parents=True, exist_ok=True)
     shutil.copy2(snapshot, published_data / snapshot.name)
     shutil.copy2(history, published_data / history.name)
+    for name in ("summary.json", "probes.json"):
+        source = data / name
+        if source.is_file():
+            shutil.copy2(source, published_data / name)
     for name in DATA_DIRECTORIES:
         source = data / name
         if source.is_dir():

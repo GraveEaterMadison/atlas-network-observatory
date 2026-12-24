@@ -15,6 +15,8 @@ class SiteAssemblyTests(unittest.TestCase):
             (root / "data").mkdir()
             (root / "data" / "observatory.json").write_text("{}")
             (root / "data" / "history.json").write_text("[]")
+            (root / "data" / "summary.json").write_text("{}")
+            (root / "data" / "probes.json").write_text("{}")
             for name, filename in [
                 ("snapshots", "snapshot.json.gz"),
                 ("deltas", "2026-12-25T00-00-00Z-delta.json"),
@@ -30,6 +32,8 @@ class SiteAssemblyTests(unittest.TestCase):
             self.assertEqual((output / "index.html").read_text(), "site")
             self.assertEqual((output / "data" / "observatory.json").read_text(), "{}")
             self.assertEqual((output / "data" / "history.json").read_text(), "[]")
+            self.assertEqual((output / "data" / "summary.json").read_text(), "{}")
+            self.assertEqual((output / "data" / "probes.json").read_text(), "{}")
             for name, filename in [
                 ("snapshots", "snapshot.json.gz"),
                 ("deltas", "2026-12-25T00-00-00Z-delta.json"),

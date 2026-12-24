@@ -30,7 +30,6 @@ async function loadJson(path) {
 function validateShape(snapshot) {
   if (!snapshot || typeof snapshot !== "object" ||
       snapshot.schema_version !== "1.0.0" ||
-      !Array.isArray(snapshot.probes) || !snapshot.probes.length ||
       !Array.isArray(snapshot.asns) || !snapshot.summary ||
       !Array.isArray(snapshot.summary.countries)) {
     throw new Error("Unsupported or malformed observation schema.");
@@ -44,8 +43,8 @@ function validateShape(snapshot) {
       throw new Error("Snapshot summary contains an invalid " + key + ".");
     }
   }
-  if (summary.probe_count !== snapshot.probes.length) {
-    throw new Error("Probe total does not match the published records.");
+  if (!Number.isSafeInteger(summary.probe_count) || summary.probe_count < 1) {
+    throw new Error("Summary probe total is missing or invalid.");
   }
   const quality = snapshot.quality || {};
   const legacyQuality = quality.pagination_complete === undefined &&
@@ -95,6 +94,8 @@ function renderNetworks(records) {
 let probeRecords = [];
 let filteredProbeRecords = [];
 let probePage = 0;
+let probeLoadPromise = null;
+let currentSnapshotHash = null;
 
 function renderProbePage() {
   const totalPages = Math.max(1, Math.ceil(filteredProbeRecords.length / PAGE_SIZE));
@@ -206,6 +207,47 @@ function exportProbeJson() {
   document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
 }
 
+async function loadProbeRecords() {
+  if (probeLoadPromise) return probeLoadPromise;
+  probeLoadPromise = (async () => {
+    byId("probe-count").textContent = "LOADING PUBLIC PROBE RECORDS";
+    try {
+      const payload = await loadJson("data/probes.json");
+      if (payload.schema_version !== "1.0.0" ||
+          payload.snapshot_sha256 !== currentSnapshotHash ||
+          !Array.isArray(payload.probes)) {
+        throw new Error("Probe file does not match the published summary snapshot.");
+      }
+      probeRecords = payload.probes;
+      filteredProbeRecords = probeRecords;
+      applyProbeFilters();
+    } catch (error) {
+      byId("probe-count").textContent = "PROBE DATA UNAVAILABLE";
+      byId("probe-rows").innerHTML = '<tr><td colspan="7" class="loading">' +
+        escapeHtml(error.message) + '</td></tr>';
+      byId("probe-export").disabled = true;
+      byId("probe-export-json").disabled = true;
+    }
+  })();
+  return probeLoadPromise;
+}
+
+function observeProbeSection() {
+  const section = byId("probes");
+  if (!section) return;
+  if (typeof IntersectionObserver === "undefined") {
+    loadProbeRecords();
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      observer.disconnect();
+      loadProbeRecords();
+    }
+  }, { rootMargin: "350px 0px" });
+  observer.observe(section);
+}
+
 function attachControls(snapshot) {
   byId("network-search").addEventListener("input", (event) => {
     const query = event.target.value.trim().toLowerCase();
@@ -278,10 +320,11 @@ async function boot() {
   const status = byId("snapshot-status");
   try {
     const [snapshot, history] = await Promise.all([
-      loadJson("data/observatory.json"), loadJson("data/history.json")
+      loadJson("data/summary.json"), loadJson("data/history.json")
     ]);
     const legacyQuality = validateShape(snapshot);
     const summary = snapshot.summary;
+    currentSnapshotHash = snapshot.sha256;
     byId("probes").textContent = numberFormat.format(summary.probe_count);
     byId("countries").textContent = numberFormat.format(summary.country_count);
     byId("anchors").textContent = numberFormat.format(summary.anchor_count);
@@ -296,15 +339,17 @@ async function boot() {
       const match = (summary.asns || []).find((entry) => Number(entry.asn) === Number(item.asn));
       return { ...item, probes: match ? match.probes : 0 };
     }).sort((a, b) => Number(b.probes) - Number(a.probes));
-    probeRecords = Array.isArray(snapshot.probe_states) && snapshot.probe_states.length ? snapshot.probe_states : snapshot.probes;
-    filteredProbeRecords = probeRecords;
+    probeRecords = [];
+    filteredProbeRecords = [];
 
     renderCountries(summary);
     renderNetworks(networkRecords);
-    renderProbePage();
+    byId("probe-count").textContent = "SCROLL TO LOAD PUBLIC RECORDS";
+    byId("probe-rows").innerHTML = '<tr><td colspan="7" class="loading">Probe records load when this section is near the viewport.</td></tr>';
     renderHistory(history);
     renderProvenance(snapshot, legacyQuality);
     attachControls(snapshot);
+    observeProbeSection();
   } catch (error) {
     status.textContent = "UNAVAILABLE";
     byId("freshness").textContent = "NO USABLE SNAPSHOT";
