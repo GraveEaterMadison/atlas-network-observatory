@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T20:03:21+00:00",
+  "generated_at": "2026-12-24T23:09:14+00:00",
   "source": "https://atlas.ripe.net/api/v2/measurements/?is_public=true&hidden=false&status=2&type=ping",
   "catalogue": {
     "public_measurement_count": 500,
@@ -14,7 +14,7 @@
     },
     "limit": 500,
     "page_size": 500,
-    "total_count": 16122,
+    "total_count": 16593,
     "has_more": true,
     "is_partial": true
   },
@@ -51,7 +51,7 @@
       "stop_time": null,
       "interval_seconds": 3600,
       "probes_requested": -1,
-      "probes_scheduled": 18338,
+      "probes_scheduled": 18340,
       "is_oneoff": false,
       "target_asn": 20940,
       "tags": []
@@ -72,7 +72,7 @@
       "stop_time": null,
       "interval_seconds": 3600,
       "probes_requested": -1,
-      "probes_scheduled": 18338,
+      "probes_scheduled": 18340,
       "is_oneoff": false,
       "target_asn": 22822,
       "tags": []
@@ -93,30 +93,9 @@
       "stop_time": null,
       "interval_seconds": 3600,
       "probes_requested": -1,
-      "probes_scheduled": 18338,
+      "probes_scheduled": 18340,
       "is_oneoff": false,
       "target_asn": 286,
-      "tags": []
-    },
-    {
-      "measurement_id": 1726551,
-      "measurement_url": "https://atlas.ripe.net/measurements/1726551/",
-      "type": "ping",
-      "description": "RIS anchor pingable address at VIX rrc05",
-      "target": "84.205.85.1",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1408361494,
-      "stop_time": null,
-      "interval_seconds": 3600,
-      "probes_requested": -1,
-      "probes_scheduled": 18336,
-      "is_oneoff": false,
-      "target_asn": 12654,
       "tags": []
     },
     {
@@ -135,9 +114,30 @@
       "stop_time": null,
       "interval_seconds": 3600,
       "probes_requested": -1,
-      "probes_scheduled": 18336,
+      "probes_scheduled": 18338,
       "is_oneoff": false,
       "target_asn": null,
+      "tags": []
+    },
+    {
+      "measurement_id": 1726551,
+      "measurement_url": "https://atlas.ripe.net/measurements/1726551/",
+      "type": "ping",
+      "description": "RIS anchor pingable address at VIX rrc05",
+      "target": "84.205.85.1",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1408361494,
+      "stop_time": null,
+      "interval_seconds": 3600,
+      "probes_requested": -1,
+      "probes_scheduled": 18338,
+      "is_oneoff": false,
+      "target_asn": 12654,
       "tags": []
     },
     {
@@ -156,9 +156,30 @@
       "stop_time": null,
       "interval_seconds": 3600,
       "probes_requested": -1,
-      "probes_scheduled": 18336,
+      "probes_scheduled": 18338,
       "is_oneoff": false,
       "target_asn": 15133,
+      "tags": []
+    },
+    {
+      "measurement_id": 2240465,
+      "measurement_url": "https://atlas.ripe.net/measurements/2240465/",
+      "type": "ping",
+      "description": "Ping measurement to download.windowsupdate.com",
+      "target": "download.windowsupdate.com",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1438663563,
+      "stop_time": null,
+      "interval_seconds": 3600,
+      "probes_requested": -1,
+      "probes_scheduled": 18338,
+      "is_oneoff": false,
+      "target_asn": 8218,
       "tags": []
     },
     {
@@ -177,7 +198,7 @@
       "stop_time": null,
       "interval_seconds": 21600,
       "probes_requested": -1,
-      "probes_scheduled": 18336,
+      "probes_scheduled": 18338,
       "is_oneoff": false,
       "target_asn": 15562,
       "tags": []
@@ -198,7 +219,7 @@
       "stop_time": null,
       "interval_seconds": 21600,
       "probes_requested": -1,
-      "probes_scheduled": 18335,
+      "probes_scheduled": 18337,
       "is_oneoff": false,
       "target_asn": 15562,
       "tags": []
@@ -219,7 +240,7 @@
       "stop_time": null,
       "interval_seconds": 21600,
       "probes_requested": -1,
-      "probes_scheduled": 18335,
+      "probes_scheduled": 18337,
       "is_oneoff": false,
       "target_asn": 43821,
       "tags": []
@@ -240,7 +261,7 @@
       "stop_time": null,
       "interval_seconds": 21600,
       "probes_requested": -1,
-      "probes_scheduled": 18335,
+      "probes_scheduled": 18337,
       "is_oneoff": false,
       "target_asn": 43821,
       "tags": []
@@ -261,30 +282,9 @@
       "stop_time": null,
       "interval_seconds": 21600,
       "probes_requested": -1,
-      "probes_scheduled": 18335,
+      "probes_scheduled": 18337,
       "is_oneoff": false,
       "target_asn": 14907,
-      "tags": []
-    },
-    {
-      "measurement_id": 2240465,
-      "measurement_url": "https://atlas.ripe.net/measurements/2240465/",
-      "type": "ping",
-      "description": "Ping measurement to download.windowsupdate.com",
-      "target": "download.windowsupdate.com",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1438663563,
-      "stop_time": null,
-      "interval_seconds": 3600,
-      "probes_requested": -1,
-      "probes_scheduled": 18333,
-      "is_oneoff": false,
-      "target_asn": 8218,
       "tags": []
     },
     {
@@ -303,7 +303,7 @@
       "stop_time": null,
       "interval_seconds": 3600,
       "probes_requested": -1,
-      "probes_scheduled": 18328,
+      "probes_scheduled": 18330,
       "is_oneoff": false,
       "target_asn": null,
       "tags": [
@@ -326,7 +326,7 @@
       "stop_time": null,
       "interval_seconds": 3600,
       "probes_requested": -1,
-      "probes_scheduled": 18328,
+      "probes_scheduled": 18330,
       "is_oneoff": false,
       "target_asn": null,
       "tags": [
@@ -349,7 +349,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 18312,
+      "probes_scheduled": 18317,
       "is_oneoff": false,
       "target_asn": 14907,
       "tags": [
@@ -372,7 +372,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 18312,
+      "probes_scheduled": 18317,
       "is_oneoff": false,
       "target_asn": 15169,
       "tags": [
@@ -395,7 +395,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 18312,
+      "probes_scheduled": 18317,
       "is_oneoff": false,
       "target_asn": 32934,
       "tags": [
@@ -418,7 +418,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 18278,
+      "probes_scheduled": 18280,
       "is_oneoff": false,
       "target_asn": 13335,
       "tags": [
@@ -441,7 +441,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 18278,
+      "probes_scheduled": 18280,
       "is_oneoff": false,
       "target_asn": 8075,
       "tags": [
@@ -464,101 +464,9 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 18278,
+      "probes_scheduled": 18280,
       "is_oneoff": false,
       "target_asn": 15169,
-      "tags": [
-        "system-well-known-target"
-      ]
-    },
-    {
-      "measurement_id": 177401244,
-      "measurement_url": "https://atlas.ripe.net/measurements/177401244/",
-      "type": "ping",
-      "description": "well-known ping v4 fastly.com",
-      "target": "fastly.com",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1780651321,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": -1,
-      "probes_scheduled": 18278,
-      "is_oneoff": false,
-      "target_asn": 54113,
-      "tags": [
-        "system-well-known-target"
-      ]
-    },
-    {
-      "measurement_id": 177401165,
-      "measurement_url": "https://atlas.ripe.net/measurements/177401165/",
-      "type": "ping",
-      "description": "well-known ping v4 d1.awsstatic.com",
-      "target": "d1.awsstatic.com",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1780651306,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": -1,
-      "probes_scheduled": 18278,
-      "is_oneoff": false,
-      "target_asn": 16509,
-      "tags": [
-        "system-well-known-target"
-      ]
-    },
-    {
-      "measurement_id": 177401210,
-      "measurement_url": "https://atlas.ripe.net/measurements/177401210/",
-      "type": "ping",
-      "description": "well-known ping v4 akamai.com",
-      "target": "akamai.com",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1780651314,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": -1,
-      "probes_scheduled": 18278,
-      "is_oneoff": false,
-      "target_asn": 20940,
-      "tags": [
-        "system-well-known-target"
-      ]
-    },
-    {
-      "measurement_id": 177421183,
-      "measurement_url": "https://atlas.ripe.net/measurements/177421183/",
-      "type": "ping",
-      "description": "well-known ping v4 x.com",
-      "target": "x.com",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1780656993,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": -1,
-      "probes_scheduled": 18277,
-      "is_oneoff": false,
-      "target_asn": 13335,
       "tags": [
         "system-well-known-target"
       ]
@@ -579,9 +487,32 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 18275,
+      "probes_scheduled": 18280,
       "is_oneoff": false,
       "target_asn": 40027,
+      "tags": [
+        "system-well-known-target"
+      ]
+    },
+    {
+      "measurement_id": 177401244,
+      "measurement_url": "https://atlas.ripe.net/measurements/177401244/",
+      "type": "ping",
+      "description": "well-known ping v4 fastly.com",
+      "target": "fastly.com",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1780651321,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": -1,
+      "probes_scheduled": 18280,
+      "is_oneoff": false,
+      "target_asn": 54113,
       "tags": [
         "system-well-known-target"
       ]
@@ -602,7 +533,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 18275,
+      "probes_scheduled": 18280,
       "is_oneoff": false,
       "target_asn": 32934,
       "tags": [
@@ -625,9 +556,78 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 18275,
+      "probes_scheduled": 18280,
       "is_oneoff": false,
       "target_asn": 54113,
+      "tags": [
+        "system-well-known-target"
+      ]
+    },
+    {
+      "measurement_id": 177401165,
+      "measurement_url": "https://atlas.ripe.net/measurements/177401165/",
+      "type": "ping",
+      "description": "well-known ping v4 d1.awsstatic.com",
+      "target": "d1.awsstatic.com",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1780651306,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": -1,
+      "probes_scheduled": 18280,
+      "is_oneoff": false,
+      "target_asn": 16509,
+      "tags": [
+        "system-well-known-target"
+      ]
+    },
+    {
+      "measurement_id": 177401210,
+      "measurement_url": "https://atlas.ripe.net/measurements/177401210/",
+      "type": "ping",
+      "description": "well-known ping v4 akamai.com",
+      "target": "akamai.com",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1780651314,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": -1,
+      "probes_scheduled": 18280,
+      "is_oneoff": false,
+      "target_asn": 20940,
+      "tags": [
+        "system-well-known-target"
+      ]
+    },
+    {
+      "measurement_id": 177421183,
+      "measurement_url": "https://atlas.ripe.net/measurements/177421183/",
+      "type": "ping",
+      "description": "well-known ping v4 x.com",
+      "target": "x.com",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1780656993,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": -1,
+      "probes_scheduled": 18279,
+      "is_oneoff": false,
+      "target_asn": 13335,
       "tags": [
         "system-well-known-target"
       ]
@@ -648,7 +648,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 18274,
+      "probes_scheduled": 18279,
       "is_oneoff": false,
       "target_asn": 8068,
       "tags": [
@@ -671,7 +671,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 18274,
+      "probes_scheduled": 18279,
       "is_oneoff": false,
       "target_asn": 36459,
       "tags": [
@@ -717,7 +717,7 @@
       "stop_time": null,
       "interval_seconds": 1440,
       "probes_requested": -1,
-      "probes_scheduled": 15711,
+      "probes_scheduled": 15712,
       "is_oneoff": false,
       "target_asn": null,
       "tags": [
@@ -740,7 +740,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 13255,
+      "probes_scheduled": 13259,
       "is_oneoff": false,
       "target_asn": 14907,
       "tags": [
@@ -763,7 +763,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 13254,
+      "probes_scheduled": 13258,
       "is_oneoff": false,
       "target_asn": 15169,
       "tags": [
@@ -786,7 +786,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 13254,
+      "probes_scheduled": 13258,
       "is_oneoff": false,
       "target_asn": 32934,
       "tags": [
@@ -809,7 +809,7 @@
       "stop_time": null,
       "interval_seconds": 28800,
       "probes_requested": -1,
-      "probes_scheduled": 11230,
+      "probes_scheduled": 11236,
       "is_oneoff": false,
       "target_asn": 24940,
       "tags": []
@@ -830,7 +830,7 @@
       "stop_time": null,
       "interval_seconds": 28800,
       "probes_requested": -1,
-      "probes_scheduled": 11228,
+      "probes_scheduled": 11232,
       "is_oneoff": false,
       "target_asn": 24940,
       "tags": []
@@ -851,7 +851,7 @@
       "stop_time": null,
       "interval_seconds": 28800,
       "probes_requested": -1,
-      "probes_scheduled": 11227,
+      "probes_scheduled": 11231,
       "is_oneoff": false,
       "target_asn": 24940,
       "tags": []
@@ -872,7 +872,7 @@
       "stop_time": null,
       "interval_seconds": 28800,
       "probes_requested": -1,
-      "probes_scheduled": 11223,
+      "probes_scheduled": 11227,
       "is_oneoff": false,
       "target_asn": 24940,
       "tags": []
@@ -893,7 +893,7 @@
       "stop_time": null,
       "interval_seconds": 28800,
       "probes_requested": -1,
-      "probes_scheduled": 11140,
+      "probes_scheduled": 11146,
       "is_oneoff": false,
       "target_asn": 24940,
       "tags": []
@@ -979,7 +979,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 10242,
+      "probes_scheduled": 10246,
       "is_oneoff": false,
       "target_asn": 54113,
       "tags": [
@@ -1002,32 +1002,9 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 10240,
+      "probes_scheduled": 10246,
       "is_oneoff": false,
       "target_asn": 16509,
-      "tags": [
-        "system-well-known-target"
-      ]
-    },
-    {
-      "measurement_id": 176517357,
-      "measurement_url": "https://atlas.ripe.net/measurements/176517357/",
-      "type": "ping",
-      "description": "well-known ping v6 instagram.com",
-      "target": "instagram.com",
-      "af": 6,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1780485742,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": -1,
-      "probes_scheduled": 10231,
-      "is_oneoff": false,
-      "target_asn": 32934,
       "tags": [
         "system-well-known-target"
       ]
@@ -1048,7 +1025,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 10230,
+      "probes_scheduled": 10236,
       "is_oneoff": false,
       "target_asn": 8075,
       "tags": [
@@ -1071,9 +1048,32 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 10230,
+      "probes_scheduled": 10236,
       "is_oneoff": false,
       "target_asn": 13335,
+      "tags": [
+        "system-well-known-target"
+      ]
+    },
+    {
+      "measurement_id": 176517357,
+      "measurement_url": "https://atlas.ripe.net/measurements/176517357/",
+      "type": "ping",
+      "description": "well-known ping v6 instagram.com",
+      "target": "instagram.com",
+      "af": 6,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1780485742,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": -1,
+      "probes_scheduled": 10235,
+      "is_oneoff": false,
+      "target_asn": 32934,
       "tags": [
         "system-well-known-target"
       ]
@@ -1094,7 +1094,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 10230,
+      "probes_scheduled": 10234,
       "is_oneoff": false,
       "target_asn": 15169,
       "tags": [
@@ -1117,7 +1117,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 10229,
+      "probes_scheduled": 10233,
       "is_oneoff": false,
       "target_asn": 8068,
       "tags": [
@@ -1140,7 +1140,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 10229,
+      "probes_scheduled": 10233,
       "is_oneoff": false,
       "target_asn": 20940,
       "tags": [
@@ -1163,7 +1163,7 @@
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": -1,
-      "probes_scheduled": 10228,
+      "probes_scheduled": 10232,
       "is_oneoff": false,
       "target_asn": 54113,
       "tags": [
@@ -1186,7 +1186,7 @@
       "stop_time": null,
       "interval_seconds": 3600,
       "probes_requested": -1,
-      "probes_scheduled": 9480,
+      "probes_scheduled": 9483,
       "is_oneoff": false,
       "target_asn": null,
       "tags": [
@@ -1209,7 +1209,7 @@
       "stop_time": null,
       "interval_seconds": 3600,
       "probes_requested": -1,
-      "probes_scheduled": 9478,
+      "probes_scheduled": 9480,
       "is_oneoff": false,
       "target_asn": null,
       "tags": [
@@ -1566,32 +1566,6 @@
       ]
     },
     {
-      "measurement_id": 15688938,
-      "measurement_url": "https://atlas.ripe.net/measurements/15688938/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-mhg-as21473.anchors.atlas.ripe.net",
-      "target": "de-mhg-as21473.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1534062893,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 19315,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 21473,
-      "tags": [
-        "anchoring",
-        "mesh",
-        "de-mhg-as21473",
-        "6385"
-      ]
-    },
-    {
       "measurement_id": 14395230,
       "measurement_url": "https://atlas.ripe.net/measurements/14395230/",
       "type": "ping",
@@ -1670,6 +1644,32 @@
       ]
     },
     {
+      "measurement_id": 14412698,
+      "measurement_url": "https://atlas.ripe.net/measurements/14412698/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ba-sjj-as8670.anchors.atlas.ripe.net",
+      "target": "ba-sjj-as8670.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1528965663,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 19111,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 8670,
+      "tags": [
+        "anchoring",
+        "mesh",
+        "ba-sjj-as8670",
+        "6366"
+      ]
+    },
+    {
       "measurement_id": 16631739,
       "measurement_url": "https://atlas.ripe.net/measurements/16631739/",
       "type": "ping",
@@ -1689,32 +1689,6 @@
       "is_oneoff": false,
       "target_asn": 55002,
       "tags": []
-    },
-    {
-      "measurement_id": 16423072,
-      "measurement_url": "https://atlas.ripe.net/measurements/16423072/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-muc-as5539.anchors.atlas.ripe.net",
-      "target": "de-muc-as5539.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1538488870,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 17881,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 5539,
-      "tags": [
-        "anchoring",
-        "mesh",
-        "de-muc-as5539",
-        "6396"
-      ]
     },
     {
       "measurement_id": 16519122,
@@ -2003,55 +1977,55 @@
       ]
     },
     {
-      "measurement_id": 10683789,
-      "measurement_url": "https://atlas.ripe.net/measurements/10683789/",
+      "measurement_id": 18279701,
+      "measurement_url": "https://atlas.ripe.net/measurements/18279701/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor it-mil-as42473.anchors.atlas.ripe.net",
-      "target": "it-mil-as42473.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor fr-max-as16347.anchors.atlas.ripe.net",
+      "target": "fr-max-as16347.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1514465410,
+      "start_time": 1545035631,
       "stop_time": null,
       "interval_seconds": 240,
-      "probes_requested": 15259,
+      "probes_requested": 15582,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 42473,
+      "target_asn": 16347,
       "tags": [
         "anchoring",
         "mesh",
-        "it-mil-as42473",
-        "6329"
+        "fr-max-as16347",
+        "6443"
       ]
     },
     {
-      "measurement_id": 10696140,
-      "measurement_url": "https://atlas.ripe.net/measurements/10696140/",
+      "measurement_id": 18399408,
+      "measurement_url": "https://atlas.ripe.net/measurements/18399408/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-rgm-as24940.anchors.atlas.ripe.net",
-      "target": "de-rgm-as24940.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ca-tor-as20473.anchors.atlas.ripe.net",
+      "target": "ca-tor-as20473.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1514893290,
+      "start_time": 1545321704,
       "stop_time": null,
       "interval_seconds": 240,
-      "probes_requested": 15109,
+      "probes_requested": 15443,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 24940,
+      "target_asn": 20473,
       "tags": [
         "anchoring",
         "mesh",
-        "de-rgm-as24940",
-        "6332"
+        "ca-tor-as20473",
+        "6456"
       ]
     },
     {
@@ -2078,6 +2052,58 @@
         "mesh",
         "de-ber-as6724",
         "6331"
+      ]
+    },
+    {
+      "measurement_id": 10275972,
+      "measurement_url": "https://atlas.ripe.net/measurements/10275972/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ch-zrh-as559.anchors.atlas.ripe.net",
+      "target": "ch-zrh-as559.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1511258202,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 15072,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 559,
+      "tags": [
+        "anchoring",
+        "mesh",
+        "ch-zrh-as559",
+        "6317"
+      ]
+    },
+    {
+      "measurement_id": 10548144,
+      "measurement_url": "https://atlas.ripe.net/measurements/10548144/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor at-vie-as48943.anchors.atlas.ripe.net",
+      "target": "at-vie-as48943.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1513447948,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 15034,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 48943,
+      "tags": [
+        "anchoring",
+        "mesh",
+        "at-vie-as48943",
+        "6325"
       ]
     },
     {
@@ -2393,6 +2419,32 @@
       ]
     },
     {
+      "measurement_id": 19649596,
+      "measurement_url": "https://atlas.ripe.net/measurements/19649596/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor au-syd-as20473.anchors.atlas.ripe.net",
+      "target": "au-syd-as20473.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1550507688,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 13852,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 20473,
+      "tags": [
+        "anchoring",
+        "mesh",
+        "au-syd-as20473",
+        "6503"
+      ]
+    },
+    {
       "measurement_id": 20403105,
       "measurement_url": "https://atlas.ripe.net/measurements/20403105/",
       "type": "ping",
@@ -2416,6 +2468,32 @@
         "mesh",
         "us-qas-as55002",
         "6524"
+      ]
+    },
+    {
+      "measurement_id": 20355360,
+      "measurement_url": "https://atlas.ripe.net/measurements/20355360/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ch-lau-as198385.anchors.atlas.ripe.net",
+      "target": "ch-lau-as198385.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1553100200,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 13199,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 198385,
+      "tags": [
+        "anchoring",
+        "mesh",
+        "ch-lau-as198385",
+        "6520"
       ]
     },
     {
@@ -2468,32 +2546,6 @@
         "mesh",
         "uk-gtm-as201971",
         "6552"
-      ]
-    },
-    {
-      "measurement_id": 21317877,
-      "measurement_url": "https://atlas.ripe.net/measurements/21317877/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor dk-kol-as39642.anchors.atlas.ripe.net",
-      "target": "dk-kol-as39642.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1557390022,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 10515,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 197288,
-      "tags": [
-        "anchoring",
-        "mesh",
-        "dk-kol-as39642",
-        "6545"
       ]
     },
     {
@@ -2598,6 +2650,58 @@
         "mesh",
         "cl-scl-as42473",
         "6553"
+      ]
+    },
+    {
+      "measurement_id": 21771943,
+      "measurement_url": "https://atlas.ripe.net/measurements/21771943/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor cl-scl-as27678.anchors.atlas.ripe.net",
+      "target": "cl-scl-as27678.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1559118934,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 10462,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 27678,
+      "tags": [
+        "anchoring",
+        "mesh",
+        "cl-scl-as27678",
+        "6554"
+      ]
+    },
+    {
+      "measurement_id": 20752017,
+      "measurement_url": "https://atlas.ripe.net/measurements/20752017/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ch-lau-as2613.anchors.atlas.ripe.net",
+      "target": "ch-lau-as2613.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1555367596,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 10455,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 2613,
+      "tags": [
+        "anchoring",
+        "mesh",
+        "ch-lau-as2613",
+        "6533"
       ]
     },
     {
@@ -2965,32 +3069,6 @@
       ]
     },
     {
-      "measurement_id": 21985153,
-      "measurement_url": "https://atlas.ripe.net/measurements/21985153/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-fra-as20473.anchors.atlas.ripe.net",
-      "target": "de-fra-as20473.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1560350690,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 9377,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 20473,
-      "tags": [
-        "anchoring",
-        "mesh",
-        "de-fra-as20473",
-        "6561"
-      ]
-    },
-    {
       "measurement_id": 23120155,
       "measurement_url": "https://atlas.ripe.net/measurements/23120155/",
       "type": "ping",
@@ -3355,32 +3433,6 @@
       ]
     },
     {
-      "measurement_id": 23793553,
-      "measurement_url": "https://atlas.ripe.net/measurements/23793553/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-lml-as16276.anchors.atlas.ripe.net",
-      "target": "de-lml-as16276.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1578616560,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 9142,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 16276,
-      "tags": [
-        "anchoring",
-        "mesh",
-        "de-lml-as16276",
-        "6715"
-      ]
-    },
-    {
       "measurement_id": 23211433,
       "measurement_url": "https://atlas.ripe.net/measurements/23211433/",
       "type": "ping",
@@ -3430,32 +3482,6 @@
         "mesh",
         "fr-vbn-as39180",
         "6717"
-      ]
-    },
-    {
-      "measurement_id": 23677189,
-      "measurement_url": "https://atlas.ripe.net/measurements/23677189/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-rgm-as24940-client.anchors.atlas.ripe.net",
-      "target": "de-rgm-as24940-client.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1576866994,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 9129,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 24940,
-      "tags": [
-        "anchoring",
-        "mesh",
-        "de-rgm-as24940-client",
-        "6693"
       ]
     },
     {
@@ -3537,6 +3563,32 @@
       ]
     },
     {
+      "measurement_id": 23606086,
+      "measurement_url": "https://atlas.ripe.net/measurements/23606086/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor at-wsl-as21013.anchors.atlas.ripe.net",
+      "target": "at-wsl-as21013.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1576125235,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 9113,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 21013,
+      "tags": [
+        "anchoring",
+        "mesh",
+        "at-wsl-as21013",
+        "6686"
+      ]
+    },
+    {
       "measurement_id": 23857334,
       "measurement_url": "https://atlas.ripe.net/measurements/23857334/",
       "type": "ping",
@@ -3585,58 +3637,6 @@
         "anchoring",
         "pl-wrs-as8308",
         "6731",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 23964313,
-      "measurement_url": "https://atlas.ripe.net/measurements/23964313/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor is-rey-as1850.anchors.atlas.ripe.net",
-      "target": "is-rey-as1850.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1581726859,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 7533,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "is-rey-as1850",
-        "6740",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 23964840,
-      "measurement_url": "https://atlas.ripe.net/measurements/23964840/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor gr-ath-as56457.anchors.atlas.ripe.net",
-      "target": "gr-ath-as56457.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1581755664,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 7490,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "gr-ath-as56457",
-        "6741",
         "mesh"
       ]
     },
@@ -3797,32 +3797,6 @@
       ]
     },
     {
-      "measurement_id": 24258685,
-      "measurement_url": "https://atlas.ripe.net/measurements/24258685/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor kz-kzo-as48503.anchors.atlas.ripe.net",
-      "target": "kz-kzo-as48503.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1584131687,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 6215,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "kz-kzo-as48503",
-        "6756",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 24669893,
       "measurement_url": "https://atlas.ripe.net/measurements/24669893/",
       "type": "ping",
@@ -3849,18 +3823,18 @@
       ]
     },
     {
-      "measurement_id": 24261754,
-      "measurement_url": "https://atlas.ripe.net/measurements/24261754/",
+      "measurement_id": 24258685,
+      "measurement_url": "https://atlas.ripe.net/measurements/24258685/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor kz-plx-as48503.anchors.atlas.ripe.net",
-      "target": "kz-plx-as48503.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor kz-kzo-as48503.anchors.atlas.ripe.net",
+      "target": "kz-kzo-as48503.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1584189195,
+      "start_time": 1584131687,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 6215,
@@ -3869,34 +3843,8 @@
       "target_asn": null,
       "tags": [
         "anchoring",
-        "kz-plx-as48503",
-        "6758",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 24484810,
-      "measurement_url": "https://atlas.ripe.net/measurements/24484810/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor it-mil-as5602-client.anchors.atlas.ripe.net",
-      "target": "it-mil-as5602-client.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1585621736,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 6207,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "it-mil-as5602-client",
-        "6763",
+        "kz-kzo-as48503",
+        "6756",
         "mesh"
       ]
     },
@@ -3949,32 +3897,6 @@
         "anchoring",
         "it-trn-as41364",
         "6767",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 24449413,
-      "measurement_url": "https://atlas.ripe.net/measurements/24449413/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-fwn-as553-client.anchors.atlas.ripe.net",
-      "target": "de-fwn-as553-client.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1585326896,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 6153,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "de-fwn-as553-client",
-        "6761",
         "mesh"
       ]
     },
@@ -4131,32 +4053,6 @@
         "anchoring",
         "cz-brq-as2852-client",
         "6788",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 25544144,
-      "measurement_url": "https://atlas.ripe.net/measurements/25544144/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-nue-as197540.anchors.atlas.ripe.net",
-      "target": "de-nue-as197540.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1590654921,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 6021,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "de-nue-as197540",
-        "6799",
         "mesh"
       ]
     },
@@ -4941,32 +4837,6 @@
       ]
     },
     {
-      "measurement_id": 29338212,
-      "measurement_url": "https://atlas.ripe.net/measurements/29338212/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor dk-hjb-as3292.anchors.atlas.ripe.net",
-      "target": "dk-hjb-as3292.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1616207579,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 4328,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "dk-hjb-as3292",
-        "6952",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 26055382,
       "measurement_url": "https://atlas.ripe.net/measurements/26055382/",
       "type": "ping",
@@ -5145,32 +5015,6 @@
         "anchoring",
         "se-sto-as197564",
         "6851",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 26720985,
-      "measurement_url": "https://atlas.ripe.net/measurements/26720985/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor gr-ath-as199399.anchors.atlas.ripe.net",
-      "target": "gr-ath-as199399.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1597667600,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 4256,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "gr-ath-as199399",
-        "6841",
         "mesh"
       ]
     },
@@ -5461,32 +5305,6 @@
       ]
     },
     {
-      "measurement_id": 27849462,
-      "measurement_url": "https://atlas.ripe.net/measurements/27849462/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ke-nbo-as37578.anchors.atlas.ripe.net",
-      "target": "ke-nbo-as37578.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1603766049,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 4095,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "ke-nbo-as37578",
-        "6882",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 27178289,
       "measurement_url": "https://atlas.ripe.net/measurements/27178289/",
       "type": "ping",
@@ -5535,6 +5353,32 @@
         "anchoring",
         "fr-bes-as2200-client",
         "6873",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 27225562,
+      "measurement_url": "https://atlas.ripe.net/measurements/27225562/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor be-zav-as212882.anchors.atlas.ripe.net",
+      "target": "be-zav-as212882.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1600763697,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 4071,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": null,
+      "tags": [
+        "anchoring",
+        "be-zav-as212882",
+        "6865",
         "mesh"
       ]
     },
@@ -5643,32 +5487,6 @@
       ]
     },
     {
-      "measurement_id": 28323245,
-      "measurement_url": "https://atlas.ripe.net/measurements/28323245/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nz-akl-as38064.anchors.atlas.ripe.net",
-      "target": "nz-akl-as38064.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1606998938,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 4012,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "nz-akl-as38064",
-        "6904",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 27910523,
       "measurement_url": "https://atlas.ripe.net/measurements/27910523/",
       "type": "ping",
@@ -5691,6 +5509,58 @@
         "anchoring",
         "ch-bsl-as15600",
         "6885",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 27977307,
+      "measurement_url": "https://atlas.ripe.net/measurements/27977307/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ca-tor-as62513.anchors.atlas.ripe.net",
+      "target": "ca-tor-as62513.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1604529301,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 3987,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": null,
+      "tags": [
+        "ca-tor-as62513",
+        "6888",
+        "mesh",
+        "anchoring"
+      ]
+    },
+    {
+      "measurement_id": 28095697,
+      "measurement_url": "https://atlas.ripe.net/measurements/28095697/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor br-bhz-as10417-client.anchors.atlas.ripe.net",
+      "target": "br-bhz-as10417-client.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1604946955,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 3973,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": null,
+      "tags": [
+        "anchoring",
+        "br-bhz-as10417-client",
+        "6891",
         "mesh"
       ]
     },
@@ -5769,32 +5639,6 @@
         "anchoring",
         "bg-sof-as8866",
         "6896",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 28275386,
-      "measurement_url": "https://atlas.ripe.net/measurements/28275386/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-muc-as48328.anchors.atlas.ripe.net",
-      "target": "de-muc-as48328.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1606300443,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 3941,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "de-muc-as48328",
-        "6900",
         "mesh"
       ]
     },
@@ -5903,32 +5747,6 @@
       ]
     },
     {
-      "measurement_id": 70466610,
-      "measurement_url": "https://atlas.ripe.net/measurements/70466610/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ro-buh-as52023.anchors.atlas.ripe.net",
-      "target": "ro-buh-as52023.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1714524116,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 2280,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 52023,
-      "tags": [
-        "anchoring",
-        "ro-buh-as52023",
-        "7351",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 30681541,
       "measurement_url": "https://atlas.ripe.net/measurements/30681541/",
       "type": "ping",
@@ -5951,6 +5769,32 @@
         "anchoring",
         "sa-ruh-as208520",
         "7009",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 70466610,
+      "measurement_url": "https://atlas.ripe.net/measurements/70466610/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ro-buh-as52023.anchors.atlas.ripe.net",
+      "target": "ro-buh-as52023.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1714524116,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 2280,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 52023,
+      "tags": [
+        "anchoring",
+        "ro-buh-as52023",
+        "7351",
         "mesh"
       ]
     },
@@ -6007,28 +5851,80 @@
       ]
     },
     {
-      "measurement_id": 30855071,
-      "measurement_url": "https://atlas.ripe.net/measurements/30855071/",
+      "measurement_id": 30523744,
+      "measurement_url": "https://atlas.ripe.net/measurements/30523744/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-kel-as13101.anchors.atlas.ripe.net",
-      "target": "de-kel-as13101.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor be-bru-as204059.anchors.atlas.ripe.net",
+      "target": "be-bru-as204059.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1623688471,
+      "start_time": 1622500530,
       "stop_time": null,
       "interval_seconds": 240,
-      "probes_requested": 2202,
+      "probes_requested": 2245,
       "probes_scheduled": 1099,
       "is_oneoff": false,
       "target_asn": null,
       "tags": [
         "anchoring",
-        "de-kel-as13101",
-        "7012",
+        "be-bru-as204059",
+        "7005",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 30673048,
+      "measurement_url": "https://atlas.ripe.net/measurements/30673048/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor at-vie-as30971.anchors.atlas.ripe.net",
+      "target": "at-vie-as30971.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1623062055,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 2224,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": null,
+      "tags": [
+        "anchoring",
+        "at-vie-as30971",
+        "7008",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 78821719,
+      "measurement_url": "https://atlas.ripe.net/measurements/78821719/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor cl-ccp-as64112.anchors.atlas.ripe.net",
+      "target": "cl-ccp-as64112.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1725646204,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 2218,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 64112,
+      "tags": [
+        "anchoring",
+        "cl-ccp-as64112",
+        "7367",
         "mesh"
       ]
     },
@@ -6081,6 +5977,32 @@
         "anchoring",
         "es-mad-as42612",
         "7017",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 79158833,
+      "measurement_url": "https://atlas.ripe.net/measurements/79158833/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor at-lei-as40980-client.anchors.atlas.ripe.net",
+      "target": "at-lei-as40980-client.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1726662567,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 2112,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 40980,
+      "tags": [
+        "anchoring",
+        "at-lei-as40980-client",
+        "7370",
         "mesh"
       ]
     },
@@ -6501,32 +6423,6 @@
       ]
     },
     {
-      "measurement_id": 80139100,
-      "measurement_url": "https://atlas.ripe.net/measurements/80139100/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor lu-ezt-as2602.anchors.atlas.ripe.net",
-      "target": "lu-ezt-as2602.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1728577772,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1950,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 2602,
-      "tags": [
-        "anchoring",
-        "lu-ezt-as2602",
-        "7399",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 80351632,
       "measurement_url": "https://atlas.ripe.net/measurements/80351632/",
       "type": "ping",
@@ -6761,32 +6657,6 @@
       ]
     },
     {
-      "measurement_id": 80831597,
-      "measurement_url": "https://atlas.ripe.net/measurements/80831597/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nl-hng-as49627.anchors.atlas.ripe.net",
-      "target": "nl-hng-as49627.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1730125958,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1871,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 49627,
-      "tags": [
-        "anchoring",
-        "nl-hng-as49627",
-        "7410",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 80863108,
       "measurement_url": "https://atlas.ripe.net/measurements/80863108/",
       "type": "ping",
@@ -6861,6 +6731,32 @@
         "anchoring",
         "sg-sin-as55569",
         "7102",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 34466562,
+      "measurement_url": "https://atlas.ripe.net/measurements/34466562/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ae-dxb-as15412-client.anchors.atlas.ripe.net",
+      "target": "ae-dxb-as15412-client.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1639506583,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1851,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": null,
+      "tags": [
+        "anchoring",
+        "ae-dxb-as15412-client",
+        "7047",
         "mesh"
       ]
     },
@@ -7177,6 +7073,32 @@
       ]
     },
     {
+      "measurement_id": 82157043,
+      "measurement_url": "https://atlas.ripe.net/measurements/82157043/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ca-tor-as11358.anchors.atlas.ripe.net",
+      "target": "ca-tor-as11358.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1731666804,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1773,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 11358,
+      "tags": [
+        "anchoring",
+        "ca-tor-as11358",
+        "7416",
+        "mesh"
+      ]
+    },
+    {
       "measurement_id": 82189855,
       "measurement_url": "https://atlas.ripe.net/measurements/82189855/",
       "type": "ping",
@@ -7277,6 +7199,32 @@
         "anchoring",
         "dk-blp-as39839",
         "7419",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 39282602,
+      "measurement_url": "https://atlas.ripe.net/measurements/39282602/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor au-syd-as3491.anchors.atlas.ripe.net",
+      "target": "au-syd-as3491.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1646850858,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1731,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": null,
+      "tags": [
+        "anchoring",
+        "au-syd-as3491",
+        "7078",
         "mesh"
       ]
     },
@@ -7489,58 +7437,6 @@
       ]
     },
     {
-      "measurement_id": 46900705,
-      "measurement_url": "https://atlas.ripe.net/measurements/46900705/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-hrd-as8879.anchors.atlas.ripe.net",
-      "target": "de-hrd-as8879.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1668249343,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1605,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "de-hrd-as8879",
-        "7151",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 46950157,
-      "measurement_url": "https://atlas.ripe.net/measurements/46950157/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-mun-as12437.anchors.atlas.ripe.net",
-      "target": "de-mun-as12437.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1668522936,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1601,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "de-mun-as12437",
-        "7152",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 47243976,
       "measurement_url": "https://atlas.ripe.net/measurements/47243976/",
       "type": "ping",
@@ -7563,6 +7459,32 @@
         "anchoring",
         "us-rcd-as53698-client",
         "7158",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 84092547,
+      "measurement_url": "https://atlas.ripe.net/measurements/84092547/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor au-bne-as4826.anchors.atlas.ripe.net",
+      "target": "au-bne-as4826.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1733524369,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1597,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 4826,
+      "tags": [
+        "anchoring",
+        "au-bne-as4826",
+        "7429",
         "mesh"
       ]
     },
@@ -7590,6 +7512,32 @@
         "anchoring",
         "mesh",
         "cl-scl-as52511"
+      ]
+    },
+    {
+      "measurement_id": 84190565,
+      "measurement_url": "https://atlas.ripe.net/measurements/84190565/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor au-ept-as4826.anchors.atlas.ripe.net",
+      "target": "au-ept-as4826.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1733617955,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1584,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 4826,
+      "tags": [
+        "anchoring",
+        "au-ept-as4826",
+        "7432",
+        "mesh"
       ]
     },
     {
@@ -7849,32 +7797,6 @@
         "anchoring",
         "de-fra-as210752",
         "7437",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 64763092,
-      "measurement_url": "https://atlas.ripe.net/measurements/64763092/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor mx-qro-as64112.anchors.atlas.ripe.net",
-      "target": "mx-qro-as64112.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1702398864,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1471,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 64112,
-      "tags": [
-        "anchoring",
-        "mx-qro-as64112",
-        "7298",
         "mesh"
       ]
     },
@@ -8165,32 +8087,6 @@
       ]
     },
     {
-      "measurement_id": 54360455,
-      "measurement_url": "https://atlas.ripe.net/measurements/54360455/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-grh-as54316.anchors.atlas.ripe.net",
-      "target": "us-grh-as54316.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1684873793,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1384,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "mesh",
-        "us-grh-as54316",
-        "7224",
-        "anchoring"
-      ]
-    },
-    {
       "measurement_id": 53945386,
       "measurement_url": "https://atlas.ripe.net/measurements/53945386/",
       "type": "ping",
@@ -8217,29 +8113,29 @@
       ]
     },
     {
-      "measurement_id": 54419538,
-      "measurement_url": "https://atlas.ripe.net/measurements/54419538/",
+      "measurement_id": 54360455,
+      "measurement_url": "https://atlas.ripe.net/measurements/54360455/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor lu-bet-as49703.anchors.atlas.ripe.net",
-      "target": "lu-bet-as49703.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-grh-as54316.anchors.atlas.ripe.net",
+      "target": "us-grh-as54316.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1685025303,
+      "start_time": 1684873793,
       "stop_time": null,
       "interval_seconds": 240,
-      "probes_requested": 1383,
+      "probes_requested": 1384,
       "probes_scheduled": 1099,
       "is_oneoff": false,
       "target_asn": null,
       "tags": [
-        "7226",
         "mesh",
-        "anchoring",
-        "lu-bet-as49703"
+        "us-grh-as54316",
+        "7224",
+        "anchoring"
       ]
     },
     {
@@ -8373,32 +8269,6 @@
       ]
     },
     {
-      "measurement_id": 53557831,
-      "measurement_url": "https://atlas.ripe.net/measurements/53557831/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nl-ede-as200995.anchors.atlas.ripe.net",
-      "target": "nl-ede-as200995.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1683866027,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1372,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "nl-ede-as200995",
-        "7220",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 54618408,
       "measurement_url": "https://atlas.ripe.net/measurements/54618408/",
       "type": "ping",
@@ -8422,6 +8292,32 @@
         "7231",
         "mesh",
         "anchoring"
+      ]
+    },
+    {
+      "measurement_id": 53557831,
+      "measurement_url": "https://atlas.ripe.net/measurements/53557831/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nl-ede-as200995.anchors.atlas.ripe.net",
+      "target": "nl-ede-as200995.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1683866027,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1372,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": null,
+      "tags": [
+        "anchoring",
+        "nl-ede-as200995",
+        "7220",
+        "mesh"
       ]
     },
     {
@@ -8893,6 +8789,32 @@
       ]
     },
     {
+      "measurement_id": 70058639,
+      "measurement_url": "https://atlas.ripe.net/measurements/70058639/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ch-yvr-as6730-client.anchors.atlas.ripe.net",
+      "target": "ch-yvr-as6730-client.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1713443591,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1303,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 6730,
+      "tags": [
+        "ch-yvr-as6730-client",
+        "7344",
+        "mesh",
+        "anchoring"
+      ]
+    },
+    {
       "measurement_id": 66193044,
       "measurement_url": "https://atlas.ripe.net/measurements/66193044/",
       "type": "ping",
@@ -8915,32 +8837,6 @@
         "anchoring",
         "us-kck-as393577",
         "7306",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 86008884,
-      "measurement_url": "https://atlas.ripe.net/measurements/86008884/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nl-haa-as59795.anchors.atlas.ripe.net",
-      "target": "nl-haa-as59795.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1736526809,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1297,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 59795,
-      "tags": [
-        "anchoring",
-        "nl-haa-as59795",
-        "7456",
         "mesh"
       ]
     },
@@ -8994,6 +8890,32 @@
         "uy-mvd-as28000",
         "7460",
         "mesh"
+      ]
+    },
+    {
+      "measurement_id": 66410849,
+      "measurement_url": "https://atlas.ripe.net/measurements/66410849/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor cl-scl-as20015-client.anchors.atlas.ripe.net",
+      "target": "cl-scl-as20015-client.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1705948385,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1289,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 20015,
+      "tags": [
+        "7308",
+        "mesh",
+        "anchoring",
+        "cl-scl-as20015-client"
       ]
     },
     {
@@ -9097,6 +9019,32 @@
         "anchoring",
         "np-ktm-as17501",
         "7475",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 86886425,
+      "measurement_url": "https://atlas.ripe.net/measurements/86886425/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor at-vie-as1120.anchors.atlas.ripe.net",
+      "target": "at-vie-as1120.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1739363594,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1249,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 1120,
+      "tags": [
+        "anchoring",
+        "at-vie-as1120",
+        "7476",
         "mesh"
       ]
     },
@@ -9231,32 +9179,6 @@
       ]
     },
     {
-      "measurement_id": 88535118,
-      "measurement_url": "https://atlas.ripe.net/measurements/88535118/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor jp-tyo-as2497.anchors.atlas.ripe.net",
-      "target": "jp-tyo-as2497.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1740917457,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1231,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 2497,
-      "tags": [
-        "anchoring",
-        "jp-tyo-as2497",
-        "6425",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 88756610,
       "measurement_url": "https://atlas.ripe.net/measurements/88756610/",
       "type": "ping",
@@ -9309,32 +9231,6 @@
       ]
     },
     {
-      "measurement_id": 88756305,
-      "measurement_url": "https://atlas.ripe.net/measurements/88756305/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-fra-as3320.anchors.atlas.ripe.net",
-      "target": "de-fra-as3320.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1741003815,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1223,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 3320,
-      "tags": [
-        "anchoring",
-        "de-fra-as3320",
-        "6724",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 88756343,
       "measurement_url": "https://atlas.ripe.net/measurements/88756343/",
       "type": "ping",
@@ -9361,28 +9257,28 @@
       ]
     },
     {
-      "measurement_id": 88756443,
-      "measurement_url": "https://atlas.ripe.net/measurements/88756443/",
+      "measurement_id": 88756305,
+      "measurement_url": "https://atlas.ripe.net/measurements/88756305/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor kz-ala-as48503.anchors.atlas.ripe.net",
-      "target": "kz-ala-as48503.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-fra-as3320.anchors.atlas.ripe.net",
+      "target": "de-fra-as3320.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1741003844,
+      "start_time": 1741003815,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 1223,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 48503,
+      "target_asn": 3320,
       "tags": [
         "anchoring",
-        "kz-ala-as48503",
-        "6730",
+        "de-fra-as3320",
+        "6724",
         "mesh"
       ]
     },
@@ -9410,32 +9306,6 @@
         "de-lej-as35065",
         "6447",
         "mesh"
-      ]
-    },
-    {
-      "measurement_id": 53163835,
-      "measurement_url": "https://atlas.ripe.net/measurements/53163835/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor mk-gvl-as211450.anchors.atlas.ripe.net",
-      "target": "mk-gvl-as211450.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1683254265,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1219,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": null,
-      "tags": [
-        "anchoring",
-        "mk-gvl-as211450",
-        "mesh",
-        "7212"
       ]
     },
     {
@@ -9487,6 +9357,32 @@
         "anchoring",
         "us-uyk-as57695",
         "6927",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 88970004,
+      "measurement_url": "https://atlas.ripe.net/measurements/88970004/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ca-tor-as239.anchors.atlas.ripe.net",
+      "target": "ca-tor-as239.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1741084375,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1215,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 239,
+      "tags": [
+        "anchoring",
+        "ca-tor-as239",
+        "6924",
         "mesh"
       ]
     },
@@ -9569,32 +9465,6 @@
       ]
     },
     {
-      "measurement_id": 132523149,
-      "measurement_url": "https://atlas.ripe.net/measurements/132523149/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ng-kan-as328585.anchors.atlas.ripe.net",
-      "target": "ng-kan-as328585.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1760545893,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1204,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 328585,
-      "tags": [
-        "anchoring",
-        "ng-kan-as328585",
-        "7629",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 89460888,
       "measurement_url": "https://atlas.ripe.net/measurements/89460888/",
       "type": "ping",
@@ -9643,32 +9513,6 @@
         "anchoring",
         "de-fra-as214138",
         "7491",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 91246088,
-      "measurement_url": "https://atlas.ripe.net/measurements/91246088/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nl-rtm-as49544.anchors.atlas.ripe.net",
-      "target": "nl-rtm-as49544.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1741905276,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1189,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 49544,
-      "tags": [
-        "anchoring",
-        "nl-rtm-as49544",
-        "7490",
         "mesh"
       ]
     },
@@ -9777,32 +9621,6 @@
       ]
     },
     {
-      "measurement_id": 128236778,
-      "measurement_url": "https://atlas.ripe.net/measurements/128236778/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nl-ams-as61029.anchors.atlas.ripe.net",
-      "target": "nl-ams-as61029.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1757688870,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1183,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 61029,
-      "tags": [
-        "anchoring",
-        "nl-ams-as61029",
-        "7600",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 128236761,
       "measurement_url": "https://atlas.ripe.net/measurements/128236761/",
       "type": "ping",
@@ -9825,6 +9643,32 @@
         "anchoring",
         "ca-mtr-as60900",
         "7599",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 128236778,
+      "measurement_url": "https://atlas.ripe.net/measurements/128236778/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nl-ams-as61029.anchors.atlas.ripe.net",
+      "target": "nl-ams-as61029.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1757688870,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1183,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 61029,
+      "tags": [
+        "anchoring",
+        "nl-ams-as61029",
+        "7600",
         "mesh"
       ]
     },
@@ -9881,32 +9725,6 @@
       ]
     },
     {
-      "measurement_id": 91223125,
-      "measurement_url": "https://atlas.ripe.net/measurements/91223125/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor hk-kco-as138997.anchors.atlas.ripe.net",
-      "target": "hk-kco-as138997.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1741890837,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1177,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 138997,
-      "tags": [
-        "anchoring",
-        "hk-kco-as138997",
-        "7488",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 135841920,
       "measurement_url": "https://atlas.ripe.net/measurements/135841920/",
       "type": "ping",
@@ -9929,6 +9747,32 @@
         "anchoring",
         "my-kul-as45839",
         "7640",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 94268743,
+      "measurement_url": "https://atlas.ripe.net/measurements/94268743/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor at-vie-as1764.anchors.atlas.ripe.net",
+      "target": "at-vie-as1764.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1743165198,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1173,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 1764,
+      "tags": [
+        "anchoring",
+        "at-vie-as1764",
+        "7502",
         "mesh"
       ]
     },
@@ -9959,6 +9803,32 @@
       ]
     },
     {
+      "measurement_id": 126933929,
+      "measurement_url": "https://atlas.ripe.net/measurements/126933929/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor fr-ysd-as34659.anchors.atlas.ripe.net",
+      "target": "fr-ysd-as34659.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1756914678,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1170,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 34659,
+      "tags": [
+        "anchoring",
+        "fr-ysd-as34659",
+        "7598",
+        "mesh"
+      ]
+    },
+    {
       "measurement_id": 130143519,
       "measurement_url": "https://atlas.ripe.net/measurements/130143519/",
       "type": "ping",
@@ -9985,6 +9855,32 @@
       ]
     },
     {
+      "measurement_id": 94342428,
+      "measurement_url": "https://atlas.ripe.net/measurements/94342428/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ar-bue-as4270.anchors.atlas.ripe.net",
+      "target": "ar-bue-as4270.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1743193980,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1169,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 4270,
+      "tags": [
+        "anchoring",
+        "ar-bue-as4270",
+        "7505",
+        "mesh"
+      ]
+    },
+    {
       "measurement_id": 95145503,
       "measurement_url": "https://atlas.ripe.net/measurements/95145503/",
       "type": "ping",
@@ -10007,32 +9903,6 @@
         "anchoring",
         "sg-sin-as14907",
         "7509",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 94865983,
-      "measurement_url": "https://atlas.ripe.net/measurements/94865983/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor fr-sxb-as61136.anchors.atlas.ripe.net",
-      "target": "fr-sxb-as61136.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1743424316,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1164,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 61136,
-      "tags": [
-        "anchoring",
-        "fr-sxb-as61136",
-        "7507",
         "mesh"
       ]
     },
@@ -10271,6 +10141,58 @@
       ]
     },
     {
+      "measurement_id": 100423378,
+      "measurement_url": "https://atlas.ripe.net/measurements/100423378/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor cr-scz-as263762.anchors.atlas.ripe.net",
+      "target": "cr-scz-as263762.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1745937198,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1139,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 263762,
+      "tags": [
+        "anchoring",
+        "cr-scz-as263762",
+        "7525",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 130863916,
+      "measurement_url": "https://atlas.ripe.net/measurements/130863916/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor at-wsl-as21013.anchors.atlas.ripe.net",
+      "target": "at-wsl-as21013.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1759501988,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1138,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 21013,
+      "tags": [
+        "anchoring",
+        "at-wsl-as21013",
+        "7619",
+        "mesh"
+      ]
+    },
+    {
       "measurement_id": 100555020,
       "measurement_url": "https://atlas.ripe.net/measurements/100555020/",
       "type": "ping",
@@ -10479,6 +10401,32 @@
       ]
     },
     {
+      "measurement_id": 104416654,
+      "measurement_url": "https://atlas.ripe.net/measurements/104416654/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor bg-sof-as45839.anchors.atlas.ripe.net",
+      "target": "bg-sof-as45839.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1747651027,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1123,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 45839,
+      "tags": [
+        "anchoring",
+        "bg-sof-as45839",
+        "7537",
+        "mesh"
+      ]
+    },
+    {
       "measurement_id": 109366776,
       "measurement_url": "https://atlas.ripe.net/measurements/109366776/",
       "type": "ping",
@@ -10501,6 +10449,32 @@
         "jp-osa-as45679",
         "anchoring",
         "7560",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 95133212,
+      "measurement_url": "https://atlas.ripe.net/measurements/95133212/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor br-qoc-as14907.anchors.atlas.ripe.net",
+      "target": "br-qoc-as14907.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1743517976,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1119,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 14907,
+      "tags": [
+        "anchoring",
+        "br-qoc-as14907",
+        "7508",
         "mesh"
       ]
     },
@@ -10713,6 +10687,32 @@
       ]
     },
     {
+      "measurement_id": 125059391,
+      "measurement_url": "https://atlas.ripe.net/measurements/125059391/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor be-dgb-as8368.anchors.atlas.ripe.net",
+      "target": "be-dgb-as8368.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1755870287,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1100,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 8368,
+      "tags": [
+        "anchoring",
+        "be-dgb-as8368",
+        "7590",
+        "mesh"
+      ]
+    },
+    {
       "measurement_id": 133245252,
       "measurement_url": "https://atlas.ripe.net/measurements/133245252/",
       "type": "ping",
@@ -10921,6 +10921,84 @@
       ]
     },
     {
+      "measurement_id": 135906941,
+      "measurement_url": "https://atlas.ripe.net/measurements/135906941/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ca-mtr-as40470.anchors.atlas.ripe.net",
+      "target": "ca-mtr-as40470.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1762367456,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1077,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 40470,
+      "tags": [
+        "anchoring",
+        "ca-mtr-as40470",
+        "7641",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 112502568,
+      "measurement_url": "https://atlas.ripe.net/measurements/112502568/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ca-str-as401167.anchors.atlas.ripe.net",
+      "target": "ca-str-as401167.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1750962862,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1076,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 401167,
+      "tags": [
+        "anchoring",
+        "ca-str-as401167",
+        "7572",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 112718717,
+      "measurement_url": "https://atlas.ripe.net/measurements/112718717/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ar-bue-as52376.anchors.atlas.ripe.net",
+      "target": "ar-bue-as52376.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1751034830,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 1070,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 52376,
+      "tags": [
+        "anchoring",
+        "ar-bue-as52376",
+        "7578",
+        "mesh"
+      ]
+    },
+    {
       "measurement_id": 115822223,
       "measurement_url": "https://atlas.ripe.net/measurements/115822223/",
       "type": "ping",
@@ -11025,32 +11103,6 @@
       ]
     },
     {
-      "measurement_id": 112415454,
-      "measurement_url": "https://atlas.ripe.net/measurements/112415454/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor md-kiv-as60602.anchors.atlas.ripe.net",
-      "target": "md-kiv-as60602.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1750941389,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1048,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 60602,
-      "tags": [
-        "anchoring",
-        "md-kiv-as60602",
-        "7569",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 139851429,
       "measurement_url": "https://atlas.ripe.net/measurements/139851429/",
       "type": "ping",
@@ -11073,32 +11125,6 @@
         "anchoring",
         "sv-sal-as12127",
         "7650",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 140926183,
-      "measurement_url": "https://atlas.ripe.net/measurements/140926183/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-fra-as20292.anchors.atlas.ripe.net",
-      "target": "de-fra-as20292.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1764239888,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1028,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 20292,
-      "tags": [
-        "anchoring",
-        "de-fra-as20292",
-        "7654",
         "mesh"
       ]
     },
@@ -11155,32 +11181,6 @@
       ]
     },
     {
-      "measurement_id": 142801323,
-      "measurement_url": "https://atlas.ripe.net/measurements/142801323/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor jp-tyo-as141682-client.anchors.atlas.ripe.net",
-      "target": "jp-tyo-as141682-client.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1765218790,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 1016,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 141682,
-      "tags": [
-        "anchoring",
-        "jp-tyo-as141682-client",
-        "7663",
-        "mesh"
-      ]
-    },
-    {
       "measurement_id": 142788605,
       "measurement_url": "https://atlas.ripe.net/measurements/142788605/",
       "type": "ping",
@@ -11207,28 +11207,28 @@
       ]
     },
     {
-      "measurement_id": 142953105,
-      "measurement_url": "https://atlas.ripe.net/measurements/142953105/",
+      "measurement_id": 142801323,
+      "measurement_url": "https://atlas.ripe.net/measurements/142801323/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor lb-bey-as399728.anchors.atlas.ripe.net",
-      "target": "lb-bey-as399728.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor jp-tyo-as141682-client.anchors.atlas.ripe.net",
+      "target": "jp-tyo-as141682-client.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1765305575,
+      "start_time": 1765218790,
       "stop_time": null,
       "interval_seconds": 240,
-      "probes_requested": 1013,
+      "probes_requested": 1016,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 399728,
+      "target_asn": 141682,
       "tags": [
         "anchoring",
-        "lb-bey-as399728",
-        "7665",
+        "jp-tyo-as141682-client",
+        "7663",
         "mesh"
       ]
     },
@@ -11415,6 +11415,32 @@
       ]
     },
     {
+      "measurement_id": 146212856,
+      "measurement_url": "https://atlas.ripe.net/measurements/146212856/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ca-mis-as32018.anchors.atlas.ripe.net",
+      "target": "ca-mis-as32018.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1767105062,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 977,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 32018,
+      "tags": [
+        "anchoring",
+        "ca-mis-as32018",
+        "7682",
+        "mesh"
+      ]
+    },
+    {
       "measurement_id": 97375280,
       "measurement_url": "https://atlas.ripe.net/measurements/97375280/",
       "type": "ping",
@@ -11437,58 +11463,6 @@
         "anchoring",
         "us-lax-as2914-client",
         "7517",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 192385276,
-      "measurement_url": "https://atlas.ripe.net/measurements/192385276/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ch-zlm-as51907.anchors.atlas.ripe.net",
-      "target": "ch-zlm-as51907.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1784637076,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 51907,
-      "tags": [
-        "anchoring",
-        "ch-zlm-as51907",
-        "7780",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 179880365,
-      "measurement_url": "https://atlas.ripe.net/measurements/179880365/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor au-syd-as63956.anchors.atlas.ripe.net",
-      "target": "au-syd-as63956.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1781346691,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 63956,
-      "tags": [
-        "anchoring",
-        "au-syd-as63956",
-        "7766",
         "mesh"
       ]
     },
@@ -11519,28 +11493,28 @@
       ]
     },
     {
-      "measurement_id": 153102772,
-      "measurement_url": "https://atlas.ripe.net/measurements/153102772/",
+      "measurement_id": 179880365,
+      "measurement_url": "https://atlas.ripe.net/measurements/179880365/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor au-syd-as140967.anchors.atlas.ripe.net",
-      "target": "au-syd-as140967.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor au-syd-as63956.anchors.atlas.ripe.net",
+      "target": "au-syd-as63956.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1770309283,
+      "start_time": 1781346691,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 140967,
+      "target_asn": 63956,
       "tags": [
         "anchoring",
-        "au-syd-as140967",
-        "7701",
+        "au-syd-as63956",
+        "7766",
         "mesh"
       ]
     },
@@ -11571,54 +11545,54 @@
       ]
     },
     {
-      "measurement_id": 158332965,
-      "measurement_url": "https://atlas.ripe.net/measurements/158332965/",
+      "measurement_id": 153102772,
+      "measurement_url": "https://atlas.ripe.net/measurements/153102772/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-fra-as215760.anchors.atlas.ripe.net",
-      "target": "de-fra-as215760.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor au-syd-as140967.anchors.atlas.ripe.net",
+      "target": "au-syd-as140967.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1772728266,
+      "start_time": 1770309283,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 215760,
+      "target_asn": 140967,
       "tags": [
         "anchoring",
-        "de-fra-as215760",
-        "7718",
+        "au-syd-as140967",
+        "7701",
         "mesh"
       ]
     },
     {
-      "measurement_id": 169962412,
-      "measurement_url": "https://atlas.ripe.net/measurements/169962412/",
+      "measurement_id": 189531447,
+      "measurement_url": "https://atlas.ripe.net/measurements/189531447/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-vel-as207252.anchors.atlas.ripe.net",
-      "target": "de-vel-as207252.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ge-tbs-as49628.anchors.atlas.ripe.net",
+      "target": "ge-tbs-as49628.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1778265514,
+      "start_time": 1783953046,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 207252,
+      "target_asn": 49628,
       "tags": [
         "anchoring",
-        "de-vel-as207252",
-        "7750",
+        "ge-tbs-as49628",
+        "7778",
         "mesh"
       ]
     },
@@ -11649,54 +11623,28 @@
       ]
     },
     {
-      "measurement_id": 179853011,
-      "measurement_url": "https://atlas.ripe.net/measurements/179853011/",
+      "measurement_id": 177124327,
+      "measurement_url": "https://atlas.ripe.net/measurements/177124327/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor sg-sin-as393448.anchors.atlas.ripe.net",
-      "target": "sg-sin-as393448.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor id-jkt-as63515.anchors.atlas.ripe.net",
+      "target": "id-jkt-as63515.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1781339543,
+      "start_time": 1780598354,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 393448,
+      "target_asn": 63515,
       "tags": [
         "anchoring",
-        "sg-sin-as393448",
-        "7765",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 151544999,
-      "measurement_url": "https://atlas.ripe.net/measurements/151544999/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor sk-bts-as31117.anchors.atlas.ripe.net",
-      "target": "sk-bts-as31117.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1769539064,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 31117,
-      "tags": [
-        "anchoring",
-        "sk-bts-as31117",
-        "7696",
+        "id-jkt-as63515",
+        "7761",
         "mesh"
       ]
     },
@@ -11779,6 +11727,84 @@
       ]
     },
     {
+      "measurement_id": 192385276,
+      "measurement_url": "https://atlas.ripe.net/measurements/192385276/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ch-zlm-as51907.anchors.atlas.ripe.net",
+      "target": "ch-zlm-as51907.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1784637076,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 51907,
+      "tags": [
+        "anchoring",
+        "ch-zlm-as51907",
+        "7780",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 158332965,
+      "measurement_url": "https://atlas.ripe.net/measurements/158332965/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-fra-as215760.anchors.atlas.ripe.net",
+      "target": "de-fra-as215760.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1772728266,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 215760,
+      "tags": [
+        "anchoring",
+        "de-fra-as215760",
+        "7718",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 169962412,
+      "measurement_url": "https://atlas.ripe.net/measurements/169962412/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-vel-as207252.anchors.atlas.ripe.net",
+      "target": "de-vel-as207252.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1778265514,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 207252,
+      "tags": [
+        "anchoring",
+        "de-vel-as207252",
+        "7750",
+        "mesh"
+      ]
+    },
+    {
       "measurement_id": 157616911,
       "measurement_url": "https://atlas.ripe.net/measurements/157616911/",
       "type": "ping",
@@ -11805,106 +11831,54 @@
       ]
     },
     {
-      "measurement_id": 177124327,
-      "measurement_url": "https://atlas.ripe.net/measurements/177124327/",
+      "measurement_id": 151544999,
+      "measurement_url": "https://atlas.ripe.net/measurements/151544999/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor id-jkt-as63515.anchors.atlas.ripe.net",
-      "target": "id-jkt-as63515.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor sk-bts-as31117.anchors.atlas.ripe.net",
+      "target": "sk-bts-as31117.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1780598354,
+      "start_time": 1769539064,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 63515,
+      "target_asn": 31117,
       "tags": [
         "anchoring",
-        "id-jkt-as63515",
-        "7761",
+        "sk-bts-as31117",
+        "7696",
         "mesh"
       ]
     },
     {
-      "measurement_id": 189531447,
-      "measurement_url": "https://atlas.ripe.net/measurements/189531447/",
+      "measurement_id": 179853011,
+      "measurement_url": "https://atlas.ripe.net/measurements/179853011/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ge-tbs-as49628.anchors.atlas.ripe.net",
-      "target": "ge-tbs-as49628.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor sg-sin-as393448.anchors.atlas.ripe.net",
+      "target": "sg-sin-as393448.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1783953046,
+      "start_time": 1781339543,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 49628,
+      "target_asn": 393448,
       "tags": [
         "anchoring",
-        "ge-tbs-as49628",
-        "7778",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 150370270,
-      "measurement_url": "https://atlas.ripe.net/measurements/150370270/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-aev-as27446.anchors.atlas.ripe.net",
-      "target": "us-aev-as27446.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1769078191,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 27446,
-      "tags": [
-        "anchoring",
-        "us-aev-as27446",
-        "7692",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 157619356,
-      "measurement_url": "https://atlas.ripe.net/measurements/157619356/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-lax-as11878.anchors.atlas.ripe.net",
-      "target": "us-lax-as11878.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1772044269,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 11878,
-      "tags": [
-        "anchoring",
-        "us-lax-as11878",
-        "7714",
+        "sg-sin-as393448",
+        "7765",
         "mesh"
       ]
     },
@@ -11961,366 +11935,54 @@
       ]
     },
     {
-      "measurement_id": 148679069,
-      "measurement_url": "https://atlas.ripe.net/measurements/148679069/",
+      "measurement_id": 150370270,
+      "measurement_url": "https://atlas.ripe.net/measurements/150370270/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor jp-tyo-as38649.anchors.atlas.ripe.net",
-      "target": "jp-tyo-as38649.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-aev-as27446.anchors.atlas.ripe.net",
+      "target": "us-aev-as27446.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1768321894,
+      "start_time": 1769078191,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 38649,
+      "target_asn": 27446,
       "tags": [
         "anchoring",
-        "jp-tyo-as38649",
-        "7689",
+        "us-aev-as27446",
+        "7692",
         "mesh"
       ]
     },
     {
-      "measurement_id": 162265785,
-      "measurement_url": "https://atlas.ripe.net/measurements/162265785/",
+      "measurement_id": 157619356,
+      "measurement_url": "https://atlas.ripe.net/measurements/157619356/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor kz-ast-as9198.anchors.atlas.ripe.net",
-      "target": "kz-ast-as9198.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-lax-as11878.anchors.atlas.ripe.net",
+      "target": "us-lax-as11878.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1775737506,
+      "start_time": 1772044269,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 9198,
+      "target_asn": 11878,
       "tags": [
         "anchoring",
-        "kz-ast-as9198",
-        "7735",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 177205130,
-      "measurement_url": "https://atlas.ripe.net/measurements/177205130/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor kr-osn-as209710.anchors.atlas.ripe.net",
-      "target": "kr-osn-as209710.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1780612513,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 209710,
-      "tags": [
-        "anchoring",
-        "kr-osn-as209710",
-        "7763",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 157429911,
-      "measurement_url": "https://atlas.ripe.net/measurements/157429911/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor tr-btz-as48678.anchors.atlas.ripe.net",
-      "target": "tr-btz-as48678.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1771849944,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 48678,
-      "tags": [
-        "anchoring",
-        "tr-btz-as48678",
-        "7710",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 165345270,
-      "measurement_url": "https://atlas.ripe.net/measurements/165345270/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nl-ams-as204539.anchors.atlas.ripe.net",
-      "target": "nl-ams-as204539.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1776421932,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 204539,
-      "tags": [
-        "anchoring",
-        "nl-ams-as204539",
-        "7742",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 179959124,
-      "measurement_url": "https://atlas.ripe.net/measurements/179959124/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nl-ams-as26954.anchors.atlas.ripe.net",
-      "target": "nl-ams-as26954.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1781368691,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 26954,
-      "tags": [
-        "anchoring",
-        "nl-ams-as26954",
-        "7769",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 167224057,
-      "measurement_url": "https://atlas.ripe.net/measurements/167224057/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor kz-shy-as197556.anchors.atlas.ripe.net",
-      "target": "kz-shy-as197556.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1777041319,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 197556,
-      "tags": [
-        "anchoring",
-        "kz-shy-as197556",
-        "7744",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 164230984,
-      "measurement_url": "https://atlas.ripe.net/measurements/164230984/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor it-pd4-as60943.anchors.atlas.ripe.net",
-      "target": "it-pd4-as60943.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1776177258,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 60943,
-      "tags": [
-        "anchoring",
-        "it-pd4-as60943",
-        "7739",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 177078633,
-      "measurement_url": "https://atlas.ripe.net/measurements/177078633/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor id-jkt-as4622.anchors.atlas.ripe.net",
-      "target": "id-jkt-as4622.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1780591149,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 4622,
-      "tags": [
-        "anchoring",
-        "id-jkt-as4622",
-        "7760",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 159458473,
-      "measurement_url": "https://atlas.ripe.net/measurements/159458473/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor pl-gdn-as203662.anchors.atlas.ripe.net",
-      "target": "pl-gdn-as203662.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1773750973,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 203662,
-      "tags": [
-        "anchoring",
-        "pl-gdn-as203662",
-        "7727",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 171245069,
-      "measurement_url": "https://atlas.ripe.net/measurements/171245069/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ro-clj-as56951.anchors.atlas.ripe.net",
-      "target": "ro-clj-as56951.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1778833938,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 56951,
-      "tags": [
-        "anchoring",
-        "ro-clj-as56951",
-        "7754",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 179906321,
-      "measurement_url": "https://atlas.ripe.net/measurements/179906321/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor au-mel-as63956.anchors.atlas.ripe.net",
-      "target": "au-mel-as63956.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1781353956,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 63956,
-      "tags": [
-        "anchoring",
-        "au-mel-as63956",
-        "7767",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 153117698,
-      "measurement_url": "https://atlas.ripe.net/measurements/153117698/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-drs-as680-client.anchors.atlas.ripe.net",
-      "target": "de-drs-as680-client.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1770316685,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 680,
-      "tags": [
-        "anchoring",
-        "de-drs-as680-client",
-        "7702",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 177174773,
-      "measurement_url": "https://atlas.ripe.net/measurements/177174773/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-fra-as205520.anchors.atlas.ripe.net",
-      "target": "de-fra-as205520.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1780605267,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 205520,
-      "tags": [
-        "anchoring",
-        "de-fra-as205520",
-        "7762",
+        "us-lax-as11878",
+        "7714",
         "mesh"
       ]
     },
@@ -12377,28 +12039,28 @@
       ]
     },
     {
-      "measurement_id": 148664728,
-      "measurement_url": "https://atlas.ripe.net/measurements/148664728/",
+      "measurement_id": 179906321,
+      "measurement_url": "https://atlas.ripe.net/measurements/179906321/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-nue-as197540-client.anchors.atlas.ripe.net",
-      "target": "de-nue-as197540-client.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor au-mel-as63956.anchors.atlas.ripe.net",
+      "target": "au-mel-as63956.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1768314787,
+      "start_time": 1781353956,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 197540,
+      "target_asn": 63956,
       "tags": [
         "anchoring",
-        "de-nue-as197540-client",
-        "7688",
+        "au-mel-as63956",
+        "7767",
         "mesh"
       ]
     },
@@ -12481,132 +12143,366 @@
       ]
     },
     {
-      "measurement_id": 165322395,
-      "measurement_url": "https://atlas.ripe.net/measurements/165322395/",
+      "measurement_id": 177174773,
+      "measurement_url": "https://atlas.ripe.net/measurements/177174773/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-cfd-as19366.anchors.atlas.ripe.net",
-      "target": "us-cfd-as19366.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-fra-as205520.anchors.atlas.ripe.net",
+      "target": "de-fra-as205520.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1776415107,
+      "start_time": 1780605267,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 19366,
+      "target_asn": 205520,
       "tags": [
         "anchoring",
-        "us-cfd-as19366",
-        "7741",
+        "de-fra-as205520",
+        "7762",
         "mesh"
       ]
     },
     {
-      "measurement_id": 159461203,
-      "measurement_url": "https://atlas.ripe.net/measurements/159461203/",
+      "measurement_id": 153117698,
+      "measurement_url": "https://atlas.ripe.net/measurements/153117698/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-mpe-as397700.anchors.atlas.ripe.net",
-      "target": "us-mpe-as397700.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-drs-as680-client.anchors.atlas.ripe.net",
+      "target": "de-drs-as680-client.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1773758108,
+      "start_time": 1770316685,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 397700,
+      "target_asn": 680,
       "tags": [
         "anchoring",
-        "us-mpe-as397700",
-        "7728",
+        "de-drs-as680-client",
+        "7702",
         "mesh"
       ]
     },
     {
-      "measurement_id": 170771689,
-      "measurement_url": "https://atlas.ripe.net/measurements/170771689/",
+      "measurement_id": 148664728,
+      "measurement_url": "https://atlas.ripe.net/measurements/148664728/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor za-jnb-as209179.anchors.atlas.ripe.net",
-      "target": "za-jnb-as209179.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-nue-as197540-client.anchors.atlas.ripe.net",
+      "target": "de-nue-as197540-client.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1778575158,
+      "start_time": 1768314787,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 209179,
+      "target_asn": 197540,
       "tags": [
         "anchoring",
-        "za-jnb-as209179",
-        "7753",
+        "de-nue-as197540-client",
+        "7688",
         "mesh"
       ]
     },
     {
-      "measurement_id": 149199385,
-      "measurement_url": "https://atlas.ripe.net/measurements/149199385/",
+      "measurement_id": 177078633,
+      "measurement_url": "https://atlas.ripe.net/measurements/177078633/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-det-as215129.anchors.atlas.ripe.net",
-      "target": "us-det-as215129.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor id-jkt-as4622.anchors.atlas.ripe.net",
+      "target": "id-jkt-as4622.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1768574125,
+      "start_time": 1780591149,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 215129,
+      "target_asn": 4622,
       "tags": [
         "anchoring",
-        "us-det-as215129",
-        "7691",
+        "id-jkt-as4622",
+        "7760",
         "mesh"
       ]
     },
     {
-      "measurement_id": 160695409,
-      "measurement_url": "https://atlas.ripe.net/measurements/160695409/",
+      "measurement_id": 164230984,
+      "measurement_url": "https://atlas.ripe.net/measurements/164230984/",
       "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-fnc-as40916.anchors.atlas.ripe.net",
-      "target": "us-fnc-as40916.anchors.atlas.ripe.net",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor it-pd4-as60943.anchors.atlas.ripe.net",
+      "target": "it-pd4-as60943.anchors.atlas.ripe.net",
       "af": 4,
       "status": {
         "name": "Ongoing",
         "id": 2,
         "when": null
       },
-      "start_time": 1774873883,
+      "start_time": 1776177258,
       "stop_time": null,
       "interval_seconds": 240,
       "probes_requested": 0,
       "probes_scheduled": 1099,
       "is_oneoff": false,
-      "target_asn": 40916,
+      "target_asn": 60943,
       "tags": [
         "anchoring",
-        "us-fnc-as40916",
-        "7732",
+        "it-pd4-as60943",
+        "7739",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 171245069,
+      "measurement_url": "https://atlas.ripe.net/measurements/171245069/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor ro-clj-as56951.anchors.atlas.ripe.net",
+      "target": "ro-clj-as56951.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1778833938,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 56951,
+      "tags": [
+        "anchoring",
+        "ro-clj-as56951",
+        "7754",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 177205130,
+      "measurement_url": "https://atlas.ripe.net/measurements/177205130/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor kr-osn-as209710.anchors.atlas.ripe.net",
+      "target": "kr-osn-as209710.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1780612513,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 209710,
+      "tags": [
+        "anchoring",
+        "kr-osn-as209710",
+        "7763",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 162265785,
+      "measurement_url": "https://atlas.ripe.net/measurements/162265785/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor kz-ast-as9198.anchors.atlas.ripe.net",
+      "target": "kz-ast-as9198.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1775737506,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 9198,
+      "tags": [
+        "anchoring",
+        "kz-ast-as9198",
+        "7735",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 165345270,
+      "measurement_url": "https://atlas.ripe.net/measurements/165345270/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nl-ams-as204539.anchors.atlas.ripe.net",
+      "target": "nl-ams-as204539.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1776421932,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 204539,
+      "tags": [
+        "anchoring",
+        "nl-ams-as204539",
+        "7742",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 179959124,
+      "measurement_url": "https://atlas.ripe.net/measurements/179959124/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nl-ams-as26954.anchors.atlas.ripe.net",
+      "target": "nl-ams-as26954.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1781368691,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 26954,
+      "tags": [
+        "anchoring",
+        "nl-ams-as26954",
+        "7769",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 167224057,
+      "measurement_url": "https://atlas.ripe.net/measurements/167224057/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor kz-shy-as197556.anchors.atlas.ripe.net",
+      "target": "kz-shy-as197556.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1777041319,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 197556,
+      "tags": [
+        "anchoring",
+        "kz-shy-as197556",
+        "7744",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 148679069,
+      "measurement_url": "https://atlas.ripe.net/measurements/148679069/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor jp-tyo-as38649.anchors.atlas.ripe.net",
+      "target": "jp-tyo-as38649.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1768321894,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 38649,
+      "tags": [
+        "anchoring",
+        "jp-tyo-as38649",
+        "7689",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 159458473,
+      "measurement_url": "https://atlas.ripe.net/measurements/159458473/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor pl-gdn-as203662.anchors.atlas.ripe.net",
+      "target": "pl-gdn-as203662.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1773750973,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 203662,
+      "tags": [
+        "anchoring",
+        "pl-gdn-as203662",
+        "7727",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 157429911,
+      "measurement_url": "https://atlas.ripe.net/measurements/157429911/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor tr-btz-as48678.anchors.atlas.ripe.net",
+      "target": "tr-btz-as48678.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1771849944,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 48678,
+      "tags": [
+        "anchoring",
+        "tr-btz-as48678",
+        "7710",
         "mesh"
       ]
     },
@@ -12663,6 +12559,84 @@
       ]
     },
     {
+      "measurement_id": 149199385,
+      "measurement_url": "https://atlas.ripe.net/measurements/149199385/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-det-as215129.anchors.atlas.ripe.net",
+      "target": "us-det-as215129.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1768574125,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 215129,
+      "tags": [
+        "anchoring",
+        "us-det-as215129",
+        "7691",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 160695409,
+      "measurement_url": "https://atlas.ripe.net/measurements/160695409/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-fnc-as40916.anchors.atlas.ripe.net",
+      "target": "us-fnc-as40916.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1774873883,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 40916,
+      "tags": [
+        "anchoring",
+        "us-fnc-as40916",
+        "7732",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 159461203,
+      "measurement_url": "https://atlas.ripe.net/measurements/159461203/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-mpe-as397700.anchors.atlas.ripe.net",
+      "target": "us-mpe-as397700.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1773758108,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 397700,
+      "tags": [
+        "anchoring",
+        "us-mpe-as397700",
+        "7728",
+        "mesh"
+      ]
+    },
+    {
       "measurement_id": 188205758,
       "measurement_url": "https://atlas.ripe.net/measurements/188205758/",
       "type": "ping",
@@ -12685,6 +12659,136 @@
         "anchoring",
         "us-sjc-as2497",
         "7775",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 170771689,
+      "measurement_url": "https://atlas.ripe.net/measurements/170771689/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor za-jnb-as209179.anchors.atlas.ripe.net",
+      "target": "za-jnb-as209179.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1778575158,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 209179,
+      "tags": [
+        "anchoring",
+        "za-jnb-as209179",
+        "7753",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 165322395,
+      "measurement_url": "https://atlas.ripe.net/measurements/165322395/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor us-cfd-as19366.anchors.atlas.ripe.net",
+      "target": "us-cfd-as19366.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1776415107,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 19366,
+      "tags": [
+        "anchoring",
+        "us-cfd-as19366",
+        "7741",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 161848812,
+      "measurement_url": "https://atlas.ripe.net/measurements/161848812/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor at-vie-as47692.anchors.atlas.ripe.net",
+      "target": "at-vie-as47692.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1775572324,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 47692,
+      "tags": [
+        "anchoring",
+        "at-vie-as47692",
+        "7733",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 169403062,
+      "measurement_url": "https://atlas.ripe.net/measurements/169403062/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor cl-scl-as28120.anchors.atlas.ripe.net",
+      "target": "cl-scl-as28120.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1777991545,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 28120,
+      "tags": [
+        "anchoring",
+        "cl-scl-as28120",
+        "7747",
+        "mesh"
+      ]
+    },
+    {
+      "measurement_id": 151320618,
+      "measurement_url": "https://atlas.ripe.net/measurements/151320618/",
+      "type": "ping",
+      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-bre-as30742.anchors.atlas.ripe.net",
+      "target": "de-bre-as30742.anchors.atlas.ripe.net",
+      "af": 4,
+      "status": {
+        "name": "Ongoing",
+        "id": 2,
+        "when": null
+      },
+      "start_time": 1769430674,
+      "stop_time": null,
+      "interval_seconds": 240,
+      "probes_requested": 0,
+      "probes_scheduled": 1099,
+      "is_oneoff": false,
+      "target_asn": 30742,
+      "tags": [
+        "anchoring",
+        "de-bre-as30742",
+        "7695",
         "mesh"
       ]
     },
@@ -12713,110 +12817,6 @@
         "7752",
         "mesh"
       ]
-    },
-    {
-      "measurement_id": 164195793,
-      "measurement_url": "https://atlas.ripe.net/measurements/164195793/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor it-pda-as60943.anchors.atlas.ripe.net",
-      "target": "it-pda-as60943.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1776170326,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 60943,
-      "tags": [
-        "anchoring",
-        "it-pda-as60943",
-        "7738",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 192584641,
-      "measurement_url": "https://atlas.ripe.net/measurements/192584641/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor fr-rns-as199297.anchors.atlas.ripe.net",
-      "target": "fr-rns-as199297.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1784673149,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 199297,
-      "tags": [
-        "anchoring",
-        "fr-rns-as199297",
-        "7784",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 158930612,
-      "measurement_url": "https://atlas.ripe.net/measurements/158930612/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor de-fra-as174-client.anchors.atlas.ripe.net",
-      "target": "de-fra-as174-client.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1773441117,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 174,
-      "tags": [
-        "anchoring",
-        "de-fra-as174-client",
-        "7725",
-        "mesh"
-      ]
-    },
-    {
-      "measurement_id": 173204481,
-      "measurement_url": "https://atlas.ripe.net/measurements/173204481/",
-      "type": "ping",
-      "description": "Anchoring Mesh Measurement: Ping IPv4 for anchor nl-grq-as213052.anchors.atlas.ripe.net",
-      "target": "nl-grq-as213052.anchors.atlas.ripe.net",
-      "af": 4,
-      "status": {
-        "name": "Ongoing",
-        "id": 2,
-        "when": null
-      },
-      "start_time": 1779352511,
-      "stop_time": null,
-      "interval_seconds": 240,
-      "probes_requested": 0,
-      "probes_scheduled": 1099,
-      "is_oneoff": false,
-      "target_asn": 213052,
-      "tags": [
-        "anchoring",
-        "nl-grq-as213052",
-        "7756",
-        "mesh"
-      ]
     }
   ],
   "summary_errors": [
@@ -12833,11 +12833,11 @@
       "error": "Response exceeded the 12582912-byte safety limit"
     },
     {
-      "measurement_id": 1726551,
+      "measurement_id": 1722379,
       "error": "Response exceeded the 12582912-byte safety limit"
     },
     {
-      "measurement_id": 1722379,
+      "measurement_id": 1726551,
       "error": "Response exceeded the 12582912-byte safety limit"
     },
     {
@@ -12845,11 +12845,11 @@
       "error": "Response exceeded the 12582912-byte safety limit"
     },
     {
-      "measurement_id": 6907267,
+      "measurement_id": 2240465,
       "error": "Response exceeded the 12582912-byte safety limit"
     },
     {
-      "measurement_id": 6927644,
+      "measurement_id": 6907267,
       "error": "Response exceeded the 12582912-byte safety limit"
     }
   ]

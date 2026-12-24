@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T20:03:21+00:00",
+  "generated_at": "2026-12-24T23:09:14+00:00",
   "methodology": {
     "selection": "Top 8 of up to 500 ongoing public ping measurements by scheduled probe count",
     "catalogue_scope": "Ongoing public ping measurements only; this is a bounded partial catalogue, not a census.",
@@ -33,11 +33,11 @@
       "error": "Response exceeded the 12582912-byte safety limit"
     },
     {
-      "measurement_id": 1726551,
+      "measurement_id": 1722379,
       "error": "Response exceeded the 12582912-byte safety limit"
     },
     {
-      "measurement_id": 1722379,
+      "measurement_id": 1726551,
       "error": "Response exceeded the 12582912-byte safety limit"
     },
     {
@@ -45,11 +45,11 @@
       "error": "Response exceeded the 12582912-byte safety limit"
     },
     {
-      "measurement_id": 6907267,
+      "measurement_id": 2240465,
       "error": "Response exceeded the 12582912-byte safety limit"
     },
     {
-      "measurement_id": 6927644,
+      "measurement_id": 6907267,
       "error": "Response exceeded the 12582912-byte safety limit"
     }
   ]
