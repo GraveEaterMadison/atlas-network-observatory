@@ -23,6 +23,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - name: Assemble static site
         run: python -m collector.site --output site
       - uses: actions/configure-pages@v6

@@ -7,6 +7,10 @@ from collector.site import assemble_site
 
 
 class SiteAssemblyTests(unittest.TestCase):
+    def test_deploy_workflow_checks_out_current_main(self):
+        workflow = Path(".github/workflows/deploy-site.yml").read_text(encoding="utf-8")
+        self.assertIn("      - uses: actions/checkout@v7\\n        with:\\n          ref: main", workflow)
+
     def test_site_assembly_preserves_all_published_downloads(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
