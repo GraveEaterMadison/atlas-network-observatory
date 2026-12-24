@@ -20,6 +20,8 @@ jobs:
       - name: Install protocol dependencies
         run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - name: Run Worker regression tests
+        run: node --test worker/index.test.js
       - name: Validate the published snapshot
         run: python -m collector.validation data/observatory.json
       - name: Validate the public measurement registry
