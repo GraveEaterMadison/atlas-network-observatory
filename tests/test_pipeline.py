@@ -85,6 +85,14 @@ class CollectorTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "page limit"):
             pipeline.fetch_probes(max_pages=1)
 
+    def test_ranked_asn_selection_preserves_probe_representation_order(self):
+        ranked = [12322, 24940, 16276] + list(range(1, 51))
+        selected = pipeline._ranked_asns(ranked)
+        self.assertEqual(selected[:3], [12322, 24940, 16276])
+        self.assertEqual(len(selected), 50)
+        self.assertNotIn(50, selected)
+        self.assertEqual(pipeline._ranked_asns([12322, 12322, True, 0, -1]), [12322])
+
     @patch("collector.pipeline.get_json")
     def test_fetch_asns_reports_upstream_errors_when_all_fail(self, get_json):
         get_json.side_effect = RuntimeError("RIPEstat upstream unavailable")

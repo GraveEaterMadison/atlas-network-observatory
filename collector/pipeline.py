@@ -111,8 +111,17 @@ def ripestat_data(payload, endpoint):
     return data
 
 
+def _ranked_asns(asns, limit=50):
+    """Keep source rank order while removing duplicates and invalid identifiers."""
+    ranked = dict.fromkeys(
+        int(asn) for asn in asns
+        if isinstance(asn, int) and not isinstance(asn, bool) and asn > 0
+    )
+    return list(ranked)[:limit]
+
+
 def fetch_asns(asns):
-    selected = sorted(set(int(a) for a in asns if isinstance(a, int) and a > 0))[:24]
+    selected = _ranked_asns(asns)
     output, errors = [], []
 
     def fetch_one(asn):
@@ -158,7 +167,7 @@ def fetch_asns(asns):
 
 def fetch_routing(asns):
     """Collect bounded RIPEstat routing-status and announced-prefix observations."""
-    selected = sorted(set(int(a) for a in asns if isinstance(a, int) and a > 0))[:24]
+    selected = _ranked_asns(asns)
     output, errors = [], []
 
     def fetch_one(asn):
