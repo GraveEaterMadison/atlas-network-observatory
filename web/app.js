@@ -1,3 +1,5 @@
+import { probeStatusId, probeStatusName, probeCsvRecord } from "./probe-utils.js";
+
 "use strict";
 
 const numberFormat = new Intl.NumberFormat();
@@ -106,11 +108,12 @@ function renderProbePage() {
   byId("probe-rows").innerHTML = visible.map((probe) => {
     const source = "https://atlas.ripe.net/probes/" + encodeURIComponent(probe.id) + "/";
     return '<tr><td><button class="probe-record-link" type="button" data-probe-id="' + escapeHtml(probe.id) + '">#' + escapeHtml(probe.id) + '</button></td><td>' + escapeHtml(probe.country || "—") +
+      "</td><td>" + escapeHtml(probeStatusName(probe.status)) +
       "</td><td>" + (probe.asn_v4 ? "AS" + escapeHtml(probe.asn_v4) : "—") +
       "</td><td>" + (probe.is_anchor === true ? "Yes" : "No") +
       "</td><td>" + escapeHtml(probe.last_connected || "—") +
       '</td><td><a target="_blank" rel="noopener noreferrer" href="' + source + '">ATLAS ↗</a></td></tr>';
-  }).join("") || '<tr><td colspan="6" class="loading">No public probes match those filters.</td></tr>';
+  }).join("") || '<tr><td colspan="7" class="loading">No public probes match those filters.</td></tr>';
 }
 
 function applyProbeFilters() {
@@ -121,7 +124,7 @@ function applyProbeFilters() {
   const family = byId("probe-family").value;
   filteredProbeRecords = probeRecords.filter((probe) => {
     const matchesCountry = !country || probe.country === country;
-    const matchesStatus = !status || String(probe.status) === status;
+    const matchesStatus = !status || String(probeStatusId(probe.status)) === status;
     const matchesAnchor = !anchor || (anchor === "yes" ? probe.is_anchor === true : probe.is_anchor !== true);
     const has4 = Boolean(probe.asn_v4), has6 = Boolean(probe.asn_v6);
     const matchesFamily = !family || (family === "4" ? has4 : family === "6" ? has6 : has4 && has6);
@@ -138,10 +141,10 @@ function applyProbeFilters() {
 }
 
 function exportProbeCsv() {
-  const columns = ["id", "country", "asn_v4", "asn_v6", "status", "is_anchor", "last_connected", "source_url"];
+  const columns = ["id", "country", "asn_v4", "asn_v6", "status", "status_id", "is_anchor", "last_connected", "source_url"];
   const cell = (value) => '"' + String(value ?? "").replace(/"/g, '""') + '"';
   const lines = [columns.join(",")];
-  for (const probe of filteredProbeRecords) lines.push(columns.map((key) => cell(probe[key])).join(","));
+  for (const probe of filteredProbeRecords) { const record = probeCsvRecord(probe); lines.push(columns.map((key) => cell(record[key])).join(",")); }
   const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -177,7 +180,8 @@ function showProbeDetails(id) {
   const probe = probeRecords.find((item) => String(item.id) === String(id));
   if (!probe) return;
   const rows = [
-    ["Probe ID", probe.id], ["Country", probe.country], ["Status code", probe.status],
+    ["Probe ID", probe.id], ["Country", probe.country], ["Status", probeStatusName(probe.status)],
+    ["Status ID", probeStatusId(probe.status)], ["Status since", probe.status && typeof probe.status === "object" ? probe.status.since : null],
     ["Anchor", probe.is_anchor === true ? "Yes" : "No"], ["IPv4 ASN", probe.asn_v4 ? "AS" + probe.asn_v4 : null],
     ["IPv6 ASN", probe.asn_v6 ? "AS" + probe.asn_v6 : null], ["Firmware", probe.firmware_version],
     ["First connected", probe.first_connected], ["Last connected", probe.last_connected]
@@ -292,7 +296,7 @@ async function boot() {
       const match = (summary.asns || []).find((entry) => Number(entry.asn) === Number(item.asn));
       return { ...item, probes: match ? match.probes : 0 };
     }).sort((a, b) => Number(b.probes) - Number(a.probes));
-    probeRecords = snapshot.probes;
+    probeRecords = Array.isArray(snapshot.probe_states) && snapshot.probe_states.length ? snapshot.probe_states : snapshot.probes;
     filteredProbeRecords = probeRecords;
 
     renderCountries(summary);
@@ -310,7 +314,7 @@ async function boot() {
       ". The site does not substitute fabricated values.";
     byId("country-bars").innerHTML = '<p class="loading">No observation available.</p>';
     byId("asn-rows").innerHTML = '<tr><td colspan="5" class="loading">No observation available.</td></tr>';
-    byId("probe-rows").innerHTML = '<tr><td colspan="6" class="loading">No observation available.</td></tr>';
+    byId("probe-rows").innerHTML = '<tr><td colspan="7" class="loading">No observation available.</td></tr>';
     byId("history").innerHTML = '<p class="loading">No history available.</p>';
     byId("probe-count").textContent = "0 MATCHING RECORDS";
     byId("probe-export").disabled = true;
