@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eeeae1">
+  <meta name="theme-color" content="#1537a8">
   <meta name="description" content="Public, privacy-minimal aggregate telemetry published by opt-in ATLAS community nodes. Inspect signed reports, node counts and revocations.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://graveeatermadison.github.io/atlas-network-observatory/community.html">
@@ -16,13 +16,13 @@
     .community-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0 55px;border-bottom:1px solid var(--line)}
     .community-meta div{padding:0 0 18px}
     .community-meta strong{display:block;font:34px var(--serif)}
-    .community-meta span,.community-kicker{font:9px var(--mono);letter-spacing:.08em;color:var(--muted)}
+    .community-meta span,.community-kicker{font:13px var(--sans);color:var(--muted)}
     .community-status{padding:18px 20px;background:var(--paper-deep);border:1px solid var(--line);margin:20px 0 28px}
     .community-status strong{display:block;font:19px var(--serif);margin-bottom:6px}
     .community-status p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
     .community-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-    .community-toolbar span{font:9px var(--mono);color:var(--muted)}
-    .community-toolbar button,.community-pagination button{border:1px solid var(--ink);background:transparent;padding:9px 13px;color:var(--ink);font:9px var(--mono);cursor:pointer}
+    .community-toolbar span{font:13px var(--sans);color:var(--muted)}
+    .community-toolbar button,.community-pagination button{border:1px solid var(--ink);background:transparent;padding:9px 13px;color:var(--ink);font:13px var(--sans);cursor:pointer}
     .community-toolbar button:hover,.community-pagination button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
     .community-pagination{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
     .community-pagination button:disabled{opacity:.35;cursor:not-allowed}
@@ -31,7 +31,7 @@
     .report-meta strong{display:block;color:var(--signal-dark);font-weight:400}
     .report-body h3{font:21px var(--serif);margin:0 0 10px}
     .measurement{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:8px 0;border-top:1px solid #d9d4c9;font-size:11px}
-    .measurement-kind{font:9px var(--mono);color:var(--signal-dark);text-transform:uppercase}
+    .measurement-kind{font:13px var(--sans);color:var(--signal-dark);text-transform:uppercase}
     .measurement-values{color:var(--muted);overflow-wrap:anywhere}
     .community-note{margin:25px 0 60px;color:var(--muted);font-size:11px;line-height:1.8}
     @media(max-width:620px){.community-meta{grid-template-columns:1fr 1fr}.report-card{grid-template-columns:1fr;gap:8px}.community-toolbar{align-items:flex-start;flex-direction:column}}
@@ -39,52 +39,47 @@
   <script src="community.js" defer></script>
 </head>
 <body>
-  <div class="topline"><span>INDEPENDENT NETWORK RESEARCH</span><span>OPT-IN COMMUNITY / SIGNED AGGREGATES / PUBLIC FEED</span></div>
   <header class="masthead">
-    <a class="wordmark" href="index.html" aria-label="ATLAS home"><span class="wordmark-symbol">A<span>/</span></span><span>ATLAS<small>NETWORK OBSERVATORY</small></span></a>
+    <a class="wordmark" href="index.html">ATLAS Network Observatory</a>
     <nav aria-label="Main navigation"><a href="index.html">Observatory</a><a href="measurements.html">Measurements</a><a href="#reports">Reports</a><a href="#method">Method</a></nav>
   </header>
   <main>
     <section class="community-intro">
-      <div class="overline"><span class="live-dot"></span> FIELD RECORD 007 <span class="overline-rule"></span> COMMUNITY NETWORK</div>
-      <h1>Signals from<br><i>the edges.</i></h1>
+      <h1>Signals from the edges.</h1>
       <p>An opt-in network of community-operated nodes contributes signed, privacy-minimal measurements. The registry publishes aggregate reports and lifecycle status; it does not run probes, collect end-user traffic or accept URLs, hostnames, browsing history or personal data.</p>
-      <div class="community-kicker">ED25519 SIGNATURES · PROTOCOL V2 · INVITATION-ONLY ENROLLMENT</div>
+      <div class="community-kicker">Ed25519 signatures, protocol v2, invitation-only enrollment</div>
     </section>
     <section class="community-meta" aria-label="Community registry statistics">
-      <div><strong id="active-nodes">—</strong><span>ACTIVE COMMUNITY NODES</span></div>
-      <div><strong id="report-count">—</strong><span>PUBLISHED SIGNED REPORTS</span></div>
-      <div><strong id="latest-report">—</strong><span>LATEST REPORT · UTC</span></div>
+      <div><strong id="active-nodes">—</strong><span>Active community nodes</span></div>
+      <div><strong id="report-count">—</strong><span>Published signed reports</span></div>
+      <div><strong id="latest-report">—</strong><span>Latest report, UTC</span></div>
     </section>
     <section class="content-section">
-      <div class="section-index"><span>01</span><span>REGISTRY STATUS</span></div>
       <div class="community-status" id="registry-status" role="status" aria-live="polite">
         <strong>Connecting to the community registry…</strong>
         <p>Checking the live API and its public feed.</p>
       </div>
       <div class="community-toolbar">
-        <span id="feed-status">PUBLIC REPORT FEED · LOADING</span>
-        <button id="refresh-feed" type="button">REFRESH FEED ↻</button>
+        <span id="feed-status">Public report feed, loading</span>
+        <button id="refresh-feed" type="button">Refresh feed</button>
       </div>
     </section>
     <section id="reports" class="content-section">
-      <div class="section-index"><span>02</span><span>PUBLIC SIGNED REPORTS</span></div>
-      <div class="section-heading section-heading-inline"><h2>What nodes<br><i>observe.</i></h2><p>Reports contain bounded aggregate metrics and opaque target IDs. Each report is verified against the node's registered Ed25519 public key before storage.</p></div>
+      <div class="section-heading section-heading-inline"><h2>What nodes observe.</h2><p>Reports contain bounded aggregate metrics and opaque target IDs. Each report is verified against the node's registered Ed25519 public key before storage.</p></div>
       <div id="report-list"><p class="loading">Waiting for registry availability.</p></div>
-      <div class="community-pagination"><span id="page-label" class="community-kicker">PAGE 1</span><button id="load-more" type="button" disabled>LOAD OLDER REPORTS ↓</button></div>
+      <div class="community-pagination"><span id="page-label" class="community-kicker">Page 1</span><button id="load-more" type="button" disabled>Load older reports</button></div>
     </section>
     <section id="method" class="content-section">
-      <div class="section-index"><span>03</span><span>TRUST &amp; PRIVACY</span></div>
-      <div class="section-heading"><h2>Small data.<br><i>Verifiable claims.</i></h2><p>Participation is voluntary and invitation-gated. Nodes keep their private signing keys locally; the registry stores public keys and signed aggregate reports.</p></div>
+      <div class="section-heading"><h2>Small data. Verifiable claims.</h2><p>Participation is voluntary and invitation-gated. Nodes keep their private signing keys locally; the registry stores public keys and signed aggregate reports.</p></div>
       <div class="community-note">
         <p><strong>What is collected:</strong> opaque node and target identifiers, aggregate ping/DNS/TLS/HTTP metrics, timestamps, public-key fingerprints and minimal lifecycle events.</p>
         <p><strong>What is not collected:</strong> private keys, precise user identity, IP-address history, URLs, hostnames, DNS query names, browser history, page contents, request bodies, cookies or end-user traffic.</p>
         <p><strong>Integrity:</strong> protocol v2 uses RFC 8785 canonical JSON and Ed25519 signatures. Duplicate reports are rejected; revoked nodes cannot submit new reports. Deletion removes stored report contributions while retaining minimal lifecycle audit metadata.</p>
         <p><strong>Enrollment:</strong> no open self-service signup. Nodes can enroll only with a short-lived, single-use operator invitation. Enrollment remains closed until the documented security, privacy and operational launch gates are completed.</p>
       </div>
-      <p class="table-caption">API: <a href="https://atlas-network-observatory.zeroyogurt.workers.dev/v1/registry">SUMMARY</a> · <a href="https://atlas-network-observatory.zeroyogurt.workers.dev/v1/reports">REPORTS</a> · <a href="https://atlas-network-observatory.zeroyogurt.workers.dev/v1/revocations">REVOCATIONS</a></p>
+      <p class="table-caption">API: <a href="https://atlas-network-observatory.zeroyogurt.workers.dev/v1/registry">Summary</a> · <a href="https://atlas-network-observatory.zeroyogurt.workers.dev/v1/reports">Reports</a> · <a href="https://atlas-network-observatory.zeroyogurt.workers.dev/v1/revocations">Revocations</a></p>
     </section>
   </main>
-  <footer><a class="footer-mark" href="index.html">ATLAS<span>/</span></a><p>Independent project. Not affiliated with RIPE NCC.<br>Built for inspection, not spectacle.</p><a href="https://github.com/GraveEaterMadison/atlas-network-observatory">GITHUB REPOSITORY ↗</a><span class="copyright">© 2026</span></footer>
+  <footer><a class="footer-mark" href="index.html">ATLAS</a><p>Independent project. Not affiliated with RIPE NCC.</p><a href="https://github.com/GraveEaterMadison/atlas-network-observatory">Github repository</a><span class="copyright">© 2026</span></footer>
 </body>
 </html>
