@@ -8,10 +8,10 @@ The collector therefore checks, when supplied:
 
 - `status` must be `ok`;
 - `status_code` must be a 2xx integer (booleans are not integers here);
-- `data_call_status` must be `supported`;
+- `data_call_status` must be `supported` or a version-qualified supported value such as `supported - based on 2.1`;
 - `data` must be a JSON object.
 
-Calls marked `deprecated`, `development` or `unsupported` are not ingested.
+Calls marked `deprecated`, `development` or `unsupported` are not ingested. The collector accepts the observed version-qualified supported form (`supported - based on <major>.<minor>`) and rejects malformed suffixes or other lifecycle states.
 This avoids publishing an error-shaped empty result as valid network intelligence.
 Older cached fixtures that predate optional envelope metadata remain accepted,
 provided they contain an object-valued `data` field.
