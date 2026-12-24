@@ -17,7 +17,7 @@ class SnapshotArchiveTests(unittest.TestCase):
             snapshots.mkdir()
             entries = []
             for digest, generated in [
-                ("a" * 64, "2026-12-25T01:00:00+00:00"),
+                ("a" * 64, "2026-12-24T01:00:00+00:00"),
                 ("b" * 64, "2026-12-25T07:00:00+00:00"),
             ]:
                 path = snapshots / (digest + ".json.gz")
@@ -26,9 +26,9 @@ class SnapshotArchiveTests(unittest.TestCase):
                 entries.append({"sha256": digest, "generated_at": generated})
             (data / "history.json").write_text(json.dumps(entries))
             runner = Mock(side_effect=[
+                SimpleNamespace(returncode=0, stdout='{"assets":[{"name":"' + "a" * 64 + '.json.gz"}]}'),
                 SimpleNamespace(returncode=1, stdout=""),
                 SimpleNamespace(returncode=0, stdout=""),
-                SimpleNamespace(returncode=0, stdout='{"assets":[{"name":"' + "a" * 64 + '.json.gz"}]}'),
                 SimpleNamespace(returncode=0, stdout=""),
             ])
             uploaded = archive_snapshot_assets(data, runner=runner)
