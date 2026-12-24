@@ -180,6 +180,17 @@ class CollectorTests(unittest.TestCase):
             self.assertEqual(digest, hashlib.sha256(canonical).hexdigest())
             self.assertTrue(validation.validate_snapshot(snapshot))
 
+    def test_snapshot_freshness_rejects_stale_and_future_data(self):
+        now = datetime.fromisoformat("2026-12-25T12:00:00+00:00")
+        fresh = {"generated_at": "2026-12-25T00:00:00+00:00"}
+        self.assertEqual(validation.validate_freshness(fresh, 18, now=now), 12)
+        stale = {"generated_at": "2026-12-24T17:59:00+00:00"}
+        with self.assertRaisesRegex(ValueError, "Snapshot is stale"):
+            validation.validate_freshness(stale, 18, now=now)
+        future = {"generated_at": "2026-12-25T14:00:00+00:00"}
+        with self.assertRaisesRegex(ValueError, "future"):
+            validation.validate_freshness(future, 18, now=now)
+
     def test_validator_rejects_nearly_all_missing_geometry(self):
         snapshot = self._valid_snapshot()
         snapshot["probes"][0]["latitude"] = None

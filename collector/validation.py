@@ -24,6 +24,22 @@ def _timestamp(value, label):
     return parsed
 
 
+def validate_freshness(snapshot, max_age_hours=18, now=None):
+    """Reject snapshots older than the operational freshness budget."""
+    if isinstance(max_age_hours, bool) or not isinstance(max_age_hours, (int, float)) or max_age_hours <= 0:
+        raise ValueError("max_age_hours must be a positive number")
+    current = now or datetime.now().astimezone()
+    if current.tzinfo is None:
+        raise ValueError("now must include a timezone")
+    generated = _timestamp(snapshot.get("generated_at"), "generated_at")
+    age_hours = (current - generated).total_seconds() / 3600
+    if age_hours > max_age_hours:
+        raise ValueError(f"Snapshot is stale: {age_hours:.1f} hours old (limit {max_age_hours:g})")
+    if age_hours < -1:
+        raise ValueError(f"Snapshot timestamp is in the future: {age_hours:.1f} hours")
+    return age_hours
+
+
 def validate_snapshot(snapshot):
     """Raise ValueError unless the snapshot is internally consistent and sealed."""
     if not isinstance(snapshot, dict):
@@ -219,8 +235,12 @@ def validate_file(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", nargs="?", type=Path, default=Path("data/observatory.json"))
+    parser.add_argument("--max-age-hours", type=float, help="fail when generated_at is older than this many hours")
     args = parser.parse_args()
     snapshot = validate_file(args.snapshot)
+    if args.max_age_hours is not None:
+        age = validate_freshness(snapshot, args.max_age_hours)
+        print(f"Snapshot freshness: {age:.1f} hours (limit {args.max_age_hours:g})")
     prefix = "Legacy snapshot valid (refresh required): " if snapshot.get("quality", {}).get("is_complete_probe_census") is True else "Snapshot valid: "
     print(
         prefix

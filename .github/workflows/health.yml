@@ -20,7 +20,7 @@ jobs:
       - name: Install protocol dependencies
         run: python -m pip install -r requirements.txt
       - name: Validate snapshot schema, digest, privacy and aggregate consistency
-        run: python -m collector.validation data/observatory.json
+        run: python -m collector.validation data/observatory.json --max-age-hours 18
       - name: Check measurement registry freshness and scope
         run: python -m collector.measurements --output data/measurements --health
       - name: Run collector regression tests
