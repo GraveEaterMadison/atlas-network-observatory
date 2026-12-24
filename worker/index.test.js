@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import worker, { canonical, fingerprint, verify, validate } from "./index.js";
+import { clientRateSubject, enforceRequestRateLimits } from "./rate-limit.js";
 
 const disabledEnv = { DB: {}, REGISTRY_ENABLED: "false" };
 
@@ -104,4 +105,41 @@ test("unknown paths return JSON 404", async () => {
 test("browser app falls back to the full snapshot before compact views exist", () => {
   const app = readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
   assert.ok(app.includes('loadJson("data/summary.json").catch(() => loadJson("data/observatory.json"))'));
+});
+
+test("client rate-limit subjects are isolated and do not contain raw addresses", async () => {
+  const firstAddress = "203.0.113.10";
+  const secondAddress = "203.0.113.11";
+  const first = await clientRateSubject(new Request("https://atlas.example/v1/reports", {
+    headers: { "CF-Connecting-IP": firstAddress },
+  }));
+  const second = await clientRateSubject(new Request("https://atlas.example/v1/reports", {
+    headers: { "CF-Connecting-IP": secondAddress },
+  }));
+  assert.match(first, /^client:[a-f0-9]{32}$/);
+  assert.notEqual(first, second);
+  assert.ok(!first.includes(firstAddress));
+  assert.equal(await clientRateSubject(new Request("https://atlas.example/")), "client:unknown");
+});
+
+test("request limits charge the client bucket before the global ceiling", async () => {
+  const subjects = [];
+  const db = {
+    prepare() {
+      return {
+        bind(...args) {
+          return {
+            first: async () => { subjects.push(args[0]); return { hits: 1 }; },
+            run: async () => {},
+          };
+        },
+      };
+    },
+  };
+  await enforceRequestRateLimits(db, new Request("https://atlas.example/v1/reports", {
+    headers: { "CF-Connecting-IP": "198.51.100.8" },
+  }));
+  assert.equal(subjects.length, 2);
+  assert.match(subjects[0], /^client:[a-f0-9]{32}$/);
+  assert.equal(subjects[1], "global");
 });
