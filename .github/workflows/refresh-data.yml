@@ -8,7 +8,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: atlas-refresh
+  group: atlas-site-deploy
   cancel-in-progress: false
 jobs:
   collect-and-publish:
@@ -54,14 +54,7 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Assemble site from the rebased main branch
-        run: |
-          mkdir -p site/data
-          cp web/* site/
-          cp data/observatory.json data/history.json site/data/
-          if [ -d data/snapshots ]; then cp -R data/snapshots site/data/; fi
-          if [ -d data/deltas ]; then cp -R data/deltas site/data/; fi
-          if [ -d data/api ]; then cp -R data/api site/data/; fi
-          if [ -d data/measurements ]; then mkdir -p site/data/measurements && cp -R data/measurements/. site/data/measurements/; fi
+        run: python -m collector.site --output site
       - uses: actions/configure-pages@v6
         with:
           enablement: true
