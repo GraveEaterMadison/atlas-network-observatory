@@ -67,6 +67,19 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual([record["id"] for record in records], list(range(1, page_count + 1)))
 
     @patch("collector.pipeline.get_json")
+    def test_fetch_probes_default_page_limit_covers_large_inventory(self, get_json):
+        page_count = 31
+        get_json.side_effect = [
+            {"results": [{"id": page, "is_public": True, "status": 1}],
+             "next": "next-page" if page < page_count else None}
+            for page in range(1, page_count + 1)
+        ]
+        records, pages, duplicates = pipeline.fetch_probes()
+        self.assertEqual(pages, page_count)
+        self.assertEqual(duplicates, 0)
+        self.assertEqual(len(records), page_count)
+
+    @patch("collector.pipeline.get_json")
     def test_fetch_probes_refuses_truncated_census(self, get_json):
         get_json.return_value = {"results": [{"id": 1, "is_public": True}], "next": "next-page"}
         with self.assertRaisesRegex(RuntimeError, "page limit"):

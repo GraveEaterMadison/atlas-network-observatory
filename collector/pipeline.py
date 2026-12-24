@@ -36,7 +36,7 @@ def get_json(url, retries=3):
             raise RuntimeError(f"Upstream request failed: {url}: {exc}") from exc
     raise RuntimeError(f"Retries exhausted: {url}")
 
-def fetch_probes(max_pages=30, connected_only=True):
+def fetch_probes(max_pages=500, connected_only=True):
     records_by_id, page, duplicate_count = {}, 1, 0
     while page <= max_pages:
         query = {"is_public":"true","page":page,"page_size":500,"fields":FIELDS,"format":"json"}
