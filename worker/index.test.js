@@ -163,3 +163,10 @@ test("Worker entrypoint remains formatted as readable source", () => {
   assert.ok(lines.length > 100);
   assert.ok(Math.max(...lines.map((line) => line.length)) < 300);
 });
+
+test("browser modules exist and the page loads the app as a module", async () => {
+  const page = readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  assert.ok(page.includes('<script type="module" src="app.js">'));
+  const app = readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  for (const [, file] of app.matchAll(/from "\.\/([\w-]+\.js)"/g)) await import(new URL("../web/" + file, import.meta.url));
+});
