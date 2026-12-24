@@ -100,6 +100,12 @@ class CollectorTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "page limit"):
             pipeline.fetch_probes(max_pages=1)
 
+    def test_delta_filename_sorts_by_full_utc_timestamp(self):
+        name = pipeline.delta_filename("2026-12-25T01:02:03+05:30", "abcdef1234567890")
+        self.assertEqual(name, "20261224T193203000000Z-abcdef123456.json")
+        with self.assertRaisesRegex(ValueError, "timezone"):
+            pipeline.delta_filename("2026-12-25T01:02:03", "abcdef123456")
+
     def test_ranked_asn_selection_preserves_probe_representation_order(self):
         ranked = [12322, 24940, 16276] + list(range(1, 51))
         selected = pipeline._ranked_asns(ranked)

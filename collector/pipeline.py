@@ -223,6 +223,15 @@ def fetch_routing(asns):
     return output, errors
 
 
+def delta_filename(timestamp, digest):
+    """Return a lexically sortable UTC timestamped delta filename."""
+    observed = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    if observed.tzinfo is None:
+        raise ValueError("delta timestamp must include a timezone")
+    stamp = observed.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    return f"{stamp}-{digest[:12]}.json"
+
+
 def atomic_write_gzip(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
@@ -322,7 +331,7 @@ def run(out):
         if not previous_path.exists():
             atomic_write_gzip(previous_path, previous)
         delta = build_delta(previous, snapshot, f"data/snapshots/{previous_name}", f"data/snapshots/{archive_name}")
-        delta_name = f"{now[:10]}-{digest[:12]}.json"
+        delta_name = delta_filename(now, digest)
         atomic_write(deltas_dir / delta_name, delta)
         delta_files = sorted(deltas_dir.glob("*.json"))
         for stale in delta_files[:-180]:
