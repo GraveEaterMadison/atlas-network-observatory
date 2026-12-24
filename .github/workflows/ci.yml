@@ -43,6 +43,8 @@ jobs:
           test -s web/community.html
           test -s web/community.js
           test -s web/app.js
+          test -s web/probe-utils.js
+          test -s web/census.js
           test -s web/styles.css
           test -s web/robots.txt
           test -s web/sitemap.xml
