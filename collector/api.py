@@ -39,7 +39,21 @@ def query_events(events, since=None, until=None, event_type=None, country=None, 
         if end and (observed is None or observed > end): continue
         if event_type and event.get("event_type") != event_type: continue
         if country and not any(country in json.dumps(v) for k, v in change.items() if k == "country"): continue
-        if asn is not None and subject.get("id") != asn and str(asn) not in json.dumps(change): continue
+        if asn is not None:
+            if subject.get("type") == "asn":
+                if subject.get("id") != asn:
+                    continue
+            elif subject.get("type") == "probe":
+                changed_asns = (
+                    change.get("asn_v4"), change.get("asn_v6")
+                )
+                if not any(
+                    isinstance(value, dict) and asn in (value.get("from"), value.get("to"))
+                    for value in changed_asns
+                ):
+                    continue
+            else:
+                continue
         if probe_id is not None and (subject.get("type") != "probe" or str(subject.get("id")) != str(probe_id)): continue
         output.append(event)
     return output

@@ -95,6 +95,26 @@ class TemporalTests(unittest.TestCase):
         self.assertEqual(event["change"]["added_prefixes"], ["198.51.100.0/24"])
         self.assertEqual(event["change"]["removed_prefixes"], ["192.0.2.0/24"])
 
+    def test_asn_filter_matches_only_exact_asn_subjects_and_probe_asn_changes(self):
+        events = [
+            {"event_id": "probe-id-collision", "subject": {"type": "probe", "id": 12322},
+             "change": {"country": {"from": "IN", "to": "DE"}}},
+            {"event_id": "probe-asn-change", "subject": {"type": "probe", "id": 7},
+             "change": {"asn_v4": {"from": 12322, "to": 24940}}},
+            {"event_id": "asn-record", "subject": {"type": "asn", "id": 12322},
+             "change": {"holder": {"from": "A", "to": "B"}}},
+        ]
+        selected = query_events(events, asn=12322)
+        self.assertEqual(
+            {event["event_id"] for event in selected},
+            {"probe-asn-change", "asn-record"},
+        )
+        self.assertEqual(
+            [event["event_id"] for event in query_events(events, asn=24940)],
+            ["probe-asn-change"],
+        )
+        self.assertEqual(query_events(events, asn=3122), [])
+
     def test_csv_export_and_query_filters(self):
         events = [{
             "event_id": "abc", "observed_at": "2026-12-13T00:00:00+00:00",
