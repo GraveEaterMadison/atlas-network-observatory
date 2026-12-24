@@ -44,7 +44,7 @@
     <section class="registry-intro">
       <div class="overline"><span class="live-dot"></span> FIELD RECORD 006 <span class="overline-rule"></span> MEASUREMENT METHODS</div>
       <h1>Measurements,<br><i>with receipts.</i></h1>
-      <p>A read-only catalogue of public RIPE Atlas measurements. Ping summaries expose the exact measurement, observed probe set, 24-hour query window, packet/sample counts and transformation version. Other public measurement types are catalogued without pretending they are latency tests.</p>
+      <p>A read-only, bounded catalogue of ongoing public RIPE Atlas ping measurements. Ping summaries expose the exact measurement, observed probe set, 24-hour query window, packet/sample counts and transformation version. Other public measurement types are catalogued without pretending they are latency tests.</p>
       <div class="registry-downloads">
         <a href="data/measurements/registry.json">DOWNLOAD CATALOGUE · JSON ↓</a>
         <a href="data/measurements/ping-summaries.json">DOWNLOAD SUMMARIES · JSON ↓</a>
@@ -57,8 +57,8 @@
       <div><strong id="generated-at">—</strong><span>REGISTRY GENERATED · UTC</span></div>
     </section>
     <section id="catalogue" class="content-section">
-      <div class="section-index"><span>01</span><span>PUBLIC CATALOGUE</span></div>
-      <div class="section-heading section-heading-inline"><h2>What is being<br><i>measured.</i></h2><p>Public metadata only. Measurement owners, targets and status are shown as returned by RIPE Atlas. The catalogue is a paginated live-source read, not an atomic census.</p></div>
+      <div class="section-index"><span>01</span><span>ONGOING PING SAMPLE</span></div>
+      <div class="section-heading section-heading-inline"><h2>What is being<br><i>measured.</i></h2><p>Partial catalogue: up to 500 ongoing public ping measurements, ranked by scheduled probe count. Other measurement types and stopped measurements are outside this view; this is not a census.</p></div>
       <div class="registry-tools"><label for="registry-search">FILTER</label><input id="registry-search" type="search" placeholder="Type, target, description or ID"><span id="catalogue-count">LOADING</span></div>
       <div class="network-table-wrap">
         <table class="registry-table">

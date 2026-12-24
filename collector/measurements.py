@@ -22,8 +22,8 @@ from pathlib import Path
 BASE = "https://atlas.ripe.net/api/v2/measurements/"
 UA = "ATLAS-Network-Observatory/0.1 (+https://github.com/GraveEaterMadison/atlas-network-observatory)"
 TRANSFORMATION_VERSION = "1.0.0"
-CATALOGUE_MAX_PAGES = 200
-CATALOGUE_PAGE_SIZE = 500
+CATALOGUE_LIMIT = 500
+CATALOGUE_PAGE_SIZE = CATALOGUE_LIMIT
 SUMMARY_LIMIT = 8
 WINDOW_HOURS = 24
 MAX_RESULT_BYTES = 12 * 1024 * 1024
@@ -56,45 +56,50 @@ def fetch_json(url: str, max_bytes: int = 20 * 1024 * 1024):
     raise RuntimeError("RIPE Atlas retries exhausted")
 
 
-def fetch_catalogue(max_pages=CATALOGUE_MAX_PAGES):
-    """Return all public catalogue records by following RIPE Atlas pagination."""
+def fetch_catalogue(limit=CATALOGUE_LIMIT):
+    """Fetch a bounded, explicitly partial set of ongoing public ping measurements."""
+    if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 500:
+        raise ValueError("catalogue limit must be an integer from 1 to 500")
     query = urllib.parse.urlencode({
-        "is_public": "true", "hidden": "false", "page": 1,
-        "page_size": CATALOGUE_PAGE_SIZE, "fields": FIELDS,
+        "is_public": "true", "hidden": "false", "status": "2", "type": "ping",
+        "page": 1, "page_size": limit, "fields": FIELDS,
         "format": "json", "sort": "-probes_scheduled",
     })
-    current_url = BASE + "?" + query
-    records, seen, visited_urls, page = [], set(), set(), 0
-    while page < max_pages:
-        if current_url in visited_urls:
-            raise RuntimeError("RIPE Atlas measurement catalogue pagination cycle detected")
-        visited_urls.add(current_url)
-        payload = fetch_json(current_url)
-        page += 1
-        if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
-            raise RuntimeError("Unexpected RIPE Atlas measurement catalogue response")
-        for item in payload["results"]:
-            if not isinstance(item, dict) or item.get("is_public") is not True:
-                continue
-            mid = item.get("id")
-            if isinstance(mid, int) and not isinstance(mid, bool) and mid > 0 and mid not in seen:
-                seen.add(mid)
-                records.append(item)
-        next_url = payload.get("next")
-        if not next_url or not payload["results"]:
-            return records, page
-        if page >= max_pages:
-            raise RuntimeError("Measurement catalogue page limit reached; refusing incomplete publication")
-        if not isinstance(next_url, str):
-            raise RuntimeError("Invalid RIPE Atlas measurement catalogue next link")
-        resolved = urllib.parse.urljoin(current_url, next_url)
-        parsed = urllib.parse.urlsplit(resolved)
-        if (parsed.scheme != "https" or parsed.hostname != "atlas.ripe.net"
-                or parsed.port not in (None, 443) or parsed.username or parsed.password
-                or parsed.path.rstrip("/") != "/api/v2/measurements"):
-            raise RuntimeError("Untrusted RIPE Atlas measurement catalogue next link")
-        current_url = resolved
-    raise RuntimeError("Measurement catalogue page limit reached; refusing incomplete publication")
+    url = BASE + "?" + query
+    payload = fetch_json(url)
+    if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
+        raise RuntimeError("Unexpected RIPE Atlas measurement catalogue response")
+    records, seen = [], set()
+    for item in payload["results"]:
+        if not isinstance(item, dict) or item.get("is_public") is not True or item.get("type") != "ping":
+            continue
+        status = item.get("status")
+        status_id = status.get("id") if isinstance(status, dict) else None
+        status_name = status.get("name") if isinstance(status, dict) else status
+        if status_id is not None and status_id != 2:
+            continue
+        if isinstance(status_name, str) and status_name.lower() not in ("ongoing", "running"):
+            continue
+        mid = item.get("id")
+        if isinstance(mid, int) and not isinstance(mid, bool) and mid > 0 and mid not in seen:
+            seen.add(mid)
+            records.append(item)
+    if not records:
+        raise RuntimeError("RIPE Atlas returned no ongoing public ping measurements")
+    total_count = payload.get("count")
+    if isinstance(total_count, bool) or not isinstance(total_count, int) or total_count < len(records):
+        total_count = None
+    has_more = bool(payload.get("next")) or (total_count is not None and total_count > len(records))
+    metadata = {
+        "scope": "ongoing public ping measurements",
+        "filters": {"is_public": True, "hidden": False, "status": 2, "type": "ping"},
+        "limit": limit,
+        "page_size": limit,
+        "total_count": total_count,
+        "has_more": has_more,
+        "is_partial": True,
+    }
+    return records[:limit], 1, metadata
 
 
 def _percentile(values, fraction):
@@ -173,9 +178,18 @@ def build_registry(now=None, catalogue=None, result_fetcher=None):
     stop = now.astimezone(timezone.utc).replace(microsecond=0)
     start = stop - timedelta(hours=WINDOW_HOURS)
     if catalogue is None:
-        catalogue, pages = fetch_catalogue()
+        catalogue, pages, catalogue_meta = fetch_catalogue()
     else:
         pages = 1
+        catalogue_meta = {
+            "scope": "provided catalogue fixture",
+            "filters": {},
+            "limit": len(catalogue),
+            "page_size": len(catalogue),
+            "total_count": len(catalogue),
+            "has_more": False,
+            "is_partial": False,
+        }
     public = [item for item in catalogue if isinstance(item, dict) and item.get("is_public") is True]
     public.sort(key=lambda item: (
         int(item.get("probes_scheduled") or 0),
@@ -221,11 +235,15 @@ def build_registry(now=None, catalogue=None, result_fetcher=None):
     return {
         "schema_version": "1.0.0",
         "generated_at": stop.isoformat(),
-        "source": "https://atlas.ripe.net/api/v2/measurements/?is_public=true&hidden=false",
-        "catalogue": {"public_measurement_count": len(registry), "pages_read": pages,
-                      "page_size": CATALOGUE_PAGE_SIZE, "page_limit": CATALOGUE_MAX_PAGES},
+        "source": "https://atlas.ripe.net/api/v2/measurements/?is_public=true&hidden=false&status=2&type=ping",
+        "catalogue": {
+            "public_measurement_count": len(registry),
+            "pages_read": pages,
+            **catalogue_meta,
+        },
         "methodology": {
-            "selection": f"Top {SUMMARY_LIMIT} public ping measurements by scheduled probe count",
+            "selection": f"Top {SUMMARY_LIMIT} of up to {CATALOGUE_LIMIT} ongoing public ping measurements by scheduled probe count",
+            "catalogue_scope": "Ongoing public ping measurements only; this is a bounded partial catalogue, not a census.",
             "summary_window_hours": WINDOW_HOURS,
             "results_filter": "public_only=true",
             "latency": "All packet RTT values; RIPE Atlas milliseconds are preserved",
@@ -233,7 +251,7 @@ def build_registry(now=None, catalogue=None, result_fetcher=None):
             "transformation_version": TRANSFORMATION_VERSION,
             "limitations": [
                 "The catalogue is a live paginated API, not an atomic snapshot.",
-                "Only public ping results are summarized; other measurement types are catalogued but not reduced to latency/loss.",
+                "Only ongoing public ping measurements are included; other measurement types and stopped measurements are outside this partial catalogue.",
                 "The 24-hour result window may contain no samples for stopped or intermittent measurements.",
                 "A missing result is not evidence of a network outage.",
                 "Probe IDs are those observed in the returned public result samples, not a promise of the complete configured probe set.",
@@ -287,8 +305,8 @@ def write_outputs(registry, output_dir):
     (output_dir / "ping-summaries.csv").write_text(output.getvalue(), encoding="utf-8", newline="")
 
 
-def validate_outputs(output_dir):
-    """Validate published JSON/CSV feeds and their reproducibility metadata."""
+def validate_outputs(output_dir, require_healthy=False):
+    """Validate published JSON/CSV feeds and optionally enforce operational health."""
     output_dir = Path(output_dir)
     registry = json.loads((output_dir / "registry.json").read_text(encoding="utf-8"))
     summaries = json.loads((output_dir / "ping-summaries.json").read_text(encoding="utf-8"))
@@ -328,6 +346,21 @@ def validate_outputs(output_dir):
         raise ValueError("Ping summary CSV is missing required columns")
     if summaries.get("count") != len(rows):
         raise ValueError("Ping summary count does not match rows")
+    if require_healthy:
+        if not measurements:
+            raise ValueError("Measurement catalogue is empty")
+        catalogue_meta = registry.get("catalogue") or {}
+        if catalogue_meta.get("is_partial") is not True:
+            raise ValueError("Measurement catalogue must declare its bounded partial scope")
+        generated_at = registry.get("generated_at")
+        if not isinstance(generated_at, str):
+            raise ValueError("Measurement registry timestamp is missing")
+        generated = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
+        if generated.tzinfo is None:
+            raise ValueError("Measurement registry timestamp must include a timezone")
+        age_hours = (datetime.now(timezone.utc) - generated.astimezone(timezone.utc)).total_seconds() / 3600
+        if age_hours > 18 or age_hours < -1:
+            raise ValueError(f"Measurement registry is stale or has a future timestamp ({age_hours:.1f} hours)")
     return True
 
 
@@ -335,9 +368,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("data/measurements"))
     parser.add_argument("--validate", action="store_true", help="validate existing published registry files without contacting RIPE Atlas")
+    parser.add_argument("--health", action="store_true", help="validate registry integrity, non-empty scope and freshness")
     args = parser.parse_args()
-    if args.validate:
-        validate_outputs(args.output)
+    if args.validate or args.health:
+        validate_outputs(args.output, require_healthy=args.health)
         print("Measurement registry validation passed.")
         return
     registry = build_registry()
