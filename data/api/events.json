@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T07:11:04.358866+00:00",
-  "count": 1401,
-  "deltas_retained": 1,
+  "generated_at": "2026-12-24T09:24:54.568338+00:00",
+  "count": 1519,
+  "deltas_retained": 2,
   "events": [
     {
       "event_type": "observation_gap",
@@ -45625,6 +45625,4794 @@
       },
       "explanation": "Probe appears in the current public connected-probe census.",
       "event_id": "ffee3beb8b2a9b62bf7b7a47142588ec95c26ad505d605d3c51a397ad9f71d97"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 12576,
+        "url": "https://atlas.ripe.net/probes/12576/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "0079ba295ee95801eca8bcb4600f7b27b5c006622367506c93f8e29d4a605bf6"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1014046,
+        "url": "https://atlas.ripe.net/probes/1014046/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "040357319f92c1c24746ca64024152a4ce0e9c46e8723ac93a7370f8e25e4fa5"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 27080,
+        "url": "https://atlas.ripe.net/probes/27080/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "052131604e7342ba1570e3273182098b9c4d20b00edb63445c2a4367759b1f5a"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 3209,
+        "url": "https://stat.ripe.net/AS3209"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 297,
+              "ips": 12689664
+            },
+            "v6": {
+              "prefixes": 19,
+              "48s": 70123527
+            }
+          },
+          "observed_neighbours": 120
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 297,
+              "ips": 12689664
+            },
+            "v6": {
+              "prefixes": 19,
+              "48s": 70123527
+            }
+          },
+          "observed_neighbours": 121
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "060a161ff49cb65354186e75ab1181672387547eadaed3efcbbf1429bbbce005"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019940,
+        "url": "https://atlas.ripe.net/probes/1019940/"
+      },
+      "change": {
+        "kind": "probe_first_observed"
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "Probe appears in the current public connected-probe census.",
+      "event_id": "072a5124cde257b762a7906f1329dcb4afd6a1625c6331fe09a11cbd66a9ea19"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019258,
+        "url": "https://atlas.ripe.net/probes/1019258/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 32346,
+          "to": 49304
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "0a300838fa54c69b5178aa9fdf1f4ebd9f7b478ec3a5aa0d81245d6d9e9d0893"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 62789,
+        "url": "https://atlas.ripe.net/probes/62789/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "0b62ae86e0f3e7b73830441e9807473e9648e27f28ab6797f50292ce12c2d05d"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 18550,
+        "url": "https://atlas.ripe.net/probes/18550/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "0e73d51fb59b20dc576fcd20370e5b5a6d8f0b0791d5cd62aa6632fae48a5d93"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 2856,
+        "url": "https://stat.ripe.net/AS2856"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 323,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 312,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 569,
+              "ips": 13963264
+            },
+            "v6": {
+              "prefixes": 7,
+              "48s": 8912900
+            }
+          },
+          "observed_neighbours": 236
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 323,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 312,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 569,
+              "ips": 13963264
+            },
+            "v6": {
+              "prefixes": 7,
+              "48s": 8912900
+            }
+          },
+          "observed_neighbours": 237
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "0ee96302c6172eb8b31a7a9cdb7fd6dbd4a3540645bcd4d8a1f582e0518131d6"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 24749,
+        "url": "https://atlas.ripe.net/probes/24749/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "101155ea716505c0871d1383ddf2ad3c920f7c4149c7e4f5318d27b9c4b39978"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 51935,
+        "url": "https://atlas.ripe.net/probes/51935/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "10301418fafabac38cc141b50e3684b4b013b39ef06f0a98d8ecf7112ad01aa5"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 26315,
+        "url": "https://atlas.ripe.net/probes/26315/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "16999e1ecbdbff517247926e6736ac1580a350c85d8164ccdddd81f915081214"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 7922,
+        "url": "https://stat.ripe.net/AS7922"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 428,
+              "ips": 68239104
+            },
+            "v6": {
+              "prefixes": 5,
+              "48s": 554172417
+            }
+          },
+          "observed_neighbours": 142
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 428,
+              "ips": 68239104
+            },
+            "v6": {
+              "prefixes": 5,
+              "48s": 554172417
+            }
+          },
+          "observed_neighbours": 143
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "1f1ead146f24fa499ceee0a8db5ffaa4ebbc1eaf0687a4ce23a9ff942c909981"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1003553,
+        "url": "https://atlas.ripe.net/probes/1003553/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "2021ed92bd78e7740f74d2a54132e8574086f38f5924e746c9ee0d30d42c3a1e"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 915,
+        "url": "https://atlas.ripe.net/probes/915/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "20be9ea56e57b19db0d2efca162e3e589aaa886304a59b6d8fff638229df6035"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 25245,
+        "url": "https://atlas.ripe.net/probes/25245/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "20f93c2528948ce153ca7abe9931ac9fa7cd6cc3be86041e0ffcd3602493bbfb"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 27058,
+        "url": "https://atlas.ripe.net/probes/27058/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "24fe5046fc3cf81519afeb9c2adf5a584da6b95d89d1d23b8d637244fd690ee8"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019938,
+        "url": "https://atlas.ripe.net/probes/1019938/"
+      },
+      "change": {
+        "kind": "probe_first_observed"
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "Probe appears in the current public connected-probe census.",
+      "event_id": "271d9e06e5fac1b0945c24c3de727342db83e08aa9c0cdc5122015154b8ec0e4"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 2860,
+        "url": "https://stat.ripe.net/AS2860"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 134,
+              "ips": 1771520
+            },
+            "v6": {
+              "prefixes": 8,
+              "48s": 1572864
+            }
+          },
+          "observed_neighbours": 81
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 134,
+              "ips": 1771520
+            },
+            "v6": {
+              "prefixes": 8,
+              "48s": 1572864
+            }
+          },
+          "observed_neighbours": 84
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "2a0bbd78cce4b9927707c5e51b1e210a1d90f779591a3d8760b93d50701f9f73"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 51782,
+        "url": "https://atlas.ripe.net/probes/51782/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "2ab10a1b4e48a8c098850d2f28792c7771a8e4ee3beca8d20ae57c750aa97990"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1008588,
+        "url": "https://atlas.ripe.net/probes/1008588/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "2c352776fa24c1de8910878f5c35f4861061dd3bd8b4dacd4995344336a1cfbc"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 12666,
+        "url": "https://atlas.ripe.net/probes/12666/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "30645ec2ea995ee1b58c444b29fda1250e3549061c658544bfef503cc71d02a7"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1010370,
+        "url": "https://atlas.ripe.net/probes/1010370/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "3557062c6b43f154b3d0d2df56a36f4d7cc99e6994210987018d2c2697861d38"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 289,
+        "url": "https://atlas.ripe.net/probes/289/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "3a938639716a396d2d6a5eb27f3c3c5d2e2bb66fc34dce717df2c85f87727d16"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 54211,
+        "url": "https://atlas.ripe.net/probes/54211/"
+      },
+      "change": {
+        "country": {
+          "from": null,
+          "to": "NL"
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "3c15bb7941e95d46c13f785d299c1eafa04058e9cc6e919b25c723a7923d22a5"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 24801,
+        "url": "https://atlas.ripe.net/probes/24801/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "3ef0ac3ba60b9ac677a1663d82a4e9a5b603b58a853bde0688868e07b05e3c5f"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 26323,
+        "url": "https://atlas.ripe.net/probes/26323/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "41b6374e9cee6287ca0e90e053d8dc062902521d3b5ee1980304073e461cfdef"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1004662,
+        "url": "https://atlas.ripe.net/probes/1004662/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "47c3064b11048e5440ac003797ba6c87e166912ebdedc4a70fff5b88cf551152"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 5650,
+        "url": "https://stat.ripe.net/AS5650"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 1073,
+              "ips": 10858496
+            },
+            "v6": {
+              "prefixes": 7,
+              "48s": 1114112
+            }
+          },
+          "observed_neighbours": 247
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 1073,
+              "ips": 10858496
+            },
+            "v6": {
+              "prefixes": 7,
+              "48s": 1114112
+            }
+          },
+          "observed_neighbours": 251
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "487ccae96fe3f810dedcb4fe631cb466c3c31b69a0e341a3ab69c3a9ac1c1ab5"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1012285,
+        "url": "https://atlas.ripe.net/probes/1012285/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "48b467aef37a64aa1dfea6af7fd5c84e2549936238161a52e320953f9ee4dc66"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1018147,
+        "url": "https://atlas.ripe.net/probes/1018147/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "4a93bca37fda785537cba11890e07d53d3a5db480b15059ccdff973b26a14d0e"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1003693,
+        "url": "https://atlas.ripe.net/probes/1003693/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "4beb14d51b345f8c6a41c1a43c395b7017f66aab33db924cc5f41f215cf6e7ff"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019677,
+        "url": "https://atlas.ripe.net/probes/1019677/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "4c62ba71658161c54122bd7f827384c14dec1eb7e4b669066412f7ebc4ac12fa"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1008624,
+        "url": "https://atlas.ripe.net/probes/1008624/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "4e190eec579371321903cdabd56b3d652095cb04c7b6252e93b0361cb899191c"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1015576,
+        "url": "https://atlas.ripe.net/probes/1015576/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "55412d41fd0259384e8489592a1df53d059ee7def3422b35ac691e456b1b98d2"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1015555,
+        "url": "https://atlas.ripe.net/probes/1015555/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "56d35e1e827668913c661b477fbb95bd895d006e69fe7a5120bb5428f3d7b341"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 52243,
+        "url": "https://atlas.ripe.net/probes/52243/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "56edfb2794f77d2e2f8f05ebcc447b51a6bf448a0a6578305f642c0da280ca8c"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 24037,
+        "url": "https://atlas.ripe.net/probes/24037/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "57554767fcc429c45e71347a641a4104cc1b27cda2bf6a8849818bc2d456f2ae"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1017999,
+        "url": "https://atlas.ripe.net/probes/1017999/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "5da00eb096f6e6dcddde97c3cf11e78b39892266e8a408e5c7e30ccdd7a7133d"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1012853,
+        "url": "https://atlas.ripe.net/probes/1012853/"
+      },
+      "change": {
+        "asn_v6": {
+          "from": 24560,
+          "to": null
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "5dc86b0a30dfc37e0d368c6ad669337705572b175ecf580005f3198d0e51e01c"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 65729,
+        "url": "https://atlas.ripe.net/probes/65729/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "60e12e6287d728733cf5c073bcb19bccf95bc5dfaa20a7afde3e895fc7f337f2"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1016474,
+        "url": "https://atlas.ripe.net/probes/1016474/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "63fe3dfc270e5033f071e350ce7e7f40978ba39e0e6650a02bc4c1e07074a632"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1004512,
+        "url": "https://atlas.ripe.net/probes/1004512/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 9145,
+          "to": null
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "6c3aac1c7f80955b2985159432617441e3b53a9751942266a891dfc7c544fa75"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 26328,
+        "url": "https://atlas.ripe.net/probes/26328/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "6e6e69762c78781f114da750ed9491f465cebbae3bfc602b5df53b14192ee9a7"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019146,
+        "url": "https://atlas.ripe.net/probes/1019146/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "71e2148ccf8644bfff1f995842344f5d61802b21c6625f3fd617648fdbb404bd"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 64683,
+        "url": "https://atlas.ripe.net/probes/64683/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "739fb6c7ef9adfb98aab2deeb6edf12ab6159e00de51dff09f7d09f96c5a0cfe"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 27108,
+        "url": "https://atlas.ripe.net/probes/27108/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "7528471362979cdbe4a01957a2dde73b2d42e6ca2d656848440ca437cebe2fd8"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 4764,
+        "url": "https://stat.ripe.net/AS4764"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 461,
+              "ips": 396288
+            },
+            "v6": {
+              "prefixes": 21,
+              "48s": 4788230
+            }
+          },
+          "observed_neighbours": 190
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 461,
+              "ips": 396288
+            },
+            "v6": {
+              "prefixes": 21,
+              "48s": 4788230
+            }
+          },
+          "observed_neighbours": 191
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "7716e859bb9ef467f1443c3c2e7f7cd2003b5e52811b73b3a4d0fdea15c6fe7a"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1000879,
+        "url": "https://atlas.ripe.net/probes/1000879/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "7af72725797a186eddde0ee35ee625edb03ef2f83c3773c8a0934ea5dcdacb23"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1017998,
+        "url": "https://atlas.ripe.net/probes/1017998/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "7c771879e79bf45ccbebfcb16e40b31c9a22ea2e1e23fcac0fe8c3e833136f0b"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1012746,
+        "url": "https://atlas.ripe.net/probes/1012746/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "7d9f68e5c47fd55dbbfb99861e1045ff0d867ea8460ccec263a27b8b3ef88dee"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 209,
+        "url": "https://stat.ripe.net/AS209"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 1581,
+              "ips": 19843840
+            },
+            "v6": {
+              "prefixes": 31,
+              "48s": 17039360
+            }
+          },
+          "observed_neighbours": 277
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 1581,
+              "ips": 19843840
+            },
+            "v6": {
+              "prefixes": 31,
+              "48s": 17039360
+            }
+          },
+          "observed_neighbours": 275
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "7fc1642eb84d789b7961be647580226c8f6d6371efcc051d676e9e25174b8014"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1009860,
+        "url": "https://atlas.ripe.net/probes/1009860/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "84c31b3db221eea5db22d894d615c021ca2caa4846d4bcd9c962bce7dfe0b2fa"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 7018,
+        "url": "https://stat.ripe.net/AS7018"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 617,
+              "ips": 96422656
+            },
+            "v6": {
+              "prefixes": 14,
+              "48s": 35192841
+            }
+          },
+          "observed_neighbours": 2292
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 617,
+              "ips": 96422656
+            },
+            "v6": {
+              "prefixes": 14,
+              "48s": 35192841
+            }
+          },
+          "observed_neighbours": 2291
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "84f54d8b780cb0b4a7a07fd2475cffea8c490b8a06f611110467e23f3f01cb70"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 3462,
+        "url": "https://stat.ripe.net/AS3462"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 243,
+              "ips": 12230400
+            },
+            "v6": {
+              "prefixes": 81,
+              "48s": 7472385
+            }
+          },
+          "observed_neighbours": 319
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 243,
+              "ips": 12230400
+            },
+            "v6": {
+              "prefixes": 81,
+              "48s": 7472385
+            }
+          },
+          "observed_neighbours": 337
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "8708475f4cd69c522c2eb2e89a653979830bba5c46b20286d7bf571cfa453f54"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 5089,
+        "url": "https://stat.ripe.net/AS5089"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 287,
+              "ips": 8498944
+            },
+            "v6": {
+              "prefixes": 3,
+              "48s": 8454144
+            }
+          },
+          "observed_neighbours": 69
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 287,
+              "ips": 8498944
+            },
+            "v6": {
+              "prefixes": 3,
+              "48s": 8454144
+            }
+          },
+          "observed_neighbours": 71
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "8794ebc33248d9cf8087f03708d05197989968d0a6f409abf997d00c07b1c09b"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 27074,
+        "url": "https://atlas.ripe.net/probes/27074/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "87bcc5f2d6642bd0b6f580788fc10b201062a8a3772316aa138060502a77e48f"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 19328,
+        "url": "https://atlas.ripe.net/probes/19328/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "8a936d42b11528773ff93c40d69c69287eb7f4c83b9e4baad9f3e6200641253c"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 27728,
+        "url": "https://atlas.ripe.net/probes/27728/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "8ba3de5e5ee23e36a6134a9b855559dfa6637b46d01dfd175937fbe815f1694a"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 27059,
+        "url": "https://atlas.ripe.net/probes/27059/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "8cc6fcaad3fdcba65d0eccca946f731ec5d94151269cdd5ff6ba51473d34f4ce"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 27072,
+        "url": "https://atlas.ripe.net/probes/27072/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "8db3405cedd8ea449b3d26819eb19b41f233b8b331d9edd32f864c81437cb990"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 24890,
+        "url": "https://atlas.ripe.net/probes/24890/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "923c398750752cdeee574274582580b73b4aab2bc56f0f6a7a814774bca49fcf"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1013686,
+        "url": "https://atlas.ripe.net/probes/1013686/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "98a36c584c2291382e9293b6f84e7c8b164f2b81c618421b11ceabe0e5198b7c"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 5410,
+        "url": "https://stat.ripe.net/AS5410"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 20,
+              "ips": 7092224
+            },
+            "v6": {
+              "prefixes": 2,
+              "48s": 1048576
+            }
+          },
+          "observed_neighbours": 70
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 20,
+              "ips": 7092224
+            },
+            "v6": {
+              "prefixes": 2,
+              "48s": 1048576
+            }
+          },
+          "observed_neighbours": 73
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "9e1de738c638e3400c179c1bef5ecb565bffe3f88b3db25bac5e62011271fc75"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 63067,
+        "url": "https://atlas.ripe.net/probes/63067/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 9808,
+          "to": 4134
+        },
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "a0a3c2b0c9a1c3df74d1d5f6b092400ba2cf1e1e0a7d5e64f1900fffdf96adb7"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 50486,
+        "url": "https://atlas.ripe.net/probes/50486/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "a3919014d72edd2edfa1d837557952b50c8b242ce7699f9055ad2dc66bb36e0c"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1042,
+        "url": "https://atlas.ripe.net/probes/1042/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "a72274ef01b31dd063c07644b0e4e41ec7e10015a89e1042d0e083ff4e6e0a4a"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1008623,
+        "url": "https://atlas.ripe.net/probes/1008623/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "a7707634468111a44fc482031b1ba8065d6b09e94eb356ad4c0719a1deebd656"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1010647,
+        "url": "https://atlas.ripe.net/probes/1010647/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 9009,
+          "to": 20278
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "a7caea7e61c6cda5c8a455697c6c53252ff113b69d1ad54b38d85d8f7677e9e0"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 3215,
+        "url": "https://stat.ripe.net/AS3215"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 930,
+              "ips": 20099328
+            },
+            "v6": {
+              "prefixes": 45,
+              "48s": 2850845
+            }
+          },
+          "observed_neighbours": 159
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 930,
+              "ips": 20099328
+            },
+            "v6": {
+              "prefixes": 45,
+              "48s": 2850845
+            }
+          },
+          "observed_neighbours": 163
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "a85644a0e189bcb236087899ff1f6fdc58044cabdec84a433ccefdde2b57af5e"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 26313,
+        "url": "https://atlas.ripe.net/probes/26313/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "a9d0b3f36c43999615d2d2147bfc442fc3db5918cc6bf007b57772f2da32acd7"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 62990,
+        "url": "https://atlas.ripe.net/probes/62990/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "aaf13996e88c524dfa30b28d1a26e69551a26ae2c33b4d9e683b7337b859a3fd"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 1136,
+        "url": "https://stat.ripe.net/AS1136"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 312,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 421,
+              "ips": 7281664
+            },
+            "v6": {
+              "prefixes": 15,
+              "48s": 8454472
+            }
+          },
+          "observed_neighbours": 96
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 312,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 421,
+              "ips": 7281664
+            },
+            "v6": {
+              "prefixes": 15,
+              "48s": 8454472
+            }
+          },
+          "observed_neighbours": 97
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "b05bfec6fbb5e566287d4f3d9ae8286d120b1f8849c7c9c48d1cfc9fac42aa80"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 60871,
+        "url": "https://atlas.ripe.net/probes/60871/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "b256b610d56740ac7db2dd9dbe7a97bfb2bf748d529ef3aada0a9505b9742717"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 55074,
+        "url": "https://atlas.ripe.net/probes/55074/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "b3ad144a53e2d5e07d20cb328cd77966742249e5d6dbe662132e7c63ed0f6816"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 51695,
+        "url": "https://atlas.ripe.net/probes/51695/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "b4add3d1686fb7ef511fac368665358da1292e0719c2ad59b8579e323f4aa5f9"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 12441,
+        "url": "https://atlas.ripe.net/probes/12441/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 45758,
+          "to": 9464
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "bbdbf92470538ee26f1f42977c599a58735b7c026e46d1cfd7d31b092b1b2c1b"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1018402,
+        "url": "https://atlas.ripe.net/probes/1018402/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "bbf416bd0128889c04c15d01cf5726d7983cc9ce687edc09039caa5936c3b201"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 3320,
+        "url": "https://stat.ripe.net/AS3320"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 306,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 917,
+              "ips": 34242304
+            },
+            "v6": {
+              "prefixes": 42,
+              "48s": 538772019
+            }
+          },
+          "observed_neighbours": 724
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 306,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 917,
+              "ips": 34242304
+            },
+            "v6": {
+              "prefixes": 42,
+              "48s": 538772019
+            }
+          },
+          "observed_neighbours": 725
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "bcf1a3c1eda439670994d5dcf48d5406189ebc1e477554c60b9fb8dcedf58064"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 35733,
+        "url": "https://atlas.ripe.net/probes/35733/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "bd1fb0b4d41258a3bdb12211aac9376a75a794c4e18e4f7d2a682edc1e4759b6"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1018200,
+        "url": "https://atlas.ripe.net/probes/1018200/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "bd7e4dc48d34841cd48e528130aae0bb34c1203e211221160c953daf44bd434b"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 62559,
+        "url": "https://atlas.ripe.net/probes/62559/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 23969,
+          "to": 133481
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "bdda9cd29056c89b1276b7b341a58774829bc80f279c7fdd18c0c3fab5a04411"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1006124,
+        "url": "https://atlas.ripe.net/probes/1006124/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 1136,
+          "to": 206238
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "bf59ddd0be6b467b108e3defd490346992474df2f126847bd9835cce80363dad"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 50485,
+        "url": "https://atlas.ripe.net/probes/50485/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "c067f10e9fe0392dfb1167e38cbd19dc7c5827b3a470bfe19994442b33299f8d"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 12558,
+        "url": "https://atlas.ripe.net/probes/12558/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "c18e384ec3a85d7f4ce37e0170a2101865925f4723dd24297c3f06a53f47aec1"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 35737,
+        "url": "https://atlas.ripe.net/probes/35737/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "c2215aaa1fee1bfa837ccc7d967fb434f93083d6b514f667d3b88f393ed7e17c"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019911,
+        "url": "https://atlas.ripe.net/probes/1019911/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "c413a34c649ae32c21146ba009b2288198e0e3d7fde4488df8c019c54617c43e"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 26345,
+        "url": "https://atlas.ripe.net/probes/26345/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "c98b78b1133f541cfd36c91972cc13e56767165a6764acb658511153935d7df1"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 7670,
+        "url": "https://atlas.ripe.net/probes/7670/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "caf02289121b92c7e6d6be9a872133f11fec33a3219b0af3b3855bf4926b90c3"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1002874,
+        "url": "https://atlas.ripe.net/probes/1002874/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "cb10a7b31b52a1c6a97b38ba11097b5ff606b747352aabbd6415552f955e99f9"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 35287,
+        "url": "https://atlas.ripe.net/probes/35287/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "cb4ed5a3bd097b03ad62dfeedeb51c93ef97eba6181e51a96e0cfbb290e96c97"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 64704,
+        "url": "https://atlas.ripe.net/probes/64704/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "cb9dbd388a5f57ac0d7fb9a20b127648ba5606ae0de9d612aec4c3daaa2f1159"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 25389,
+        "url": "https://atlas.ripe.net/probes/25389/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "d0cdf18822df30f8f424ee78fa34a2de39be294423ea6df29f95e488208de8e9"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 54570,
+        "url": "https://atlas.ripe.net/probes/54570/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "d3040663a6fdf205680e83bce40f1b40786aa4614f6a6a0afa3cde1f5a60ef74"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1017618,
+        "url": "https://atlas.ripe.net/probes/1017618/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 9808,
+          "to": 4837
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "d538296fbf2b928a5d1142b44ad1480ab8fc6961c11a148c41140e74432da56d"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1018238,
+        "url": "https://atlas.ripe.net/probes/1018238/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 56048,
+          "to": 31898
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "d7bc4184106e4fcb026f860470fa8bb6e76f81c9f79c11ab2e58e5e176eeff6f"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1014405,
+        "url": "https://atlas.ripe.net/probes/1014405/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "dbf3f932585ea0a3cf9fdf5da5326e3343c9508a54710d772600439b4a37b455"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1012409,
+        "url": "https://atlas.ripe.net/probes/1012409/"
+      },
+      "change": {
+        "country": {
+          "from": "CA",
+          "to": "US"
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "dc2d899033eaf209ee3c5f355786e62aa7fe76a4432f8ea9535ce7cfa8e3b94f"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 5432,
+        "url": "https://stat.ripe.net/AS5432"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 81,
+              "ips": 3917056
+            },
+            "v6": {
+              "prefixes": 3,
+              "48s": 5242880
+            }
+          },
+          "observed_neighbours": 12
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 81,
+              "ips": 3917056
+            },
+            "v6": {
+              "prefixes": 3,
+              "48s": 5242880
+            }
+          },
+          "observed_neighbours": 13
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "dc70a2f089a2c02b843a956ae3e054db3823b5e494efc1389bba6330eaf13fc6"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 51735,
+        "url": "https://atlas.ripe.net/probes/51735/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "de17b58789790b463188c084c76199c9eaaa52852d944c757f2006088be27960"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 25791,
+        "url": "https://atlas.ripe.net/probes/25791/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "dfaaad40740c86f471490e5f38f7e40e20d70d7f7d51ebdac44af16fdb5e0065"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 3303,
+        "url": "https://stat.ripe.net/AS3303"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 342,
+              "ips": 3515648
+            },
+            "v6": {
+              "prefixes": 47,
+              "48s": 3118093
+            }
+          },
+          "observed_neighbours": 1187
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 342,
+              "ips": 3515648
+            },
+            "v6": {
+              "prefixes": 47,
+              "48s": 3118093
+            }
+          },
+          "observed_neighbours": 1195
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "e0c9d586404104b4f306037f97421f7f88c7c760931c19c2a201d71e0e71c82a"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1001193,
+        "url": "https://atlas.ripe.net/probes/1001193/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "e1babe8508ca2f55612fa959a598dd799dd5b3730bd313a15300fc84a08bc676"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 26351,
+        "url": "https://atlas.ripe.net/probes/26351/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "e28ae265335b716d3110bd1060425a129a853731a640521e179793734b7062bb"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 61860,
+        "url": "https://atlas.ripe.net/probes/61860/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "e7cdf730a47bd3c5a78f94fe76bec55b5a448c25af0bd55c4e6291eb1c4c84cb"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "asn",
+        "id": 5617,
+        "url": "https://stat.ripe.net/AS5617"
+      },
+      "change": {
+        "kind": "routing_status_changed",
+        "from": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 76,
+              "ips": 5510400
+            },
+            "v6": {
+              "prefixes": 4,
+              "48s": 134742016
+            }
+          },
+          "observed_neighbours": 307
+        },
+        "to": {
+          "visibility": {
+            "v4": {
+              "ris_peers_seeing": 324,
+              "total_ris_peers": 324
+            },
+            "v6": {
+              "ris_peers_seeing": 313,
+              "total_ris_peers": 313
+            }
+          },
+          "announced_space": {
+            "v4": {
+              "prefixes": 76,
+              "ips": 5510400
+            },
+            "v6": {
+              "prefixes": 4,
+              "48s": 134742016
+            }
+          },
+          "observed_neighbours": 314
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_routing_observation": true,
+        "current_routing_observation": true
+      },
+      "explanation": "RIPEstat routing visibility or announced-space fields changed between collection times.",
+      "event_id": "e893cedbc344cc5793697c275ce25147adaeb04c8c0b8d2899a300320d17977f"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 26346,
+        "url": "https://atlas.ripe.net/probes/26346/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "ede991c4147c8f727b0b1e741f73d2c6f113773580528a6d5970600cdb9c3971"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 4128,
+        "url": "https://atlas.ripe.net/probes/4128/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "edeb28d02ff7ad21dccb3cc1b24136bf226638286b0d7f1b4684de97d1019e71"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1016888,
+        "url": "https://atlas.ripe.net/probes/1016888/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "ee21a7b032c57ee798f5e4a430e4b008c59f16be7e358c2a071ae976a6148245"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 51952,
+        "url": "https://atlas.ripe.net/probes/51952/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "f155b80155041db4baa86e34182d3c4790ec1216b5a09ecf606d7894dec2a56f"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 62450,
+        "url": "https://atlas.ripe.net/probes/62450/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "f20223f989c60df376c2a02c9b30a044633e52cd3de74adea5f739c9daf05c9f"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019939,
+        "url": "https://atlas.ripe.net/probes/1019939/"
+      },
+      "change": {
+        "kind": "probe_first_observed"
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "Probe appears in the current public connected-probe census.",
+      "event_id": "f2ddbeb133cba250f5e6373fbc8d76c94be6a2c7b992f9a43be776f6b9033b3e"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1014656,
+        "url": "https://atlas.ripe.net/probes/1014656/"
+      },
+      "change": {
+        "country": {
+          "from": "FR",
+          "to": "DE"
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "f95aa1764151de76169106e2c81c527f0c2bfc4498271699372a5b7f42232702"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1010502,
+        "url": "https://atlas.ripe.net/probes/1010502/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "f9d1e6130ba0dd0d7116c0ce262204650313b1f1b8a395b82126a9d170854960"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 52618,
+        "url": "https://atlas.ripe.net/probes/52618/"
+      },
+      "change": {
+        "status": {
+          "from": 3,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "fa3abf9f914c78619fad48867d0cab1419da5992ceb054265587be87821a9bf7"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 24972,
+        "url": "https://atlas.ripe.net/probes/24972/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "fb6ed68940d828833144d381afc623cb3224d710bd179a303b5a4379011834b3"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 64475,
+        "url": "https://atlas.ripe.net/probes/64475/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "fbe52d6c537ae9ad9b710543ce458a6ef06a4fae828f2c847707afab0e272846"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1018146,
+        "url": "https://atlas.ripe.net/probes/1018146/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-24T09:24:54.568338+00:00",
+      "previous_observed_at": "2026-12-24T07:11:04.358866+00:00",
+      "source_snapshots": {
+        "previous": "data/snapshots/057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d.json.gz",
+        "current": "data/snapshots/fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4.json.gz"
+      },
+      "source_digests": {
+        "previous": "057ca45add1fe74500ff971d9771a38117f2c47a0695f245b8f87d526c53060d",
+        "current": "fe841f5c6bbf1bd16181eef751a178461a61057ac511bc6afdde5bf24d0c1af4"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52686,
+        "current_public_probe_records": 52689,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52686
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "fdbe781c9fbb8a968579eaa40a12c0883a7b4ce2ee95c672895d17225e6fde28"
     }
   ]
 }
