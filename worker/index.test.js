@@ -110,16 +110,21 @@ test("browser app falls back to the full snapshot before compact views exist", (
 test("client rate-limit subjects are isolated and do not contain raw addresses", async () => {
   const firstAddress = "203.0.113.10";
   const secondAddress = "203.0.113.11";
+  const secret = "test-rate-limit-secret-with-at-least-32-characters";
   const first = await clientRateSubject(new Request("https://atlas.example/v1/reports", {
     headers: { "CF-Connecting-IP": firstAddress },
-  }));
+  }), secret);
   const second = await clientRateSubject(new Request("https://atlas.example/v1/reports", {
     headers: { "CF-Connecting-IP": secondAddress },
-  }));
+  }), secret);
   assert.match(first, /^client:[a-f0-9]{32}$/);
   assert.notEqual(first, second);
   assert.ok(!first.includes(firstAddress));
-  assert.equal(await clientRateSubject(new Request("https://atlas.example/")), "client:unknown");
+  assert.equal(await clientRateSubject(new Request("https://atlas.example/"), secret), "client:unknown");
+  assert.notEqual(
+    await clientRateSubject(new Request("https://atlas.example/"), secret),
+    await clientRateSubject(new Request("https://atlas.example/"), secret + "-rotated"),
+  );
 });
 
 test("request limits charge the client bucket before the global ceiling", async () => {
@@ -138,7 +143,7 @@ test("request limits charge the client bucket before the global ceiling", async 
   };
   await enforceRequestRateLimits(db, new Request("https://atlas.example/v1/reports", {
     headers: { "CF-Connecting-IP": "198.51.100.8" },
-  }));
+  }), "test-rate-limit-secret-with-at-least-32-characters");
   assert.equal(subjects.length, 2);
   assert.match(subjects[0], /^client:[a-f0-9]{32}$/);
   assert.equal(subjects[1], "global");

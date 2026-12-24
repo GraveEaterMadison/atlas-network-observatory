@@ -9,11 +9,22 @@ const hex = (bytes) => [...new Uint8Array(bytes)]
   .map((value) => value.toString(16).padStart(2, "0"))
   .join("");
 
-export async function clientRateSubject(request) {
+export async function clientRateSubject(request, secret) {
+  if (typeof secret !== "string" || secret.length < 32) {
+    throw new Error("RATE_LIMIT_SECRET must contain at least 32 characters");
+  }
   const address = request.headers.get("CF-Connecting-IP");
   if (!address) return "client:unknown";
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const digest = await crypto.subtle.sign(
+    "HMAC",
+    key,
     encoder.encode("atlas-client-rate-v1:" + address),
   );
   return "client:" + hex(digest).slice(0, 32);
@@ -35,8 +46,8 @@ export async function rate(db, subject, limit) {
   ).bind(windowStart - WINDOW_SECONDS).run();
 }
 
-export async function enforceRequestRateLimits(db, request) {
-  const subject = await clientRateSubject(request);
+export async function enforceRequestRateLimits(db, request, secret) {
+  const subject = await clientRateSubject(request, secret);
   await rate(db, subject, CLIENT_REQUEST_LIMIT);
   await rate(db, "global", GLOBAL_REQUEST_LIMIT);
 }

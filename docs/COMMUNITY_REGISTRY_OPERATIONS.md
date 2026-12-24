@@ -14,7 +14,7 @@ The Cloudflare Worker is deployed as a hosting target. Registry operations are i
 - D1 migrations: `migrations/0001_registry.sql` and `migrations/0002_registry_indexes.sql`
 - Apply migration 0002 in the Cloudflare D1 Console before enabling registry operations. It adds unique key-fingerprint enforcement and the public-feed pagination index.
 - Set the Worker variable `REGISTRY_ENABLED=true` only after every launch gate below is signed off. Without it, every `/v1/*` route returns HTTP 503 while `/health` remains available.
-- Set `ATLAS_ADMIN_TOKEN` as a Worker secret (minimum 32 random characters). Never put it in Git or chat. Operator routes must additionally be protected by Cloudflare Access with MFA and a narrowly scoped allowlist before launch.
+- Set `ATLAS_ADMIN_TOKEN` as a Worker secret (minimum 32 random characters). Set `RATE_LIMIT_SECRET` as a separate Worker secret (minimum 32 random characters); it is the HMAC key for per-client rate buckets. The Worker uses Cloudflare's platform-provided `CF-Connecting-IP`, stores only a keyed digest as the bucket identifier, and never persists the raw address. Rotating this secret resets active client buckets. Never put it in Git or chat. Operator routes must additionally be protected by Cloudflare Access with MFA and a narrowly scoped allowlist before launch.
 - Public read routes: `GET /v1/registry`, `GET /v1/reports?limit=50&cursor=...`, and `GET /v1/revocations`.
 - Write routes: `POST /v1/enroll` requires a one-time invitation; `POST /v1/reports` requires a valid Ed25519 signature; `POST /v1/nodes/{id}/rotate` requires an old-key signature. Invitation creation, revocation and deletion require the admin bearer secret.
 - The Worker uses protocol version 2 with RFC 8785 canonical JSON for Ed25519 signatures. The Python agent and verifier use the `rfc8785` package so both runtimes sign identical bytes. Numeric measurement values are bounded to the JavaScript safe-integer range for cross-runtime consistency.
@@ -52,7 +52,7 @@ Install the systemd unit as `/etc/systemd/system/atlas-registry.service`, create
 - Terminate TLS at a maintained reverse proxy; redirect HTTP to HTTPS and enable modern TLS.
 - Firewall Gunicorn so only the local reverse proxy can reach `127.0.0.1:8765`.
 - Put the admin API behind an authenticated access proxy with OIDC/MFA or mTLS. The bearer token is an additional control, not a substitute for MFA or role-based access control.
-- Apply per-client/IP request and connection limits at the trusted edge. The app deliberately does not trust forwarded client-IP headers.
+- Apply per-client/IP request and connection limits at the trusted edge. The Worker uses Cloudflare's platform-provided `CF-Connecting-IP` only for a keyed rate-limit bucket; do not trust arbitrary `X-Forwarded-For` or other client-supplied forwarding headers.
 - Use a dedicated unprivileged OS account, read-only application checkout, writable database directory only, and timely host security updates.
 - Keep the admin token in a secrets manager, rotate it, restrict it to a small operator group and never log it.
 - Use persistent local storage with validated SQLite locking semantics. Do not assume network filesystems are safe for SQLite.
@@ -74,7 +74,7 @@ Install the systemd unit as `/etc/systemd/system/atlas-registry.service`, create
 
 Invitation tokens are generated from cryptographically secure randomness; only their SHA-256 digests are persisted. They expire within at most seven days and can be redeemed once. The plaintext token is returned once by the invitation endpoint and must be delivered securely.
 
-POST requests require a declared content length, `application/json` content type and a body no larger than 64 KiB. Responses are JSON with `no-store` headers. A coarse service-wide ceiling of 600 requests/minute and a verified-node ceiling of 60 report/rotation operations/minute are persisted in SQLite. Unknown node IDs do not create per-node rate-limit rows, and invalid signatures do not consume a node's quota. These are single-database controls, not substitutes for edge per-client limits, WAF/bot protection or a distributed rate limiter.
+POST requests require a declared content length, `application/json` content type and a body no larger than 64 KiB. Responses are JSON with `no-store` headers. A per-client ceiling of 120 requests/minute is applied before the service-wide ceiling of 600 requests/minute; verified nodes also have a 60 report/rotation operations-per-minute limit. Client bucket identifiers are HMAC-derived using `RATE_LIMIT_SECRET`; raw IP addresses are not persisted. Unknown node IDs do not create per-node rate-limit rows, and invalid signatures do not consume a node's quota. These are single-database controls, not substitutes for edge WAF/bot protection or a distributed rate limiter.
 
 ## Deletion and retention
 
