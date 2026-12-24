@@ -57,15 +57,20 @@ def fetch_json(url: str, max_bytes: int = 20 * 1024 * 1024):
 
 
 def fetch_catalogue(max_pages=CATALOGUE_MAX_PAGES):
-    """Return all public catalogue records within a hard page bound."""
-    records, seen, page = [], set(), 1
-    while page <= max_pages:
-        query = urllib.parse.urlencode({
-            "is_public": "true", "hidden": "false", "page": page,
-            "page_size": CATALOGUE_PAGE_SIZE, "fields": FIELDS,
-            "format": "json", "sort": "-probes_scheduled",
-        })
-        payload = fetch_json(BASE + "?" + query)
+    """Return all public catalogue records by following RIPE Atlas pagination."""
+    query = urllib.parse.urlencode({
+        "is_public": "true", "hidden": "false", "page": 1,
+        "page_size": CATALOGUE_PAGE_SIZE, "fields": FIELDS,
+        "format": "json", "sort": "-probes_scheduled",
+    })
+    current_url = BASE + "?" + query
+    records, seen, visited_urls, page = [], set(), set(), 0
+    while page < max_pages:
+        if current_url in visited_urls:
+            raise RuntimeError("RIPE Atlas measurement catalogue pagination cycle detected")
+        visited_urls.add(current_url)
+        payload = fetch_json(current_url)
+        page += 1
         if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
             raise RuntimeError("Unexpected RIPE Atlas measurement catalogue response")
         for item in payload["results"]:
@@ -75,9 +80,20 @@ def fetch_catalogue(max_pages=CATALOGUE_MAX_PAGES):
             if isinstance(mid, int) and not isinstance(mid, bool) and mid > 0 and mid not in seen:
                 seen.add(mid)
                 records.append(item)
-        if not payload.get("next") or not payload["results"]:
+        next_url = payload.get("next")
+        if not next_url or not payload["results"]:
             return records, page
-        page += 1
+        if page >= max_pages:
+            raise RuntimeError("Measurement catalogue page limit reached; refusing incomplete publication")
+        if not isinstance(next_url, str):
+            raise RuntimeError("Invalid RIPE Atlas measurement catalogue next link")
+        resolved = urllib.parse.urljoin(current_url, next_url)
+        parsed = urllib.parse.urlsplit(resolved)
+        if (parsed.scheme != "https" or parsed.hostname != "atlas.ripe.net"
+                or parsed.port not in (None, 443) or parsed.username or parsed.password
+                or parsed.path.rstrip("/") != "/api/v2/measurements"):
+            raise RuntimeError("Untrusted RIPE Atlas measurement catalogue next link")
+        current_url = resolved
     raise RuntimeError("Measurement catalogue page limit reached; refusing incomplete publication")
 
 
