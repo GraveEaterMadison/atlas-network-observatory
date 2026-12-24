@@ -215,6 +215,27 @@ class CollectorTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "status='error'"):
             pipeline.ripestat_data(payload, "as-overview")
 
+    def test_ripestat_accepts_version_qualified_supported_status(self):
+        payload = {
+            "status": "ok", "status_code": 200,
+            "data_call_status": "supported - based on 2.1",
+            "version": "2.1", "data": {"holder": "Example"},
+        }
+        self.assertEqual(
+            pipeline.ripestat_data(payload, "as-overview"),
+            {"holder": "Example"},
+        )
+
+    def test_ripestat_rejects_malformed_version_qualified_supported_status(self):
+        for lifecycle in ("supported - based on unknown", "supported - based on 2.1 beta"):
+            with self.subTest(lifecycle=lifecycle):
+                payload = {
+                    "status": "ok", "status_code": 200,
+                    "data_call_status": lifecycle, "data": {"holder": "Example"},
+                }
+                with self.assertRaisesRegex(RuntimeError, "data_call_status"):
+                    pipeline.ripestat_data(payload, "as-overview")
+
     def test_ripestat_rejects_non_supported_endpoint_lifecycle(self):
         for lifecycle in ("deprecated", "development", "unsupported"):
             with self.subTest(lifecycle=lifecycle):
