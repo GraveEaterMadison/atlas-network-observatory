@@ -1,6 +1,6 @@
 """ATLAS public RIPE Atlas + RIPEstat snapshot collector (stdlib only)."""
 from __future__ import annotations
-import argparse, gzip, hashlib, json, os, tempfile, time, urllib.error, urllib.parse, urllib.request
+import argparse, gzip, hashlib, json, os, re, tempfile, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import Counter
 from datetime import datetime, timezone
@@ -96,7 +96,14 @@ def ripestat_data(payload, endpoint):
     ):
         raise RuntimeError(f"{endpoint}: RIPEstat status_code={status_code!r}: {payload.get('message', '')}")
     call_status = payload.get("data_call_status")
-    if call_status is not None and call_status != "supported":
+    supported_status = (
+        call_status == "supported"
+        or (
+            isinstance(call_status, str)
+            and re.fullmatch(r"supported - based on \\d+\\.\\d+", call_status) is not None
+        )
+    )
+    if call_status is not None and not supported_status:
         raise RuntimeError(f"{endpoint}: RIPEstat data_call_status={call_status!r}")
     data = payload.get("data")
     if not isinstance(data, dict):
