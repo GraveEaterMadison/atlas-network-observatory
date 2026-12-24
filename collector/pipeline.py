@@ -13,7 +13,7 @@ UA = "ATLAS-Network-Observatory/0.1 (+https://github.com/GraveEaterMadison/atlas
 ATLAS = "https://atlas.ripe.net/api/v2/probes/"
 RIPESTAT = "https://stat.ripe.net/data/as-overview/data.json"
 SCHEMA = "1.0.0"
-FIELDS = "asn_v4,asn_v6,country_code,latitude,longitude,status,is_anchor,is_public,first_connected,last_connected,firmware_version"
+FIELDS = "asn_v4,asn_v6,country_code,geometry,status,is_anchor,is_public,first_connected,last_connected,firmware_version"
 
 def get_json(url, retries=3):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
@@ -57,11 +57,16 @@ def fetch_probes(max_pages=500, connected_only=True):
                 continue
             def num(v):
                 return float(v) if isinstance(v, (int,float)) and not isinstance(v,bool) else None
+            geometry = p.get("geometry")
+            coordinates = geometry.get("coordinates") if isinstance(geometry, dict) else None
+            longitude = num(coordinates[0]) if isinstance(coordinates, list) and len(coordinates) >= 2 else None
+            latitude = num(coordinates[1]) if isinstance(coordinates, list) and len(coordinates) >= 2 else None
+            # RIPE Atlas GeoJSON coordinates are [longitude, latitude].
             pid = probe_id
             record = {
                 "id":pid,"asn_v4":p.get("asn_v4"),"asn_v6":p.get("asn_v6"),
-                "country":p.get("country_code"),"latitude":num(p.get("latitude")),
-                "longitude":num(p.get("longitude")),"status":p.get("status"),
+                "country":p.get("country_code"),"latitude":latitude,
+                "longitude":longitude,"status":p.get("status"),
                 "is_anchor":bool(p.get("is_anchor",False)),
                 "first_connected":p.get("first_connected"),"last_connected":p.get("last_connected"),
                 "firmware_version":p.get("firmware_version"),
@@ -284,7 +289,7 @@ def run(out):
       "quality":{"pagination_complete":True,"census_is_snapshot_consistent":False,
                  "duplicate_probe_records":duplicate_probe_records,"probe_state_duplicate_records":state_duplicates,
                  "probe_state_pagination_complete":True,"public_records_only":True,
-                 "coordinates_are_source_obfuscated":True,"ripestat_partial_errors":errors,
+                 "coordinates_are_source_obfuscated":True,"coordinate_geometry_requested":True,"ripestat_partial_errors":errors,
                  "ripestat_routing_partial_errors":routing_errors}
     }
     canonical=json.dumps(core,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()

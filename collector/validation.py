@@ -81,6 +81,17 @@ def validate_snapshot(snapshot):
         raise ValueError("Public-record privacy invariant failed")
     if quality.get("coordinates_are_source_obfuscated") is not True:
         raise ValueError("Coordinate provenance invariant failed")
+    if quality.get("coordinate_geometry_requested") is True:
+        coordinate_count = sum(
+            probe.get("latitude") is not None and probe.get("longitude") is not None
+            for probe in probes
+        )
+        minimum_coordinates = max(1, int(len(probes) * 0.05))
+        if coordinate_count < minimum_coordinates:
+            raise ValueError(
+                "Coordinate coverage is unexpectedly low: "
+                f"{coordinate_count}/{len(probes)} records have source geometry"
+            )
 
     probe_ids = []
     country_counts = Counter()

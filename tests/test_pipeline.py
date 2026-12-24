@@ -14,11 +14,11 @@ class CollectorTests(unittest.TestCase):
         get_json.return_value = {
             "results": [
                 {"id": 101, "is_public": True, "asn_v4": 64500, "country_code": "IN",
-                 "latitude": 20.1, "longitude": 78.2, "status": 1, "is_anchor": True},
+                 "geometry": {"type": "Point", "coordinates": [78.2, 20.1]}, "status": 1, "is_anchor": True},
                 {"id": 102, "is_public": False, "asn_v4": 64501, "country_code": "DE"},
                 {"id": 103, "asn_v4": 64502, "country_code": "US"},
                 {"id": 101, "is_public": True, "asn_v4": 64500, "country_code": "US",
-                 "latitude": 21.0, "longitude": 79.0, "status": 1, "is_anchor": True},
+                 "geometry": {"type": "Point", "coordinates": [79.0, 21.0]}, "status": 1, "is_anchor": True},
             ],
             "next": None,
         }
@@ -29,6 +29,21 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(records[0]["id"], 101)
         self.assertEqual(records[0]["country"], "US")
         self.assertTrue(records[0]["is_anchor"])
+
+    @patch("collector.pipeline.get_json")
+    def test_fetch_probes_reads_geojson_coordinates_as_longitude_latitude(self, get_json):
+        get_json.return_value = {
+            "results": [{
+                "id": 201, "is_public": True,
+                "geometry": {"type": "Point", "coordinates": [88.36, 22.57]},
+                "status": {"id": 1, "name": "Connected", "since": "2026-12-24T00:00:00Z"}
+            }],
+            "next": None,
+        }
+        records, _, _ = pipeline.fetch_probes(max_pages=1)
+        self.assertEqual(records[0]["longitude"], 88.36)
+        self.assertEqual(records[0]["latitude"], 22.57)
+        self.assertEqual(records[0]["status"]["id"], 1)
 
     @patch("collector.pipeline.get_json")
     def test_fetch_probes_skips_non_integer_or_non_positive_ids(self, get_json):
@@ -158,6 +173,18 @@ class CollectorTests(unittest.TestCase):
             canonical = json.dumps(expected, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
             self.assertEqual(digest, hashlib.sha256(canonical).hexdigest())
             self.assertTrue(validation.validate_snapshot(snapshot))
+
+    def test_validator_rejects_nearly_all_missing_geometry(self):
+        snapshot = self._valid_snapshot()
+        snapshot["probes"][0]["latitude"] = None
+        snapshot["probes"][0]["longitude"] = None
+        snapshot["quality"]["coordinate_geometry_requested"] = True
+        core = {key: value for key, value in snapshot.items() if key != "sha256"}
+        snapshot["sha256"] = hashlib.sha256(
+            json.dumps(core, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+        ).hexdigest()
+        with self.assertRaisesRegex(ValueError, "Coordinate coverage is unexpectedly low"):
+            validation.validate_snapshot(snapshot)
 
     def test_validator_rejects_tampered_digest(self):
         snapshot = self._valid_snapshot()
