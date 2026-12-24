@@ -121,9 +121,17 @@ test("client rate-limit subjects are isolated and do not contain raw addresses",
   assert.notEqual(first, second);
   assert.ok(!first.includes(firstAddress));
   assert.equal(await clientRateSubject(new Request("https://atlas.example/"), secret), "client:unknown");
+  await assert.rejects(
+    () => clientRateSubject(new Request("https://atlas.example/"), "short"),
+    /RATE_LIMIT_SECRET/,
+  );
   assert.notEqual(
-    await clientRateSubject(new Request("https://atlas.example/"), secret),
-    await clientRateSubject(new Request("https://atlas.example/"), secret + "-rotated"),
+    await clientRateSubject(new Request("https://atlas.example/", {
+      headers: { "CF-Connecting-IP": firstAddress },
+    }), secret),
+    await clientRateSubject(new Request("https://atlas.example/", {
+      headers: { "CF-Connecting-IP": firstAddress },
+    }), secret + "-rotated"),
   );
 });
 

@@ -640,7 +640,10 @@ async function handle(req, env) {
         p === "/v1/reports" ||
         /^\/v1\/nodes\/[^/]+\/(?:rotate|revoke|delete)$/.test(p)));
   if (!known) return err("not found", 404);
-  await enforceRequestRateLimits(env.DB, req);
+  if (typeof env.RATE_LIMIT_SECRET !== "string" || env.RATE_LIMIT_SECRET.length < 32) {
+    return err("per-client rate-limit secret is not configured", 503);
+  }
+  await enforceRequestRateLimits(env.DB, req, env.RATE_LIMIT_SECRET);
   const admin = await isAdmin(req, env);
   if (m === "GET" && p === "/v1/registry") return summary(env.DB);
   if (m === "GET" && p === "/v1/reports") return reports(env.DB, u);
