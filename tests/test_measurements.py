@@ -117,6 +117,27 @@ class MeasurementRegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "page limit"):
             measurements.fetch_catalogue(max_pages=1)
 
+    @patch("collector.measurements.fetch_json")
+    def test_catalogue_follows_server_next_cursor_after_page_limit(self, fetch):
+        fetch.side_effect = [
+            {"results": [{"id": 1, "is_public": True}], 
+             "next": "https://atlas.ripe.net/api/v2/measurements/?after=cursor-1"},
+            {"results": [{"id": 2, "is_public": True}], "next": None},
+        ]
+        records, pages = measurements.fetch_catalogue(max_pages=3)
+        self.assertEqual([item["id"] for item in records], [1, 2])
+        self.assertEqual(pages, 2)
+        self.assertIn("after=cursor-1", fetch.call_args_list[1].args[0])
+
+    @patch("collector.measurements.fetch_json")
+    def test_catalogue_rejects_untrusted_next_link(self, fetch):
+        fetch.return_value = {
+            "results": [{"id": 1, "is_public": True}],
+            "next": "https://example.com/steal",
+        }
+        with self.assertRaisesRegex(RuntimeError, "Untrusted"):
+            measurements.fetch_catalogue(max_pages=3)
+
     def test_catalogue_preserves_new_ripe_atlas_measurement_statuses(self):
         catalogue = [
             {"id": 10, "type": "ping", "is_public": True, "status": "Denied"},
