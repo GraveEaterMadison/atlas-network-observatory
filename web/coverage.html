@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probe coverage by population | ATLAS Network Observatory</title>
+<meta name="description" content="How public RIPE Atlas probe coverage compares with population in every economy, with downloadable data and methods.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>#lorenz{width:100%;max-width:440px;height:auto}th button{border:0;padding:0;background:none;font-weight:650}td.n,th.n{text-align:right}</style>
+</head>
+<body>
+<header class="masthead"><a class="wordmark" href="index.html">ATLAS Network Observatory</a><nav aria-label="Main navigation"><a href="index.html">Observatory</a><a href="measurements.html">Measurements</a><a href="community.html">Community</a></nav></header>
+<main>
+<section class="content-section">
+<h1>Who is left out of the picture?</h1>
+<p class="standfirst" id="finding" role="status">Loading the coverage data…</p>
+<svg id="lorenz" viewBox="-12 -8 124 124" role="img" aria-label="Lorenz curve of probes against population"></svg>
+<p class="table-caption">Economies ordered from fewest to most probes per person. Across: share of population. Up: share of probes. The straight line is equal coverage.</p>
+<p><a href="data/coverage.csv">Download CSV</a>, <a href="data/coverage.json">download JSON</a></p>
+</section>
+<section class="content-section">
+<div class="section-heading"><h2>Every economy</h2><p>Select a column heading to sort. Shortfall is the number of extra probes needed to match the economy's share of population. It is a comparison aid, not a deployment plan.</p></div>
+<div class="table-tools"><label for="q">Find</label><input id="q" type="search" placeholder="Country name"></div>
+<div class="network-table-wrap"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="content-section">
+<h2>Method and limits</h2>
+<p>Connected public probes are compared with 2025 World Bank population. Population is not the same as Internet users, and a probe is a vantage point, not a sample of people. Coverage bias across network types is studied in <a href="https://arxiv.org/abs/2307.09958">Sermpezis et al., Bias in Internet Measurement Platforms</a>. RIPE also publishes <a href="https://sg-pub.ripe.net/petros/population_coverage/">coverage of eyeball networks</a>. <a href="https://github.com/GraveEaterMadison/atlas-network-observatory/blob/main/docs/METHODOLOGY.md">Full methodology</a>.</p>
+</section>
+</main>
+<script>
+const cols=[["name","Economy"],["probes","Probes"],["probes_per_million","Per million"],["probe_shortfall","Shortfall"],["distinct_asns_v4","Networks"],["top_asn_share","Largest network"],["ipv6_share","IPv6"]];
+const $=(id)=>document.getElementById(id), fmt=new Intl.NumberFormat();
+const esc=(v)=>String(v).replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct=(v)=>Math.round(v*1000)/10+"%";
+let data=[],key="probe_shortfall",dir=-1;
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=data.filter((r)=>r.name.toLowerCase().includes(q)).sort((a,b)=>a[key]===null?1:b[key]===null?-1:(a[key]>b[key]?1:a[key]<b[key]?-1:0)*dir);
+  $("head").innerHTML=cols.map(([k,l])=>'<th class="'+(k==="name"?"":"n")+'" aria-sort="'+(k===key?(dir>0?"ascending":"descending"):"none")+'"><button type="button" data-k="'+k+'">'+l+"</button></th>").join("");
+  $("rows").innerHTML=list.map((r)=>"<tr>"+cols.map(([k])=>{const v=r[k];const t=v===null?"No data":k==="name"?esc(v):k.endsWith("share")?pct(v):fmt.format(v);return '<td class="'+(k==="name"?"":"n")+'">'+t+"</td>"}).join("")+"</tr>").join("");
+}
+$("head").addEventListener("click",(e)=>{const b=e.target.closest("[data-k]");if(!b)return;dir=b.dataset.k===key?-dir:(b.dataset.k==="name"?1:-1);key=b.dataset.k;render();});
+$("q").addEventListener("input",render);
+fetch("data/coverage.json").then((r)=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then((d)=>{
+  data=d.countries;const s=d.summary;
+  $("finding").textContent=s.economies_without_probes+" of "+s.economies_with_population+" economies have no connected public probe. They hold "+pct(s.population_share_without_probes)+" of the population covered. Inequality in probes per person has a Gini coefficient of "+s.population_gini.toFixed(2)+", where 0 is equal and 1 is total concentration.";
+  const rows=data.filter((r)=>r.population).sort((a,b)=>a.probes/a.population-b.probes/b.population);
+  const P=rows.reduce((t,r)=>t+r.population,0),N=rows.reduce((t,r)=>t+r.probes,0);
+  let x=0,y=0,path="M0 100";for(const r of rows){x+=r.population/P;y+=r.probes/N;path+=" L"+(x*100).toFixed(2)+" "+(100-y*100).toFixed(2);}
+  $("lorenz").innerHTML='<path d="M0 0V100H100" fill="none" stroke="#9fadd0" stroke-width=".6"/><path d="M0 100L100 0" stroke="#9fadd0" stroke-dasharray="2" stroke-width=".6"/><path d="'+path+'" fill="none" stroke="#1d47d1" stroke-width="1.6"/><g font-size="5" fill="#4d5a78"><text x="0" y="108">0</text><text x="88" y="108">100%</text><text x="-11" y="4">100%</text></g>';
+  render();
+}).catch((e)=>{$("finding").textContent="The coverage data could not be loaded ("+e.message+"). Reload the page after the next site update."});
+</script>
+</body>
+</html>
