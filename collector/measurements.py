@@ -27,6 +27,8 @@ CATALOGUE_PAGE_SIZE = CATALOGUE_LIMIT
 SUMMARY_LIMIT = 8
 WINDOW_HOURS = 24
 MAX_RESULT_BYTES = 12 * 1024 * 1024
+# Very large measurements exceed the byte limit over a full day, so retry shorter.
+FALLBACK_WINDOW_SECONDS = (WINDOW_HOURS * 3600, 3600, 900, 300)
 FIELDS = ",".join((
     "type", "description", "target", "af", "status", "start_time",
     "stop_time", "interval", "probes_requested", "probes_scheduled",
@@ -176,7 +178,6 @@ def build_registry(now=None, catalogue=None, result_fetcher=None):
     if now.tzinfo is None:
         raise ValueError("now must be timezone-aware")
     stop = now.astimezone(timezone.utc).replace(microsecond=0)
-    start = stop - timedelta(hours=WINDOW_HOURS)
     if catalogue is None:
         catalogue, pages, catalogue_meta = fetch_catalogue()
     else:
@@ -200,18 +201,23 @@ def build_registry(now=None, catalogue=None, result_fetcher=None):
     summaries, errors = [], []
     for item in selected:
         mid = int(item["id"])
-        query = urllib.parse.urlencode({
-            "start": int(start.timestamp()), "stop": int(stop.timestamp()),
-            "public_only": "true", "format": "json",
-        })
-        url = f"{BASE}{mid}/results/?{query}"
-        try:
-            payload = fetcher(url, MAX_RESULT_BYTES)
-            summary = summarize_ping_results(mid, payload, start, stop)
-            if summary["result_sample_count"]:
-                summaries.append(summary)
-        except Exception as exc:
-            errors.append({"measurement_id": mid, "error": str(exc)[:300]})
+        for seconds in FALLBACK_WINDOW_SECONDS:
+            start = stop - timedelta(seconds=seconds)
+            query = urllib.parse.urlencode({
+                "start": int(start.timestamp()), "stop": int(stop.timestamp()),
+                "public_only": "true", "format": "json",
+            })
+            try:
+                payload = fetcher(f"{BASE}{mid}/results/?{query}", MAX_RESULT_BYTES)
+                summary = summarize_ping_results(mid, payload, start, stop)
+                if summary["result_sample_count"]:
+                    summaries.append(summary)
+                break
+            except Exception as exc:
+                if "safety limit" in str(exc) and seconds != FALLBACK_WINDOW_SECONDS[-1]:
+                    continue
+                errors.append({"measurement_id": mid, "error": str(exc)[:300]})
+                break
     registry = []
     for item in public:
         status = item.get("status")
@@ -252,7 +258,7 @@ def build_registry(now=None, catalogue=None, result_fetcher=None):
             "limitations": [
                 "The catalogue is a live paginated API, not an atomic snapshot.",
                 "Only ongoing public ping measurements are included; other measurement types and stopped measurements are outside this partial catalogue.",
-                "The 24-hour result window may contain no samples for stopped or intermittent measurements.",
+                "The window is up to 24 hours, shortened for very large results; compare rows only using their window_start and window_end.",
                 "A missing result is not evidence of a network outage.",
                 "Probe IDs are those observed in the returned public result samples, not a promise of the complete configured probe set.",
             ],
