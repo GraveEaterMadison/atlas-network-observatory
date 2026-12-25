@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite it."
+title: "ATLAS Network Observatory"
+type: software
+authors:
+  - name: "GraveEaterMadison"
+repository-code: "https://github.com/GraveEaterMadison/atlas-network-observatory"
+url: "https://graveeatermadison.github.io/atlas-network-observatory/"
+license: MIT
