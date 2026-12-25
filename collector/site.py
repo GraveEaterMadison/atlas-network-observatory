@@ -6,6 +6,7 @@ import json
 import shutil
 from pathlib import Path
 
+from collector.coverage import write_report
 from collector.validation import validate_file
 
 DATA_DIRECTORIES = ("snapshots", "deltas", "api", "measurements")
@@ -19,6 +20,7 @@ def write_compact_views(snapshot_path: Path, published: Path):
     records = snapshot.get("probe_states") or snapshot.get("probes") or []
     summary = {k: v for k, v in snapshot.items() if k not in ("probes", "probe_states", "routing")}
     probes = {"schema_version": snapshot["schema_version"], "snapshot_sha256": snapshot["sha256"], "probes": records}
+    write_report(snapshot, published)
     for name, value in (("summary.json", summary), ("probes.json", probes)):
         if not (published / name).exists():
             (published / name).write_text(json.dumps(value, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
