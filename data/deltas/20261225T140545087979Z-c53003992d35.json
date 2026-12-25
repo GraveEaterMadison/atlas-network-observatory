@@ -1,0 +1,3310 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-25T14:05:47.577552+00:00",
+  "previous_snapshot": {
+    "path": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+    "sha256": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+    "generated_at": "2026-12-25T11:31:25.925885+00:00"
+  },
+  "current_snapshot": {
+    "path": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz",
+    "sha256": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2",
+    "generated_at": "2026-12-25T14:05:45.087979+00:00"
+  },
+  "event_count": 94,
+  "events": [
+    {
+      "event_type": "observation_gap",
+      "subject": {
+        "type": "asn",
+        "id": 36352,
+        "url": "https://stat.ripe.net/AS36352"
+      },
+      "change": {
+        "kind": "routing_observation_missing"
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "low",
+      "coverage": {
+        "previous_routing_asns": 46,
+        "current_routing_asns": 45
+      },
+      "explanation": "Routing observation is missing on one side; no routing withdrawal is inferred.",
+      "event_id": "27e1a000a91e4ef3cf666f1a0a105e280125678758ec64e2142c7ac53d916aab"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1016925,
+        "url": "https://atlas.ripe.net/probes/1016925/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "0678bace11062d916ef515a4abcb02be92d36338c20910a2512c5f7a71d9e674"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019930,
+        "url": "https://atlas.ripe.net/probes/1019930/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "076f8f7b5733c0bcacf82105e7d8ed5d998e41601258d895fd38155f0bb0a055"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 55686,
+        "url": "https://atlas.ripe.net/probes/55686/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "095db340f2df2a718eadf3583ee58b20bac438faff21a939674b6cdc0b303161"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1014578,
+        "url": "https://atlas.ripe.net/probes/1014578/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "0e4005240b3008629453099ae5ff128d14af025ac3819cb3f4ae86696ae0ebc1"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1017468,
+        "url": "https://atlas.ripe.net/probes/1017468/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "0ff04ccb60cd526fb2a1393cafeb505211dcbec4e39f4bb631c1b49c385d766a"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1002299,
+        "url": "https://atlas.ripe.net/probes/1002299/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "10a9a35864175326ccb0dbcf6e6eedb3e053a177dfe7b5df00d15ef9b20f93c2"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1009643,
+        "url": "https://atlas.ripe.net/probes/1009643/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "111f01f1730bf53b59da99af0f814b13d1a221e68c1a11a4f7a4afb9c98eac66"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1012054,
+        "url": "https://atlas.ripe.net/probes/1012054/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "13b816bffa5c7d9f7d960e9cc1e059691569de6abdbddb31322d94014d42266a"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1017502,
+        "url": "https://atlas.ripe.net/probes/1017502/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "1482072d3ff605b52000fe16f5b2e98f2f495d847050317a2e3cb5ca2b10019c"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1018475,
+        "url": "https://atlas.ripe.net/probes/1018475/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "1b5a1ce73e4a32aabea8f99b476d01a6898951000868bd419b299f514cba6fb0"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1016924,
+        "url": "https://atlas.ripe.net/probes/1016924/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "1fff2a4e056e1128598fe99a413c38da5544a956bde891ea8e17db5ae6bc7d11"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1009310,
+        "url": "https://atlas.ripe.net/probes/1009310/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "25340831f78f1d84d5a930f75471d498fd50783a13f0b0b54007d86adbe04352"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 28475,
+        "url": "https://atlas.ripe.net/probes/28475/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": null,
+          "to": 205112
+        },
+        "asn_v6": {
+          "from": 202739,
+          "to": null
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "26c6a3d16620f2489de17e9348737960fd1b71cf19300455d997f35040407250"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1000788,
+        "url": "https://atlas.ripe.net/probes/1000788/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "278a5236c55e88990f4e5fa5a00635402cecad8c8f25a15b63d08d51ccfc7bae"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1016923,
+        "url": "https://atlas.ripe.net/probes/1016923/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "2d9023240ef2e87916923238a1aba1bf8b2438bafb35f9b77c7112251d739357"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 10916,
+        "url": "https://atlas.ripe.net/probes/10916/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "2f094d6aa52fe9105f677fd4ebd8e424399c8b24db4d88b927ff2ddae106ef60"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1017169,
+        "url": "https://atlas.ripe.net/probes/1017169/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "30011fa0433356db24ab0ef29fe943be29777ddad8d2e3b691ea6665c656b728"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1009644,
+        "url": "https://atlas.ripe.net/probes/1009644/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "3260eb55473c2f1a7716a75e19aedc688b55ec2b1d15768c6eb904539ad74e50"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019186,
+        "url": "https://atlas.ripe.net/probes/1019186/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "3358406e6e495562fd052942e3d71411c13b21a9637064f46ce7c3b2af005450"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1008247,
+        "url": "https://atlas.ripe.net/probes/1008247/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "33bbd7b3ac407a758a45d82b837767032c3e17b5b11411a8919f65cdd6f5dde8"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1015877,
+        "url": "https://atlas.ripe.net/probes/1015877/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "357efee482b077486573a1d437b6517e508e26ab4ea27eaccfd1653a6d3991bb"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1008588,
+        "url": "https://atlas.ripe.net/probes/1008588/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "3953e1efd33830d482781195d57ccac489320a258f2629b44387fc770b58b44b"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1011939,
+        "url": "https://atlas.ripe.net/probes/1011939/"
+      },
+      "change": {
+        "asn_v6": {
+          "from": null,
+          "to": 31898
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "39a8a1897fbed584cc07fe60545c2c05df19d93c2bb7720f1e15987b61a3665d"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 27074,
+        "url": "https://atlas.ripe.net/probes/27074/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "3f4c7637d35297c395029e34b05b01d739cd2a5c1b246bc80a5fa944d63ddbaf"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1008691,
+        "url": "https://atlas.ripe.net/probes/1008691/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "44278bb8fc9daaad23df7d7c059a1c3813ccd6aaaccff4cd58ff398c0e53b3d6"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019188,
+        "url": "https://atlas.ripe.net/probes/1019188/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "46bde7c1473f974d8fb9e94dba855421457abe2c859d995507eebc144af0b4dd"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 55270,
+        "url": "https://atlas.ripe.net/probes/55270/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "49c497897e5a854f6b9f5658121b30fdef8679d63f45303c6d45aa52205b6eeb"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 19163,
+        "url": "https://atlas.ripe.net/probes/19163/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "4b7d3ed4c125ee623b2d07bd67a336aa65eb4d3200dc0f0d7a2964d583dfd97f"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 52340,
+        "url": "https://atlas.ripe.net/probes/52340/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "4bc215bd1fa0a98d6eb7f02840481bd36bf1f524d8b029d4d685fbb4dfb332f5"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 12441,
+        "url": "https://atlas.ripe.net/probes/12441/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 9464,
+          "to": 45758
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "4c6f176921ce247c4fae672c348b4301fa3e5c709d0222e045f37518d20f58d0"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 19648,
+        "url": "https://atlas.ripe.net/probes/19648/"
+      },
+      "change": {
+        "asn_v6": {
+          "from": null,
+          "to": 14593
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "4eb685186efe3d7b1a8a8d730768990afb46ba2e6f00549ebf977cca4c7a68c5"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 23000,
+        "url": "https://atlas.ripe.net/probes/23000/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "54687bcc8a9332c1919a7727a0fdb406716d379c45339e07567ba13eb736c1d8"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 64320,
+        "url": "https://atlas.ripe.net/probes/64320/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "59bd3b9680834480f0cda07da9afad8b0c17c5bab8b931f061f797222340ce0e"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 51593,
+        "url": "https://atlas.ripe.net/probes/51593/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 14593,
+          "to": null
+        },
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "59db94ebb37545b28ce427b7620c9369cbccdf0928419d550459a5f2006f0e3b"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 64703,
+        "url": "https://atlas.ripe.net/probes/64703/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "5d12634f44346799d16fc3308e2c89a756576996d9bbd9c0133a69bceba62de0"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1006124,
+        "url": "https://atlas.ripe.net/probes/1006124/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 1136,
+          "to": 206238
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "5e1decc5d95c1ed5a817746fc35f974c693fde4081ee63ffee328a88d08c7bd2"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 55631,
+        "url": "https://atlas.ripe.net/probes/55631/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "5f8d5c940406d0ab23003b86e62379792e2c3532096cee204e39c4e9596585e1"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1012217,
+        "url": "https://atlas.ripe.net/probes/1012217/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "6323af08bafe6e090c8bf1702d17ce85d2155690d9dba5a1450a456001e4a37f"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 24806,
+        "url": "https://atlas.ripe.net/probes/24806/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "646bc13dfc37cecb1b161f2c4ce4c6a1b35c54fa7b1b1864c05d790ee584e1d7"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1018092,
+        "url": "https://atlas.ripe.net/probes/1018092/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "662398ccb607a5cd8c41c2b88ff396a83c10ed4056e53ab1308e4c9d7fefe6cf"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1007844,
+        "url": "https://atlas.ripe.net/probes/1007844/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "6a7a497602a8a7f7bb57397bea4126cec1d0ccb566eefe42b4cca0a767c20cf1"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 24972,
+        "url": "https://atlas.ripe.net/probes/24972/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "7057757c677445dcdc086542db38cf7d5c967a43983a5a1d7d5f0676e3366fc2"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1015263,
+        "url": "https://atlas.ripe.net/probes/1015263/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "739e43403141c2c3063d77923b35ec7965ecb994a71d75848fd2bc7d4eac56a9"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019269,
+        "url": "https://atlas.ripe.net/probes/1019269/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "768f1af838d669699ce85073e5575ef3d035e9fd662b8ef84ce5f64bf01f4220"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1015011,
+        "url": "https://atlas.ripe.net/probes/1015011/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "7b695360bb1d4bb2a0c6d833caa14b11d95ed04afa74e1e354892de24a282c68"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1018233,
+        "url": "https://atlas.ripe.net/probes/1018233/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "8701c18aa3e1c45cf591794a847f779325e29c807e32bcc1f69a6b2d200cd6b7"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1018418,
+        "url": "https://atlas.ripe.net/probes/1018418/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "873967127ca2db15818133ece97a2e393b25d6591919d0a5dc8d28300dcbfcc7"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019185,
+        "url": "https://atlas.ripe.net/probes/1019185/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "8bdfa2f308d68ef1c6f6f4c54db718928cd322bdaf836b852913ef939daa0c4c"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1013728,
+        "url": "https://atlas.ripe.net/probes/1013728/"
+      },
+      "change": {
+        "country": {
+          "from": "DE",
+          "to": "FR"
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "8e20aff1e914dd7c0373a7c3a9de7d1c1af4e618a089bb5da982b7189aea10c5"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 53028,
+        "url": "https://atlas.ripe.net/probes/53028/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "9241855f6ed02560ce15f85886d5e1c77cb956ab35fceaebcc446076d3e29bc4"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 52243,
+        "url": "https://atlas.ripe.net/probes/52243/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "9613a81febab522a6e9a6aa199f926c75e5e4b5c2d09f40c4d961a750d8c3312"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1015319,
+        "url": "https://atlas.ripe.net/probes/1015319/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "97bb6af0bcae455410c4687ca06697e2fcac040270ab1eafe9270a605eb18f80"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 62536,
+        "url": "https://atlas.ripe.net/probes/62536/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "9bb65a6452cd974c2abb3715c8c4844f0b4dced59d8a86e173a686cf2d588b6e"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 51651,
+        "url": "https://atlas.ripe.net/probes/51651/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "9cd6f196fbd3efd44be41bea4b4bca1f258b6e5e9f5655fc0162bff5286c1985"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1018964,
+        "url": "https://atlas.ripe.net/probes/1018964/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "9db73c5e29f8a57db73f77c37dac3e0ee6e0c02d4fdda215bc6c3cc75368154c"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1008669,
+        "url": "https://atlas.ripe.net/probes/1008669/"
+      },
+      "change": {
+        "asn_v6": {
+          "from": 6805,
+          "to": null
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "9fc6db07a67a1dcd9c8f33a5f91404378c4a197303f02f7f999268efcedaf211"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 29648,
+        "url": "https://atlas.ripe.net/probes/29648/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "a31460076ddf80dbb72e933da21dc21f845ff98e28483ee19f1cb0afe52e16e7"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019347,
+        "url": "https://atlas.ripe.net/probes/1019347/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 57309,
+          "to": 213520
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "a4e8affed801f327758c2abf29df8c27e4f0006faa8e0aa25170befafe4977bc"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 62559,
+        "url": "https://atlas.ripe.net/probes/62559/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 17552,
+          "to": 133481
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "ad527bcef403af1d851fdd96269124d1d080c3370ef566848ecdaa81bd1dd113"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1009299,
+        "url": "https://atlas.ripe.net/probes/1009299/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "ad635512950a5f94e3134152774e76f056c6ab23a2992c34f0d202ff01c835d1"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1015254,
+        "url": "https://atlas.ripe.net/probes/1015254/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "adc6791db1c7bc58f06c983dadd2f97137ffe682701e8f1407679455ef1ef560"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1013369,
+        "url": "https://atlas.ripe.net/probes/1013369/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 2860,
+          "to": 20879
+        },
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "b2243a6ac218aa6370559793e3e0333c23d7ea256c31c98344e0d223a3a22ba9"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1020045,
+        "url": "https://atlas.ripe.net/probes/1020045/"
+      },
+      "change": {
+        "kind": "probe_first_observed"
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "medium",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "Probe appears in the current public connected-probe census.",
+      "event_id": "b2e13472dea57caf241ee48843e68810074c4719e081425e68df10f1628aef2f"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1002969,
+        "url": "https://atlas.ripe.net/probes/1002969/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "b4445debd121718ade43ff4aa0b7f3249083366166a57b4daf7eb5e62cc45609"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1002182,
+        "url": "https://atlas.ripe.net/probes/1002182/"
+      },
+      "change": {
+        "asn_v4": {
+          "from": 31898,
+          "to": null
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "b4540c2b2026e0df3ec65e44234d8d125f18c61524261ece0330deb7182677af"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 54572,
+        "url": "https://atlas.ripe.net/probes/54572/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "b8b83ffd8593958f5708c3141961345d7a80392c5c8315cf1419a1ee17d1a919"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1012055,
+        "url": "https://atlas.ripe.net/probes/1012055/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "ba219cd6e6cd282bef80685b0ce71c49353f77224e1cd508014717db409cbbfc"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1011553,
+        "url": "https://atlas.ripe.net/probes/1011553/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "ba2cbc161b5755b38d8a8986ef7f98aa85e89e4aa386aaaababbd133a6153396"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 10554,
+        "url": "https://atlas.ripe.net/probes/10554/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "bbe243c9872a3b6a0661336a1d758cbdb21a86e822ea27a0731ee7897e7b9a30"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1010303,
+        "url": "https://atlas.ripe.net/probes/1010303/"
+      },
+      "change": {
+        "asn_v6": {
+          "from": 53356,
+          "to": 58202
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "be3b89fd6b1e5f64e2aa38bf07848bd861ceeb8e5074698d8fca5b7439eaea32"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019278,
+        "url": "https://atlas.ripe.net/probes/1019278/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "c0490bdda37a69f7033c09a5867f5c7fe603e326908212b0fcb12ffd84ff468e"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1016852,
+        "url": "https://atlas.ripe.net/probes/1016852/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "c114912ba847cb470a22c63e1dd2f4b89caba572e10442e5a13edf97e86b651b"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1018101,
+        "url": "https://atlas.ripe.net/probes/1018101/"
+      },
+      "change": {
+        "asn_v6": {
+          "from": 7018,
+          "to": 54286
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "c17a84780c5395874da407a8719095e63d3fa969978dbb3c81da79c5abba495f"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1008821,
+        "url": "https://atlas.ripe.net/probes/1008821/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "c5ccdda7fe5d4f4c30dcd9f92833736ef6cc2442dfc69ce06604a17e69b1a44e"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1010770,
+        "url": "https://atlas.ripe.net/probes/1010770/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "ce8b39205201e37481f9391b53cf376ecef69c719d256d72f7d8dc042a560882"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 61860,
+        "url": "https://atlas.ripe.net/probes/61860/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "cea34d68609d91ad3d42c941e8d7f27cfdaa949c5d516aeee55e42bf5b2315a0"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1000879,
+        "url": "https://atlas.ripe.net/probes/1000879/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "d0c553d18a7bcc31f4b0b01c893fa6e9485cda0074223bf15d64651833c33747"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 53308,
+        "url": "https://atlas.ripe.net/probes/53308/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "d91908f5904615264da104a1b63afb24f20186f0d3a9a3787eb5365b135aa061"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 60385,
+        "url": "https://atlas.ripe.net/probes/60385/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "d9540dacb0d87253b7af506a47d26e6d9d6d3d8f92c7e3e8983e26943066c207"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1005585,
+        "url": "https://atlas.ripe.net/probes/1005585/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "da3fd0a638a216a7ad1e3e9d5898b62c2b3c90d57e82969d9ab881468174fa5a"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 53454,
+        "url": "https://atlas.ripe.net/probes/53454/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "dc3be0ca0b9438a4e51e12438c88747c64c35c7c495fc39a00b614aa4ca328ab"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1017898,
+        "url": "https://atlas.ripe.net/probes/1017898/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "e73b5e90ef964c987baabb992388e23eb56ed06949f6fa30592b90c7fc53baf9"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1010648,
+        "url": "https://atlas.ripe.net/probes/1010648/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "ed60e631c2b8776feae57eded8249c5aa1d9840dce146a7ce5bcbd193061c7e4"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 27073,
+        "url": "https://atlas.ripe.net/probes/27073/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "f004947b7721bb0710b3eb15015fd547cd694c03fafd84e182315854f0181b99"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1268,
+        "url": "https://atlas.ripe.net/probes/1268/"
+      },
+      "change": {
+        "asn_v6": {
+          "from": null,
+          "to": 12322
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "f029b7742442018f74215aa3300182f78f10a5962731c0cb8f2eb70a83507b05"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 4428,
+        "url": "https://atlas.ripe.net/probes/4428/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "f174f526647bbe14b1ece53c815ef309ab7fb49e902d06116b0bd26dccb6e6f6"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1019187,
+        "url": "https://atlas.ripe.net/probes/1019187/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "f489bf942878bfc1656455e4c9d1fb3cd744ea031900c2331c8e4f64efe9979f"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 26328,
+        "url": "https://atlas.ripe.net/probes/26328/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "fa076f2b0117d681d1708fc4ef975fa45a902486c379e9ed414656ff8f104129"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 11081,
+        "url": "https://atlas.ripe.net/probes/11081/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "fb401db265832bcbc1603f1f4fe794887b8731faff0d93cc02e7bb45788d2066"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 25072,
+        "url": "https://atlas.ripe.net/probes/25072/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "fc4017ff835df072533d5d9095964d12f55ffaf98aa6c3edb3b90dc08039545b"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 55074,
+        "url": "https://atlas.ripe.net/probes/55074/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "fd732c1c986cfa4cd352e49ef1e1c0bc6cbea2225c8a268dc522e3314fb675ef"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 54325,
+        "url": "https://atlas.ripe.net/probes/54325/"
+      },
+      "change": {
+        "status": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "fee77ab306bc67f32c652c133f5738e8553dceba2367b3175c12cde66c0c030b"
+    },
+    {
+      "event_type": "source_change",
+      "subject": {
+        "type": "probe",
+        "id": 1010895,
+        "url": "https://atlas.ripe.net/probes/1010895/"
+      },
+      "change": {
+        "status": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "observed_at": "2026-12-25T14:05:45.087979+00:00",
+      "previous_observed_at": "2026-12-25T11:31:25.925885+00:00",
+      "source_snapshots": {
+        "previous": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851.json.gz",
+        "current": "https://github.com/GraveEaterMadison/atlas-network-observatory/releases/download/atlas-snapshots-20261225/c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2.json.gz"
+      },
+      "source_digests": {
+        "previous": "9edd6c1ff591d4c8cd645401a2ba58963e190e229aa7e1b2f8952b4a033fc851",
+        "current": "c53003992d350d727476891e32f44f329a3f920ad79f8572928b12463aa5a3a2"
+      },
+      "confidence": "high",
+      "coverage": {
+        "previous_public_probe_records": 52793,
+        "current_public_probe_records": 52794,
+        "previous_pagination_complete": true,
+        "current_pagination_complete": true,
+        "census_snapshot_isolated": false,
+        "matched_probe_records": 52793
+      },
+      "explanation": "A field changed between two public RIPE Atlas source snapshots.",
+      "event_id": "ff438113fbe159c505d02862be14b8194951e20a485fc4f658266a76477d3f87"
+    }
+  ],
+  "methodology": "Exact comparison of archived source snapshots; missing records are observation gaps, never automatic outage claims."
+}
