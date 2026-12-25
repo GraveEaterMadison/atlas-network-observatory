@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-24T23:09:14+00:00",
+  "generated_at": "2026-12-25T06:22:27+00:00",
   "methodology": {
     "selection": "Top 8 of up to 500 ongoing public ping measurements by scheduled probe count",
     "catalogue_scope": "Ongoing public ping measurements only; this is a bounded partial catalogue, not a census.",
