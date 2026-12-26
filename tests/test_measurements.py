@@ -29,7 +29,7 @@ class MeasurementRegistryTests(unittest.TestCase):
         self.assertEqual(result["rtt_median_ms"], 20.0)
         self.assertEqual(result["window_start"], start.isoformat())
         self.assertEqual(result["window_end"], stop.isoformat())
-        self.assertEqual(result["transformation_version"], "1.0.0")
+        self.assertEqual(result["transformation_version"], "1.1.0")
 
     def test_ping_summary_uses_source_packet_counters_and_supports_legacy_results(self):
         start = datetime(2026, 12, 12, tzinfo=timezone.utc)
@@ -63,7 +63,7 @@ class MeasurementRegistryTests(unittest.TestCase):
         self.assertEqual(registry["ping_summaries"][0]["measurement_id"], 1)
         self.assertEqual(registry["ping_summaries"][0]["probe_ids"], [55])
         self.assertEqual(registry["methodology"]["summary_window_hours"], 24)
-        self.assertEqual(registry["methodology"]["transformation_version"], "1.0.0")
+        self.assertEqual(registry["methodology"]["transformation_version"], "1.1.0")
 
     def test_registry_records_per_measurement_failure_without_fabricating_summary(self):
         catalogue = [{"id": 7, "type": "ping", "is_public": True, "probes_scheduled": 1}]
