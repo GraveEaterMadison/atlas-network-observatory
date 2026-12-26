@@ -32,6 +32,8 @@ jobs:
         run: python -m collector.measurements --output data/measurements
       - name: Validate the measurement registry
         run: python -m collector.measurements --output data/measurements --validate
+      - name: Record daily trends
+        run: python -m collector.trends --data data
       - name: Run regression tests and validate the published snapshot
         run: |
           python -m collector.validation data/observatory.json
@@ -52,7 +54,7 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git stash pop
-          git add data/observatory.json data/history.json data/snapshots data/deltas data/api data/measurements
+          git add data/observatory.json data/history.json data/snapshots data/deltas data/api data/measurements data/trends
           if ! git diff --cached --quiet; then
             git commit -m "data: refresh public network observations"
             git push origin HEAD:main
