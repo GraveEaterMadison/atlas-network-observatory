@@ -9,7 +9,7 @@ from pathlib import Path
 from collector.coverage import write_report
 from collector.validation import validate_file
 
-DATA_DIRECTORIES = ("snapshots", "deltas", "api", "measurements")
+DATA_DIRECTORIES = ("snapshots", "deltas", "api", "measurements", "trends")
 
 
 def write_compact_views(snapshot_path: Path, published: Path):
