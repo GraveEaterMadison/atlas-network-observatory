@@ -136,5 +136,11 @@
     "sha256": "1a5edccaee457461e2fd792aceef189c985285674d255e2649084f466b65e53f",
     "probe_count": 15003,
     "country_count": 188
+  },
+  {
+    "generated_at": "2026-12-30T19:49:35.365987+00:00",
+    "sha256": "42f31eeb82a445c1c3bf9368e1e103d6869e5faac5657c5ac147186e28f34558",
+    "probe_count": 15024,
+    "country_count": 188
   }
 ]
